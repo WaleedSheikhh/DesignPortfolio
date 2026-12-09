@@ -1,0 +1,78 @@
+/* Shared layout, accessibility, and design-tool utility classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-pad {
+  padding-inline: var(--page-x);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--page-x);
+}
+
+.surface-paper {
+  background-color: var(--bg);
+}
+
+.surface-mist {
+  background-color: var(--bg-alt);
+}
+
+.text-muted {
+  color: var(--fg-muted);
+}
+
+.text-accent {
+  color: var(--accent-text);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SplitText line reveal wrapper */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Eyebrow / Frame label conventions */
+.frame-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-frame-label);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  color: var(--fg-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--page-x);
+  z-index: calc(var(--z-loader) + 10);
+  background: var(--fg);
+  color: var(--bg);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  transition: top var(--dur-1) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: var(--s-3);
+}

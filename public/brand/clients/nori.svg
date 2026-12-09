@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 28" width="100" height="28" fill="none">
+  <circle cx="11" cy="14" r="8" stroke="#0b0b0b" stroke-width="3.2"/>
+  <circle cx="11" cy="14" r="2.6" fill="#0b0b0b"/>
+  <text x="27" y="20" fill="#0b0b0b" font-family="'Inter Tight', system-ui, sans-serif" font-weight="600" font-size="19" letter-spacing="-0.3">nori</text>
+</svg>

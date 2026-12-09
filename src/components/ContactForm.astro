@@ -1,0 +1,133 @@
+---
+import site from '../data/site.json';
+import ButtonRoll from './ButtonRoll.astro';
+import PixelHeart from './PixelHeart.astro';
+
+const needs = ['UI/UX Design', 'Product Design', 'Branding', 'Social Graphics', 'Not sure yet'];
+const budgets = ['<$2k', '$2–5k', '$5–10k', '$10k+'];
+const timelines = ['ASAP', '1–3 months', 'Flexible'];
+---
+
+<div class="contact-form-wrap" data-contact-form-wrap>
+  <form
+    class="contact-form"
+    method="POST"
+    action={site.formEndpoint}
+    data-contact-form
+    data-endpoint={site.formEndpoint}
+    data-fallback-email={site.email}
+    novalidate
+  >
+    <div class="sr-only" aria-hidden="true">
+      <label for="contact-company-hp">Leave this field empty</label>
+      <input id="contact-company-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="contact-form__group">
+      <span class="contact-form__label">I need</span>
+      <div class="filter-pills" role="group" aria-label="Services needed" data-pill-select="multi" data-pill-input="need">
+        {needs.map((item) => (
+          <button type="button" class="pill filter-pills__btn" data-pill-option={item} aria-pressed="false">
+            {item}
+          </button>
+        ))}
+      </div>
+      <input type="hidden" name="need" value="" data-hidden-need />
+      <span class="contact-form__error" data-error-for="need" aria-live="polite"></span>
+    </div>
+
+    <div class="contact-form__group">
+      <span class="contact-form__label">Budget</span>
+      <div class="filter-pills" role="group" aria-label="Estimated budget" data-pill-select="single" data-pill-input="budget">
+        {budgets.map((item) => (
+          <button type="button" class="pill filter-pills__btn" data-pill-option={item} aria-pressed="false">
+            {item}
+          </button>
+        ))}
+      </div>
+      <input type="hidden" name="budget" value="" data-hidden-budget />
+      <span class="contact-form__error" data-error-for="budget" aria-live="polite"></span>
+    </div>
+
+    <div class="contact-form__group">
+      <span class="contact-form__label">Timeline</span>
+      <div class="filter-pills" role="group" aria-label="Target timeline" data-pill-select="single" data-pill-input="timeline">
+        {timelines.map((item) => (
+          <button type="button" class="pill filter-pills__btn" data-pill-option={item} aria-pressed="false">
+            {item}
+          </button>
+        ))}
+      </div>
+      <input type="hidden" name="timeline" value="" data-hidden-timeline />
+      <span class="contact-form__error" data-error-for="timeline" aria-live="polite"></span>
+    </div>
+
+    <div class="contact-form__group">
+      <label class="contact-form__label" for="contact-name">Name *</label>
+      <input
+        id="contact-name"
+        class="contact-form__input"
+        type="text"
+        name="name"
+        placeholder="Your full name"
+        required
+        autocomplete="name"
+      />
+      <span class="contact-form__error" data-error-for="name" aria-live="polite"></span>
+    </div>
+
+    <div class="contact-form__group">
+      <label class="contact-form__label" for="contact-email">Email *</label>
+      <input
+        id="contact-email"
+        class="contact-form__input"
+        type="email"
+        name="email"
+        placeholder="you@company.com"
+        required
+        autocomplete="email"
+      />
+      <span class="contact-form__error" data-error-for="email" aria-live="polite"></span>
+    </div>
+
+    <div class="contact-form__group">
+      <label class="contact-form__label" for="contact-company">Company (optional)</label>
+      <input
+        id="contact-company"
+        class="contact-form__input"
+        type="text"
+        name="company"
+        placeholder="Studio or startup name"
+        autocomplete="organization"
+      />
+    </div>
+
+    <div class="contact-form__group">
+      <label class="contact-form__label" for="contact-message">Project details *</label>
+      <textarea
+        id="contact-message"
+        class="contact-form__textarea"
+        name="message"
+        placeholder="Tell me briefly about your product, goals, and deliverables."
+        required
+      ></textarea>
+      <span class="contact-form__error" data-error-for="message" aria-live="polite"></span>
+    </div>
+
+    <div class="contact-form__status" data-form-status aria-live="polite"></div>
+
+    <div class="contact-form__submit">
+      <ButtonRoll label="Send message" type="submit" variant="dark" />
+    </div>
+  </form>
+
+  <div class="contact-success" data-contact-success hidden>
+    <h2 class="contact-success__title">
+      <span>Thanks — I'll be in touch.</span>
+      <PixelHeart />
+    </h2>
+    <p class="text-muted">
+      Your inquiry has been received. {site.replyTime}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+/* Lightbox modal with FLIP reveal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--s-5) var(--page-x);
+  background: var(--modal-scrim);
+  color: var(--c-white);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-2) var(--ease-out), visibility 0s linear var(--dur-2);
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--dur-2) var(--ease-out), visibility 0s linear 0s;
+}
+
+.lightbox__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  z-index: 2;
+}
+
+.lightbox__caption {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.01em;
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.lightbox__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding-inline: var(--s-3);
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(11, 11, 11, 0.65);
+  color: var(--c-white);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+
+.lightbox__btn:hover,
+.lightbox__btn:focus-visible {
+  background: var(--c-white);
+  color: var(--fg);
+  border-color: var(--c-white);
+}
+
+.lightbox__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding-block: var(--s-4);
+}
+
+.lightbox__media-wrap {
+  position: relative;
+  max-width: min(92vw, 72rem);
+  max-height: 78svh;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--fg);
+  will-change: transform;
+}
+
+.lightbox__img,
+.lightbox__video {
+  display: block;
+  max-width: min(92vw, 72rem);
+  max-height: 78svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox__img[hidden],
+.lightbox__video[hidden] {
+  display: none;
+}
+
+.lightbox__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-micro);
+  color: rgba(255, 255, 255, 0.72);
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox.is-open {
+    transition: none;
+  }
+}

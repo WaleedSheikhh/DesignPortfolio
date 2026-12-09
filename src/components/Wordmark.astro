@@ -1,0 +1,37 @@
+---
+import site from '../data/site.json';
+---
+
+<div class="wordmark-mask" data-wordmark-wrap>
+  <div class="wordmark" data-wordmark aria-label={site.name}>
+    <img
+      src="/brand/logomark.svg"
+      alt=""
+      width="120"
+      height="120"
+      loading="lazy"
+      decoding="async"
+      class="wordmark__square"
+    />
+    <svg
+      class="wordmark__svg"
+      viewBox="0 0 1120 148"
+      fill="none"
+      role="img"
+      aria-label={site.name}
+    >
+      <text
+        x="0"
+        y="124"
+        fill="currentColor"
+        font-family="var(--font-display)"
+        font-weight="600"
+        font-size="146"
+        letter-spacing="-7.5"
+      >
+        {site.name}
+      </text>
+    </svg>
+    <span class="wordmark__reg" aria-hidden="true">®</span>
+  </div>
+</div>

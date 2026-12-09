@@ -1,0 +1,58 @@
+---
+interface Props {
+  options: string[];
+  active?: string[];
+  group: string;
+  mode?: 'single' | 'multi';
+  paramName?: string;
+  includeAll?: boolean;
+  allLabel?: string;
+  ariaLabel?: string;
+}
+
+const {
+  options,
+  active = [],
+  group,
+  mode = 'single',
+  paramName = group,
+  includeAll = true,
+  allLabel = 'All',
+  ariaLabel = `Filter by ${group}`,
+} = Astro.props;
+
+const isAllActive = active.length === 0 || active.includes('all');
+---
+
+<div
+  class="filter-pills"
+  role="group"
+  aria-label={ariaLabel}
+  data-filter-group={group}
+  data-filter-mode={mode}
+  data-filter-param={paramName}
+>
+  {includeAll && (
+    <button
+      type="button"
+      class="pill filter-pills__btn"
+      data-filter-value="all"
+      aria-pressed={isAllActive ? 'true' : 'false'}
+    >
+      {allLabel}
+    </button>
+  )}
+  {options.map((opt) => {
+    const pressed = active.includes(opt);
+    return (
+      <button
+        type="button"
+        class="pill filter-pills__btn"
+        data-filter-value={opt}
+        aria-pressed={pressed ? 'true' : 'false'}
+      >
+        {opt}
+      </button>
+    );
+  })}
+</div>

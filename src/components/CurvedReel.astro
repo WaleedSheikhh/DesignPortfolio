@@ -1,0 +1,70 @@
+---
+interface ReelItem {
+  src: string;
+  poster?: string;
+  type?: string;
+  alt?: string;
+  aspect?: string;
+}
+
+interface Props {
+  items: ReelItem[];
+  aspect?: '9/16' | '4/5' | '1/1';
+  hero?: boolean;
+  scrub?: boolean;
+}
+
+const {
+  items = [],
+  aspect = '9/16',
+  hero = false,
+  scrub = true,
+} = Astro.props;
+
+const tiles = items.slice(0, 9);
+---
+
+<div
+  class:list={['curved-reel', { 'curved-reel--hero': hero }]}
+  data-curved-reel={scrub ? 'true' : undefined}
+  aria-hidden={hero ? undefined : 'true'}
+>
+  <div class="curved-reel__ring" data-reel-ring>
+    {tiles.map((tile, idx) => {
+      const k = idx - 4;
+      const tileAspect = tile.aspect || aspect;
+      const isVideo = tile.type === 'video' || tile.src.endsWith('.mp4');
+      return (
+        <div
+          class="curved-reel__tile"
+          data-aspect={tileAspect}
+          style={`--k: ${k};`}
+        >
+          {isVideo ? (
+            <video
+              class="curved-reel__media"
+              poster={tile.poster || undefined}
+              muted
+              playsinline
+              loop
+              preload="none"
+              data-viewport-video
+            >
+              <source src={tile.src} type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src={tile.src}
+              alt={tile.alt || ''}
+              width={tileAspect === '9/16' ? 270 : 320}
+              height={tileAspect === '9/16' ? 480 : 400}
+              loading="lazy"
+              decoding="async"
+              class="curved-reel__media"
+            />
+          )}
+        </div>
+      );
+    })}
+  </div>
+</div>

@@ -1,0 +1,147 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import site from '../data/site.json';
+import Preloader from '../components/Preloader.astro';
+import Header from '../components/Header.astro';
+import MenuOverlay from '../components/MenuOverlay.astro';
+import FooterCTA from '../components/FooterCTA.astro';
+import Lightbox from '../components/Lightbox.astro';
+
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/utilities.css';
+import '../styles/components/transitions.css';
+import '../styles/components/pills-buttons.css';
+import '../styles/components/header.css';
+import '../styles/components/menu-overlay.css';
+import '../styles/components/preloader.css';
+import '../styles/components/inline-media.css';
+import '../styles/components/hero.css';
+import '../styles/components/logo-marquee.css';
+import '../styles/components/selected-work.css';
+import '../styles/components/curved-reel.css';
+import '../styles/components/banner.css';
+import '../styles/components/canvas-ruler.css';
+import '../styles/components/services.css';
+import '../styles/components/frame-strip.css';
+import '../styles/components/testimonials.css';
+import '../styles/components/footer-cta.css';
+import '../styles/components/wordmark.css';
+import '../styles/components/lightbox.css';
+import '../styles/components/work-pages.css';
+import '../styles/components/social-content.css';
+import '../styles/components/about.css';
+import '../styles/components/contact.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  showFooterCta?: boolean;
+  structuredData?: Record<string, unknown> | null;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  ogImage = '/og/home.webp',
+  showFooterCta = true,
+  structuredData = null,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://muhammadwaleed.design').toString();
+const ogUrl = new URL(ogImage, Astro.site || 'https://muhammadwaleed.design').toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'Independent Product, UI/UX & Brand Designer',
+  url: (Astro.site || 'https://muhammadwaleed.design').toString(),
+  email: `mailto:${site.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.city,
+  },
+  sameAs: Object.values(site.socials).filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Preload primary display face -->
+    <link
+      rel="preload"
+      href="/fonts/InterTight-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Inter-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/brand/logomark.svg" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+
+    <script is:inline>
+      try {
+        if (
+          sessionStorage.getItem('mw_preloader_seen') === '1' ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('has-seen-preloader');
+        }
+      } catch {}
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <Preloader />
+    <Header />
+    <MenuOverlay />
+
+    <main id="main-content" class="site-main" tabindex="-1">
+      <slot />
+    </main>
+
+    <FooterCTA showCta={showFooterCta} />
+    <Lightbox />
+
+    <div class="page-wipe" data-page-wipe transition:persist="page-wipe" aria-hidden="true" />
+
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

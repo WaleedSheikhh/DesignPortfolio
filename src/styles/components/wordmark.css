@@ -1,0 +1,40 @@
+/* Home 8.9 — Full-width Wordmark lockup */
+.wordmark-mask {
+  overflow: hidden;
+  width: 100%;
+  padding-top: var(--s-2);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.4rem, 1vw, 1rem);
+  width: 100%;
+  will-change: transform;
+}
+
+.wordmark__square {
+  height: calc(var(--fs-wordmark) * 0.44);
+  width: auto;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: clamp(4px, 0.7vw, 10px);
+}
+
+.wordmark__svg {
+  flex: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wordmark__reg {
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: clamp(0.625rem, 1.1vw, 1.125rem);
+  font-weight: var(--fw-medium);
+  color: var(--fg);
+  line-height: 1;
+  margin-top: 0.25em;
+  flex-shrink: 0;
+}

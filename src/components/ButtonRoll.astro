@@ -1,0 +1,46 @@
+---
+interface Props {
+  label: string;
+  href?: string;
+  variant?: 'grey' | 'white' | 'dark';
+  icon?: string;
+  type?: 'button' | 'submit';
+  target?: string;
+  rel?: string;
+  class?: string;
+  id?: string;
+}
+
+const {
+  label,
+  href,
+  variant = 'grey',
+  icon = '+',
+  type = 'button',
+  target,
+  rel,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const classes = ['btn-roll', `btn-roll--${variant}`, className].filter(Boolean).join(' ');
+const resolvedRel = target === '_blank' && !rel ? 'noopener noreferrer' : rel;
+---
+
+{href ? (
+  <a id={id} href={href} class={classes} target={target} rel={resolvedRel}>
+    <span class="btn-roll__track">
+      <span class="btn-roll__copy btn-roll__copy--primary">{label}</span>
+      <span class="btn-roll__copy btn-roll__copy--clone" aria-hidden="true">{label}</span>
+    </span>
+    {icon && <span class="btn-roll__plus" aria-hidden="true">{icon}</span>}
+  </a>
+) : (
+  <button id={id} type={type} class={classes}>
+    <span class="btn-roll__track">
+      <span class="btn-roll__copy btn-roll__copy--primary">{label}</span>
+      <span class="btn-roll__copy btn-roll__copy--clone" aria-hidden="true">{label}</span>
+    </span>
+    {icon && <span class="btn-roll__plus" aria-hidden="true">{icon}</span>}
+  </button>
+)}

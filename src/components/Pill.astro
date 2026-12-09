@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  variant?: 'default' | 'active' | 'hero' | 'eyebrow';
+  class?: string;
+}
+
+const { label, variant = 'default', class: className = '' } = Astro.props;
+const classes = [
+  'pill',
+  variant === 'active' && 'pill--active',
+  variant === 'hero' && 'pill--hero',
+  variant === 'eyebrow' && 'pill--eyebrow',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<span class={classes}>{label}</span>

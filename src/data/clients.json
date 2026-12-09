@@ -1,0 +1,17 @@
+[
+  { "name": "Kairo", "slug": "kairo", "logo": "/brand/clients/kairo.svg", "height": 24 },
+  { "name": "Veltro", "slug": "veltro", "logo": "/brand/clients/veltro.svg", "height": 22 },
+  { "name": "Nori", "slug": "nori", "logo": "/brand/clients/nori.svg", "height": 26 },
+  { "name": "Brik", "slug": "brik", "logo": "/brand/clients/brik.svg", "height": 22 },
+  { "name": "Sora Studio", "slug": "sora", "logo": "/brand/clients/sora.svg", "height": 24 },
+  { "name": "Melo", "slug": "melo", "logo": "/brand/clients/melo.svg", "height": 23 },
+  { "name": "Looma", "slug": "looma", "logo": "/brand/clients/looma.svg", "height": 25 },
+  { "name": "Tidewell", "slug": "tidewell", "logo": "/brand/clients/tidewell.svg", "height": 24 },
+  { "name": "Kiteform", "slug": "kiteform", "logo": "/brand/clients/kiteform.svg", "height": 23 },
+  { "name": "Zeno Grid", "slug": "zeno", "logo": "/brand/clients/zeno.svg", "height": 25 },
+  { "name": "Fablex", "slug": "fablex", "logo": "/brand/clients/fablex.svg", "height": 24 },
+  { "name": "Covea", "slug": "covea", "logo": "/brand/clients/covea.svg", "height": 22 },
+  { "name": "Haze Labs", "slug": "haze", "logo": "/brand/clients/haze.svg", "height": 25 },
+  { "name": "Onyx Health", "slug": "onyx", "logo": "/brand/clients/onyx.svg", "height": 24 },
+  { "name": "Rift Cloud", "slug": "rift", "logo": "/brand/clients/rift.svg", "height": 23 }
+]

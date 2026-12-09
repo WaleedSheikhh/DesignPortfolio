@@ -1,0 +1,52 @@
+---
+import site from '../data/site.json';
+import ButtonRoll from './ButtonRoll.astro';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const navItems = [
+  { label: 'Work', href: '/work', active: pathname === '/work' || pathname.startsWith('/work/') },
+  { label: 'Social Content', href: '/social-content', active: pathname === '/social-content' },
+  { label: 'About Me', href: '/about', active: pathname === '/about' },
+  { label: 'Contact', href: '/contact', active: pathname === '/contact' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <a href="/" class="site-header__brand" aria-label={`${site.name} — Home`}>
+    <img
+      src="/brand/logomark.svg"
+      alt=""
+      width="22"
+      height="22"
+      class="site-header__mark"
+      decoding="async"
+    />
+    <span class="site-header__name">{site.name}</span>
+  </a>
+
+  <nav class="site-header__nav" aria-label="Primary navigation">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class="site-header__link"
+        aria-current={item.active ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="site-header__actions">
+    <ButtonRoll label="Let's talk" href="/contact" variant="grey" />
+  </div>
+
+  <button
+    type="button"
+    class="site-header__menu-btn"
+    aria-expanded="false"
+    aria-controls="mobile-menu-overlay"
+    data-menu-toggle
+  >
+    Menu
+  </button>
+</header>

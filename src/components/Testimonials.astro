@@ -1,0 +1,107 @@
+---
+import testimonials from '../data/testimonials.json';
+import Pill from './Pill.astro';
+import PixelHeart from './PixelHeart.astro';
+---
+
+<section class="testimonials" aria-labelledby="testimonials-heading" data-testimonials>
+  <h2 id="testimonials-heading" class="testimonials__headline" data-reveal-heading>
+    Hear what my<br />
+    clients <PixelHeart /> say
+  </h2>
+
+  <div class="testimonials__body">
+    <div class="testimonials__aside">
+      <Pill label="TESTIMONIALS" variant="eyebrow" />
+
+      <div class="testimonials__controls">
+        <div class="testimonials__arrows">
+          <button
+            type="button"
+            class="testimonials__arrow"
+            aria-label="Previous testimonial"
+            data-testimonial-prev
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="testimonials__arrow"
+            aria-label="Next testimonial"
+            data-testimonial-next
+          >
+            →
+          </button>
+        </div>
+        <div class="testimonials__progress" aria-hidden="true">
+          <div class="testimonials__progress-fill" data-testimonial-progress />
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="testimonials__track"
+      role="region"
+      aria-label="Client testimonials slider"
+      tabindex="0"
+      data-testimonial-track
+    >
+      {testimonials.map((item) => (
+        <article class="testimonial-card" data-testimonial-card>
+          <div class="testimonial-card__top">
+            <div>
+              <blockquote class="testimonial-card__quote">
+                {item.quote}
+              </blockquote>
+              <div class="testimonial-card__author">
+                <img
+                  src={item.avatar}
+                  alt={item.name}
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                  decoding="async"
+                  class="testimonial-card__avatar"
+                />
+                <div>
+                  <div class="testimonial-card__name">{item.name}</div>
+                  <div class="testimonial-card__role">
+                    {item.role}, {item.company}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="testimonial-card__mark" aria-hidden="true">”</span>
+          </div>
+
+          <div class="testimonial-card__bottom">
+            <img
+              src={item.logo}
+              alt={item.company}
+              width="96"
+              height="24"
+              loading="lazy"
+              decoding="async"
+              class="testimonial-card__logo"
+            />
+            <a
+              href={`/work/${item.projectSlug}`}
+              class="testimonial-card__tile"
+              aria-label={`Open ${item.company} case study`}
+            >
+              <img
+                src={item.thumb}
+                alt={`${item.company} project preview`}
+                width="110"
+                height="196"
+                loading="lazy"
+                decoding="async"
+                class="testimonial-card__tile-img"
+              />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+[
+  { "client": "Kairo", "name": "Onboarding 02", "thumb": "/media/frames/frame-01.webp", "w": 390, "h": 844, "alt": "Kairo mobile onboarding artboard" },
+  { "client": "Veltro", "name": "Sprint Board", "thumb": "/media/frames/frame-02.webp", "w": 1440, "h": 900, "alt": "Veltro desktop sprint board frame" },
+  { "client": "Sora", "name": "Wordmark Spec", "thumb": "/media/frames/frame-03.webp", "w": 1200, "h": 800, "alt": "Sora Studio brand spacing sheet" },
+  { "client": "Melo", "name": "Launch Slide 04", "thumb": "/media/frames/frame-04.webp", "w": 1080, "h": 1350, "alt": "Melo vertical campaign poster" },
+  { "client": "Nori", "name": "Sleep Card", "thumb": "/media/frames/frame-05.webp", "w": 390, "h": 844, "alt": "Nori mobile wind-down screen" },
+  { "client": "Onyx", "name": "Lab Summary", "thumb": "/media/frames/frame-06.webp", "w": 1280, "h": 800, "alt": "Onyx Health lab report interface" },
+  { "client": "Fablex", "name": "Issue Cover", "thumb": "/media/frames/frame-07.webp", "w": 1080, "h": 1080, "alt": "Fablex square editorial cover" },
+  { "client": "Brik", "name": "Spec Drawer", "thumb": "/media/frames/frame-08.webp", "w": 1440, "h": 900, "alt": "Brik hardware configurator frame" },
+  { "client": "Kairo", "name": "Card Controls", "thumb": "/media/frames/frame-09.webp", "w": 390, "h": 844, "alt": "Kairo virtual card management screen" },
+  { "client": "Tidewell", "name": "Brand Grid", "thumb": "/media/frames/frame-10.webp", "w": 1200, "h": 800, "alt": "Tidewell packaging system layout" },
+  { "client": "Melo", "name": "Story Frame", "thumb": "/media/frames/frame-11.webp", "w": 1080, "h": 1920, "alt": "Melo social story motion card" },
+  { "client": "Veltro", "name": "Token Matrix", "thumb": "/media/frames/frame-12.webp", "w": 1440, "h": 900, "alt": "Veltro design token reference sheet" },
+  { "client": "Kiteform", "name": "Hero Exploration", "thumb": "/media/frames/frame-13.webp", "w": 1440, "h": 900, "alt": "Kiteform landing page hero grid" },
+  { "client": "Sora", "name": "Color Swatches", "thumb": "/media/frames/frame-14.webp", "w": 1080, "h": 1080, "alt": "Sora Studio identity swatch card" },
+  { "client": "Nori", "name": "Breath Timer", "thumb": "/media/frames/frame-15.webp", "w": 390, "h": 844, "alt": "Nori breathing cue mobile screen" },
+  { "client": "Zeno", "name": "Feed Template", "thumb": "/media/frames/frame-16.webp", "w": 1080, "h": 1350, "alt": "Zeno Grid social announcement post" }
+]

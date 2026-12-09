@@ -1,0 +1,101 @@
+/* Home 8.6a — Interactive Services list */
+.services-section {
+  background: var(--bg);
+  padding-top: var(--s-9); /* 96px */
+  padding-inline: var(--page-x);
+  text-align: center;
+}
+
+.services-section__header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--s-7);
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-6); /* 32px */
+}
+
+.service-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.service-row__trigger {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  transition: color var(--dur-3) var(--ease-out);
+}
+
+.service-row__trigger:hover,
+.service-row.is-active .service-row__trigger {
+  color: var(--accent);
+}
+
+.service-row__word {
+  display: inline-block;
+}
+
+.service-row__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--dur-4) var(--ease-in-out), opacity var(--dur-3) var(--ease-out);
+  width: 100%;
+}
+
+.service-row.is-active .service-row__details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.service-row__details-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.service-row.is-active .service-row__details-inner {
+  padding-top: var(--s-4);
+  padding-bottom: var(--s-2);
+}
+
+.service-row__desc {
+  font-size: var(--fs-micro); /* 12px */
+  line-height: var(--lh-sub);
+  color: var(--fg-muted);
+  max-width: 44ch;
+}
+
+.service-row__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.service-row__pills .pill {
+  transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-row__trigger,
+  .service-row__details {
+    transition: none;
+  }
+}

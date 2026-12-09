@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 28" width="116" height="28" fill="none">
+  <rect x="3" y="5" width="5" height="18" fill="#0b0b0b"/>
+  <rect x="14" y="5" width="5" height="18" fill="#0b0b0b"/>
+  <rect x="8" y="12" width="6" height="4" fill="#0b0b0b"/>
+  <text x="27" y="20.5" fill="#0b0b0b" font-family="'Inter Tight', system-ui, sans-serif" font-weight="600" font-size="19" letter-spacing="0.4">HAZE</text>
+</svg>

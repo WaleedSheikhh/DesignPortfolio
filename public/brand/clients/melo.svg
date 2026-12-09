@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 28" width="110" height="28" fill="none">
+  <rect x="3" y="8" width="4" height="12" rx="2" fill="#0b0b0b"/>
+  <rect x="10" y="5" width="4" height="18" rx="2" fill="#0b0b0b"/>
+  <rect x="17" y="9" width="4" height="10" rx="2" fill="#0b0b0b"/>
+  <text x="29" y="20.5" fill="#0b0b0b" font-family="'Inter Tight', system-ui, sans-serif" font-weight="600" font-size="20" letter-spacing="-0.6">melo</text>
+</svg>

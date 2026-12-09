@@ -1,0 +1,57 @@
+---
+import experience from '../data/experience.json';
+import Pill from './Pill.astro';
+
+const minYear = 2021;
+const maxYear = 2026;
+const span = maxYear - minYear;
+const years = [2021, 2022, 2023, 2024, 2025, 2026];
+---
+
+<section class="timeline-section" aria-labelledby="timeline-heading">
+  <div class="timeline__header">
+    <Pill label="EXPERIENCE • TIMELINE" variant="eyebrow" />
+    <span class="frame-label">2021 — 2026</span>
+  </div>
+  <h2 id="timeline-heading" class="sr-only">Design career timeline</h2>
+
+  <div class="timeline__canvas" data-timeline>
+    <div class="timeline__playhead" data-timeline-playhead aria-hidden="true" />
+    <div class="timeline__years" aria-hidden="true">
+      {years.slice(0, 5).map((y) => (
+        <div class="timeline__tick">{y}</div>
+      ))}
+    </div>
+
+    <div class="timeline__tracks">
+      {experience.map((item) => {
+        const left = ((item.start - minYear) / span) * 100;
+        const width = ((item.end - item.start) / span) * 100;
+        return (
+          <div
+            class="timeline__role"
+            style={`--left: ${left.toFixed(2)}%; --width: ${Math.max(width, 18).toFixed(2)}%;`}
+          >
+            <span class="frame-label">{item.frame} · {item.start}–{item.end === 2026 ? 'Present' : Math.floor(item.end)}</span>
+            <h3 class="timeline__role-title">{item.role}</h3>
+            <p class="timeline__role-company">{item.company}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <ul class="timeline__mobile-list">
+    {experience.map((item) => (
+      <li class="timeline__mobile-row">
+        <div>
+          <h3 class="timeline__role-title">{item.role}</h3>
+          <p class="timeline__role-company">{item.company}</p>
+        </div>
+        <span class="frame-label">
+          {item.start}–{item.end === 2026 ? 'Present' : Math.floor(item.end)}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,67 @@
+---
+import posts from '../data/posts.json';
+import ButtonRoll from './ButtonRoll.astro';
+
+const pageSize = 24;
+---
+
+<section class="post-grid-wrap" aria-label="Social media creative archive">
+  <div class="post-grid" data-post-grid data-page-size={pageSize}>
+    {posts.map((post, idx) => {
+      const hiddenInitially = idx >= pageSize;
+      const isVideo = post.type === 'video';
+      return (
+        <button
+          type="button"
+          class="post-tile"
+          data-post-tile
+          data-client={post.client}
+          data-platform={post.platform}
+          data-aspect={post.aspect}
+          data-type={post.type}
+          data-lightbox-trigger="true"
+          data-lightbox-group="social"
+          data-lightbox-type={post.type}
+          data-lightbox-src={post.src}
+          data-lightbox-poster={post.poster || ''}
+          data-lightbox-caption={`${post.client} · ${post.platform}`}
+          data-lightbox-alt={post.alt}
+          hidden={hiddenInitially}
+        >
+          {isVideo ? (
+            <video
+              class="post-tile__media"
+              poster={post.poster || undefined}
+              muted
+              playsinline
+              loop
+              preload="none"
+              data-hover-video
+            >
+              <source src={post.src} type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src={post.src}
+              alt={post.alt}
+              width="480"
+              height={post.aspect === '9/16' ? 854 : post.aspect === '4/5' ? 600 : 480}
+              loading={idx < 8 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="post-tile__media"
+            />
+          )}
+          <span class="post-tile__badge" aria-hidden="true">
+            {post.client} · {post.platform}
+          </span>
+        </button>
+      );
+    })}
+  </div>
+
+  {posts.length > pageSize && (
+    <div class="post-grid__more" data-load-more-wrap>
+      <ButtonRoll label="Load more" variant="grey" id="social-load-more" />
+    </div>
+  )}
+</section>

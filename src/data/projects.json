@@ -1,0 +1,283 @@
+[
+  {
+    "slug": "kairo-pay",
+    "title": "Kairo mobile banking",
+    "client": "Kairo",
+    "logo": "/brand/clients/kairo.svg",
+    "year": 2026,
+    "role": "Lead product designer",
+    "services": ["UI/UX Design", "Product Design"],
+    "tools": ["Figma", "Framer", "Rive"],
+    "summary": "Reimagining multi-currency onboarding and instant transfers for fast-moving founders.",
+    "challenge": "Kairo's legacy onboarding asked founders for fourteen form screens before showing a live account preview, causing 46% drop-off before KYC verification.",
+    "solution": "We compressed identity verification into a progressive three-step drawer with instant IBAN previews, clear micro-feedback, and unified Figma component tokens across iOS and Android.",
+    "stats": [
+      { "value": 38, "prefix": "+", "suffix": "%", "decimals": 0, "label": "Sign-up conversion" },
+      { "value": 4.8, "prefix": "", "suffix": "★", "decimals": 1, "label": "App Store rating" },
+      { "value": 11, "prefix": "", "suffix": " wk", "decimals": 0, "label": "Ship to launch" }
+    ],
+    "cover": {
+      "type": "image",
+      "src": "/media/projects/kairo-pay/cover.webp",
+      "poster": "/media/projects/kairo-pay/cover.webp",
+      "frame": "Kairo / Cover"
+    },
+    "gallery": [
+      { "src": "/media/projects/kairo-pay/gallery-01.webp", "alt": "Kairo mobile account overview and card controls", "layout": "full", "frame": "Home Canvas 01" },
+      { "src": "/media/projects/kairo-pay/gallery-02.webp", "alt": "Progressive three-step KYC onboarding flow", "layout": "half", "frame": "Onboarding 02" },
+      { "src": "/media/projects/kairo-pay/gallery-03.webp", "alt": "Multi-currency FX quote and instant transfer receipt", "layout": "half", "frame": "FX Transfer 03" },
+      { "src": "/media/projects/kairo-pay/gallery-04.webp", "alt": "Component token library and spacing specifications", "layout": "full", "frame": "Design System 04" }
+    ],
+    "liveUrl": "https://kairo.example.com",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "slug": "veltro-workspace",
+    "title": "Veltro workspace OS",
+    "client": "Veltro",
+    "logo": "/brand/clients/veltro.svg",
+    "year": 2026,
+    "role": "Senior product designer",
+    "services": ["Product Design", "UI/UX Design"],
+    "tools": ["Figma", "Webflow", "Linear"],
+    "summary": "A modular design system and collaborative planning surface for distributed engineering teams.",
+    "challenge": "Rapid feature shipping left Veltro with four competing table implementations, inconsistent keyboard shortcuts, and slow designer-to-engineer handoff.",
+    "solution": "We audited 140 product screens, unified semantic elevation and density tokens, and built a command-first sprint board with crisp visual hierarchy.",
+    "stats": [
+      { "value": 44, "prefix": "-", "suffix": "%", "decimals": 0, "label": "Handoff cycle time" },
+      { "value": 96, "prefix": "", "suffix": "", "decimals": 0, "label": "Core UI components" },
+      { "value": 4.9, "prefix": "", "suffix": "★", "decimals": 1, "label": "Team NPS score" }
+    ],
+    "cover": {
+      "type": "video",
+      "src": "/media/projects/veltro-workspace/cover.mp4",
+      "poster": "/media/projects/veltro-workspace/cover.webp",
+      "frame": "Veltro / Prototype"
+    },
+    "gallery": [
+      { "src": "/media/projects/veltro-workspace/gallery-01.webp", "alt": "Veltro workspace sprint board and command bar", "layout": "full", "frame": "Workspace 01" },
+      { "src": "/media/projects/veltro-workspace/gallery-02.webp", "alt": "Semantic token matrix and spacing rules", "layout": "half", "frame": "Tokens 02" },
+      { "src": "/media/projects/veltro-workspace/gallery-03.webp", "alt": "Keyboard-first issue triage and inspector pane", "layout": "half", "frame": "Inspector 03" }
+    ],
+    "liveUrl": "https://veltro.example.com",
+    "featured": true,
+    "order": 2
+  },
+  {
+    "slug": "nori-wellness",
+    "title": "Nori habit & sleep app",
+    "client": "Nori",
+    "logo": "/brand/clients/nori.svg",
+    "year": 2025,
+    "role": "Product & brand designer",
+    "services": ["UI/UX Design", "Branding"],
+    "tools": ["Figma", "After Effects", "Lottie"],
+    "summary": "Calm daily check-ins, tactile sleep rituals, and a warm visual identity built for retention.",
+    "challenge": "Users loved Nori's audio library but abandoned daily tracking within two weeks because dense charts felt clinical before bedtime.",
+    "solution": "Replaced complex dashboards with gesture-driven wind-down cards, tactile typographic pacing, and a minimal organic brand system.",
+    "stats": [
+      { "value": 62, "prefix": "+", "suffix": "%", "decimals": 0, "label": "Day-30 retention" },
+      { "value": 180, "prefix": "", "suffix": "k", "decimals": 0, "label": "Active installs" },
+      { "value": 9, "prefix": "", "suffix": "", "decimals": 0, "label": "Core mobile flows" }
+    ],
+    "cover": {
+      "type": "reel",
+      "src": "/media/projects/nori-wellness/cover.webp",
+      "poster": "/media/projects/nori-wellness/cover.webp",
+      "frame": "Nori / Mobile Reel",
+      "reel": {
+        "aspect": "9/16",
+        "items": [
+          "/media/projects/nori-wellness/reel-01.webp",
+          "/media/projects/nori-wellness/reel-02.webp",
+          "/media/projects/nori-wellness/reel-03.webp",
+          "/media/projects/nori-wellness/reel-04.webp",
+          "/media/projects/nori-wellness/reel-05.webp",
+          "/media/projects/nori-wellness/reel-06.webp",
+          "/media/projects/nori-wellness/reel-07.webp",
+          "/media/projects/nori-wellness/reel-08.webp",
+          "/media/projects/nori-wellness/reel-09.webp"
+        ]
+      }
+    },
+    "gallery": [
+      { "src": "/media/projects/nori-wellness/gallery-01.webp", "alt": "Nori daily ritual mobile screen suite", "layout": "full", "frame": "Mobile Suite 01" },
+      { "src": "/media/projects/nori-wellness/gallery-02.webp", "alt": "Nori typographic mark and warm palette system", "layout": "half", "frame": "Identity 02" },
+      { "src": "/media/projects/nori-wellness/gallery-03.webp", "alt": "Evening wind-down player interaction states", "layout": "half", "frame": "Audio Player 03" }
+    ],
+    "liveUrl": "",
+    "featured": true,
+    "order": 3
+  },
+  {
+    "slug": "sora-identity",
+    "title": "Sora visual identity",
+    "client": "Sora Studio",
+    "logo": "/brand/clients/sora.svg",
+    "year": 2025,
+    "role": "Brand & packaging designer",
+    "services": ["Branding", "Social Graphics"],
+    "tools": ["Illustrator", "Photoshop", "Figma"],
+    "summary": "Geometric wordmark, tactile packaging system, and launch graphics for a modern ceramics label.",
+    "challenge": "Sora Studio needed a cohesive brand foundation capable of scaling from embossed ceramic boxes to sharp editorial Instagram campaigns.",
+    "solution": "Crafted an architectural monogram, strict grid-driven label templates, and a 40-page brand guideline covering print, web, and social output.",
+    "stats": [
+      { "value": 54, "prefix": "+", "suffix": "%", "decimals": 0, "label": "Launch sell-through" },
+      { "value": 12, "prefix": "", "suffix": " wk", "decimals": 0, "label": "Brand launch" },
+      { "value": 3.2, "prefix": "", "suffix": "×", "decimals": 1, "label": "Social recall" }
+    ],
+    "cover": {
+      "type": "image",
+      "src": "/media/projects/sora-identity/cover.webp",
+      "poster": "/media/projects/sora-identity/cover.webp",
+      "frame": "Sora / Brand Board"
+    },
+    "gallery": [
+      { "src": "/media/projects/sora-identity/gallery-01.webp", "alt": "Sora geometric wordmark construction and grid", "layout": "full", "frame": "Logotype Grid 01" },
+      { "src": "/media/projects/sora-identity/gallery-02.webp", "alt": "Minimalist embossed packaging boxes and hang tags", "layout": "half", "frame": "Packaging 02" },
+      { "src": "/media/projects/sora-identity/gallery-03.webp", "alt": "Editorial launch posters and social cards", "layout": "half", "frame": "Launch Kit 03" }
+    ],
+    "liveUrl": "https://sorastudio.example.com",
+    "featured": true,
+    "order": 4
+  },
+  {
+    "slug": "melo-campaign",
+    "title": "Melo product launch suite",
+    "client": "Melo",
+    "logo": "/brand/clients/melo.svg",
+    "year": 2025,
+    "role": "Brand & social designer",
+    "services": ["Social Graphics", "Branding"],
+    "tools": ["Photoshop", "After Effects", "Figma"],
+    "summary": "Modular launch templates and kinetic social campaigns built for a hardware audio startup.",
+    "challenge": "Melo's marketing team needed dozens of localized launch assets weekly without sacrificing tight typographic craft.",
+    "solution": "Built an interlocking component kit of 36 social layouts, carousel storyboards, and motion presets tailored to Instagram, LinkedIn, and X.",
+    "stats": [
+      { "value": 2.4, "prefix": "", "suffix": "M", "decimals": 1, "label": "Organic impressions" },
+      { "value": 41, "prefix": "+", "suffix": "%", "decimals": 0, "label": "Campaign CTR lift" },
+      { "value": 36, "prefix": "", "suffix": "", "decimals": 0, "label": "Modular templates" }
+    ],
+    "cover": {
+      "type": "reel",
+      "src": "/media/projects/melo-campaign/cover.webp",
+      "poster": "/media/projects/melo-campaign/cover.webp",
+      "frame": "Melo / Social Reel",
+      "reel": {
+        "aspect": "4/5",
+        "items": [
+          "/media/projects/melo-campaign/reel-01.webp",
+          "/media/projects/melo-campaign/reel-02.webp",
+          "/media/projects/melo-campaign/reel-03.webp",
+          "/media/projects/melo-campaign/reel-04.webp",
+          "/media/projects/melo-campaign/reel-05.webp",
+          "/media/projects/melo-campaign/reel-06.webp",
+          "/media/projects/melo-campaign/reel-07.webp",
+          "/media/projects/melo-campaign/reel-08.webp",
+          "/media/projects/melo-campaign/reel-09.webp"
+        ]
+      }
+    },
+    "gallery": [
+      { "src": "/media/projects/melo-campaign/gallery-01.webp", "alt": "Melo hardware launch carousel and social system", "layout": "full", "frame": "Campaign System 01" },
+      { "src": "/media/projects/melo-campaign/gallery-02.webp", "alt": "Typography lockups for Instagram 4:5 posts", "layout": "half", "frame": "Social Kit 02" },
+      { "src": "/media/projects/melo-campaign/gallery-03.webp", "alt": "Animated story frames and product spec overlays", "layout": "half", "frame": "Motion Cards 03" }
+    ],
+    "liveUrl": "",
+    "featured": true,
+    "order": 5
+  },
+  {
+    "slug": "onyx-health",
+    "title": "Onyx patient portal",
+    "client": "Onyx Health",
+    "logo": "/brand/clients/onyx.svg",
+    "year": 2024,
+    "role": "Lead UI/UX designer",
+    "services": ["UI/UX Design", "Product Design"],
+    "tools": ["Figma", "Framer", "Notion"],
+    "summary": "Accessible lab scheduling and prescription tracking designed for clarity under stress.",
+    "challenge": "Patients struggled with dense medical terminology and multi-page appointment pickers, resulting in high support call volume.",
+    "solution": "Redesigned scheduling around plain-language summaries, AA-verified contrast scales, and single-screen time-slot confirmation.",
+    "stats": [
+      { "value": 51, "prefix": "-", "suffix": "%", "decimals": 0, "label": "Booking drop-off" },
+      { "value": 99, "prefix": "", "suffix": "", "decimals": 0, "label": "Accessibility score" },
+      { "value": 14, "prefix": "", "suffix": " wk", "decimals": 0, "label": "Discovery to MVP" }
+    ],
+    "cover": {
+      "type": "video",
+      "src": "/media/projects/onyx-health/cover.mp4",
+      "poster": "/media/projects/onyx-health/cover.webp",
+      "frame": "Onyx / Portal Loop"
+    },
+    "gallery": [
+      { "src": "/media/projects/onyx-health/gallery-01.webp", "alt": "Onyx Health patient dashboard and appointment calendar", "layout": "full", "frame": "Portal Overview 01" },
+      { "src": "/media/projects/onyx-health/gallery-02.webp", "alt": "Plain-language lab report summary cards", "layout": "half", "frame": "Lab Results 02" },
+      { "src": "/media/projects/onyx-health/gallery-03.webp", "alt": "High-contrast mobile booking confirmation sheet", "layout": "half", "frame": "Mobile Booking 03" }
+    ],
+    "liveUrl": "https://onyxhealth.example.com",
+    "featured": true,
+    "order": 6
+  },
+  {
+    "slug": "brik-commerce",
+    "title": "Brik developer storefront",
+    "client": "Brik",
+    "logo": "/brand/clients/brik.svg",
+    "year": 2024,
+    "role": "Product designer",
+    "services": ["Product Design", "UI/UX Design"],
+    "tools": ["Figma", "Framer"],
+    "summary": "Streamlined checkout and hardware configurator for modular workstation accessories.",
+    "challenge": "Technical buyers bounced when compatibility specifications were buried inside PDF manuals away from the product page.",
+    "solution": "Embedded live spec badges, keyboard-friendly variant switching, and a persistent compatibility drawer right inside checkout.",
+    "stats": [
+      { "value": 29, "prefix": "+", "suffix": "%", "decimals": 0, "label": "Cart completion" },
+      { "value": 18, "prefix": "-", "suffix": "%", "decimals": 0, "label": "Return inquiries" }
+    ],
+    "cover": {
+      "type": "image",
+      "src": "/media/projects/brik-commerce/cover.webp",
+      "poster": "/media/projects/brik-commerce/cover.webp",
+      "frame": "Brik / Storefront"
+    },
+    "gallery": [
+      { "src": "/media/projects/brik-commerce/gallery-01.webp", "alt": "Brik interactive hardware configurator canvas", "layout": "full", "frame": "Configurator 01" },
+      { "src": "/media/projects/brik-commerce/gallery-02.webp", "alt": "Modular cart drawer and compatibility matrix", "layout": "half", "frame": "Cart Drawer 02" }
+    ],
+    "liveUrl": "",
+    "featured": false,
+    "order": 7
+  },
+  {
+    "slug": "fablex-social",
+    "title": "Fablex editorial social kit",
+    "client": "Fablex",
+    "logo": "/brand/clients/fablex.svg",
+    "year": 2024,
+    "role": "Brand & social designer",
+    "services": ["Social Graphics", "Branding"],
+    "tools": ["Figma", "Illustrator", "Photoshop"],
+    "summary": "A bold typographic publishing system for weekly founder essays and LinkedIn carousels.",
+    "challenge": "Fablex's editorial team wanted their visual essays to feel unmistakably theirs across crowded feeds in seconds.",
+    "solution": "Created an asymmetric grid system, crisp data-card templates, and high-contrast cover treatments ready for one-click Figma export.",
+    "stats": [
+      { "value": 3.5, "prefix": "", "suffix": "×", "decimals": 1, "label": "Follower growth" },
+      { "value": 48, "prefix": "", "suffix": "", "decimals": 0, "label": "Slide components" }
+    ],
+    "cover": {
+      "type": "image",
+      "src": "/media/projects/fablex-social/cover.webp",
+      "poster": "/media/projects/fablex-social/cover.webp",
+      "frame": "Fablex / Editorial"
+    },
+    "gallery": [
+      { "src": "/media/projects/fablex-social/gallery-01.webp", "alt": "Fablex multi-slide LinkedIn carousel system", "layout": "full", "frame": "Carousel Grid 01" },
+      { "src": "/media/projects/fablex-social/gallery-02.webp", "alt": "Headline lockups and quote card variations", "layout": "half", "frame": "Quote Cards 02" }
+    ],
+    "liveUrl": "",
+    "featured": false,
+    "order": 8
+  }
+]

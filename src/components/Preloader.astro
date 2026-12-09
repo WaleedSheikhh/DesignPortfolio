@@ -1,0 +1,19 @@
+---
+import site from '../data/site.json';
+---
+
+<div class="preloader" data-preloader aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark" data-preloader-mark>
+      <img
+        src="/brand/logomark.svg"
+        alt=""
+        width="36"
+        height="36"
+        class="preloader__square"
+        decoding="async"
+      />
+      <span class="preloader__initials">{site.initials}</span>
+    </div>
+  </div>
+</div>

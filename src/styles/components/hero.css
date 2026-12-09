@@ -1,0 +1,84 @@
+/* Home 8.1 — Hero section */
+.hero {
+  background: var(--bg);
+  min-height: min(40rem, 88svh);
+  padding: calc(var(--header-h) + var(--s-8)) var(--page-x) var(--s-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  max-width: 18ch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.04em;
+}
+
+.hero__line-mask {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.hero__line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.14em;
+  will-change: transform;
+}
+
+.hero__pills {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-1); /* 4px */
+  vertical-align: middle;
+  margin-inline: 0.04em;
+}
+
+.hero__inline {
+  margin-inline: 0.06em;
+}
+
+.hero__sub {
+  margin-top: var(--s-7); /* 48px */
+  font-size: var(--fs-micro); /* 12px */
+  line-height: var(--lh-sub);
+  color: var(--fg-muted);
+  max-width: 46ch;
+}
+
+.hero__sub strong,
+.hero__stat-accent {
+  font-weight: var(--fw-medium);
+  color: var(--accent-text);
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 76svh;
+    padding-top: calc(var(--header-h) + var(--s-7));
+    padding-bottom: var(--s-6);
+  }
+
+  .hero__pills {
+    gap: 2px;
+  }
+
+  .pill--hero {
+    height: 0.75rem;
+    font-size: 0.4375rem;
+    padding: 0 0.45em;
+  }
+}

@@ -1,0 +1,93 @@
+/* Home 8.5 — Design-Tool Canvas Ruler */
+.canvas-ruler {
+  position: relative;
+  background: var(--bg);
+  width: 100%;
+  height: var(--ruler-h); /* 72px */
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  cursor: crosshair;
+}
+
+.canvas-ruler__track {
+  position: relative;
+  height: 100%;
+  width: calc(14 * 8.75vw); /* 122.5vw */
+  display: flex;
+  will-change: transform;
+}
+
+.canvas-ruler__major {
+  position: relative;
+  flex: 0 0 8.75vw;
+  height: 100%;
+  border-left: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+}
+
+.canvas-ruler__label {
+  position: absolute;
+  left: 4px;
+  bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-frame-label); /* 9px */
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.canvas-ruler__minors {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 25%;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  pointer-events: none;
+}
+
+.canvas-ruler__minor {
+  border-right: 1px solid var(--line);
+  height: 100%;
+}
+
+.canvas-ruler__minor:last-child {
+  border-right: 0;
+}
+
+.canvas-ruler__guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0);
+  transition: opacity var(--dur-1) var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.canvas-ruler:hover .canvas-ruler__guide {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .canvas-ruler__track {
+    width: calc(14 * 12vw);
+  }
+
+  .canvas-ruler__major {
+    flex: 0 0 12vw;
+  }
+
+  .canvas-ruler__guide {
+    display: none;
+  }
+}

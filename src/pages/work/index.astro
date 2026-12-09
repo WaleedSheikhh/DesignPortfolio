@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pill from '../../components/Pill.astro';
+import Count from '../../components/Count.astro';
+import FilterPills from '../../components/FilterPills.astro';
+import WorkList from '../../components/WorkList.astro';
+import projects from '../../data/projects.json';
+
+const serviceOptions = ['UI/UX Design', 'Product Design', 'Branding', 'Social Graphics'];
+---
+
+<BaseLayout
+  title="Work — Muhammad Waleed"
+  description="Selected product design, UI/UX, brand identity, and social graphics case studies."
+  ogImage="/og/work.webp"
+>
+  <section class="page-intro">
+    <Pill label="ALL • WORK" variant="eyebrow" />
+    <h1 class="page-intro__title">
+      Work<span data-work-count><Count value={projects.length} /></span>
+    </h1>
+    <p class="page-intro__sub">
+      Product flows, component systems, brand identities, and launch assets shipped for startups and product teams.
+    </p>
+  </section>
+
+  <div class="work-controls" data-work-page>
+    <FilterPills
+      options={serviceOptions}
+      group="work-service"
+      mode="single"
+      paramName="service"
+      ariaLabel="Filter work by service"
+    />
+
+    <div class="view-toggle" role="group" aria-label="Layout view">
+      <button
+        type="button"
+        class="view-toggle__btn"
+        data-view-mode="list"
+        aria-pressed="true"
+      >
+        List
+      </button>
+      <button
+        type="button"
+        class="view-toggle__btn"
+        data-view-mode="grid"
+        aria-pressed="false"
+      >
+        Grid
+      </button>
+    </div>
+  </div>
+
+  <WorkList />
+</BaseLayout>

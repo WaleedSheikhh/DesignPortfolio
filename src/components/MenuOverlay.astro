@@ -1,0 +1,68 @@
+---
+import site from '../data/site.json';
+import ButtonRoll from './ButtonRoll.astro';
+import Count from './Count.astro';
+import Clock from './Clock.astro';
+import Availability from './Availability.astro';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const navItems = [
+  { label: 'Work', count: '01', href: '/work', active: pathname === '/work' || pathname.startsWith('/work/') },
+  { label: 'Social Content', count: '02', href: '/social-content', active: pathname === '/social-content' },
+  { label: 'About Me', count: '03', href: '/about', active: pathname === '/about' },
+  { label: 'Contact', count: '04', href: '/contact', active: pathname === '/contact' },
+];
+
+const socials = [
+  { label: 'Dribbble', href: site.socials.dribbble },
+  { label: 'Behance', href: site.socials.behance },
+  { label: 'Instagram', href: site.socials.instagram },
+  { label: 'LinkedIn', href: site.socials.linkedin },
+];
+---
+
+<div
+  id="mobile-menu-overlay"
+  class="menu-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  aria-hidden="true"
+  data-menu-overlay
+>
+  <nav class="menu-overlay__nav" aria-label="Mobile navigation">
+    {navItems.map((item, idx) => (
+      <div class="menu-overlay__item">
+        <a
+          href={item.href}
+          class="menu-overlay__link"
+          style={`transition-delay: ${idx * 60}ms`}
+          aria-current={item.active ? 'page' : undefined}
+          data-menu-link
+        >
+          <span>{item.label}</span>
+          <Count value={item.count} />
+        </a>
+      </div>
+    ))}
+  </nav>
+
+  <div class="menu-overlay__footer">
+    <div class="menu-overlay__cta">
+      <ButtonRoll label="Let's talk" href="/contact" variant="dark" />
+    </div>
+
+    <div class="menu-overlay__socials">
+      {socials.map((s) => (
+        <a href={s.href} target="_blank" rel="noopener noreferrer">
+          {s.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="menu-overlay__meta">
+      <Clock timezone={site.timezone} />
+      <Availability open={site.availability.open} label={site.availability.label} />
+    </div>
+  </div>
+</div>

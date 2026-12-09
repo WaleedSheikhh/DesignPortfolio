@@ -1,0 +1,135 @@
+/* Design tokens — Muhammad Waleed Portfolio
+ * Starting values match §5 of the specification.
+ * TODO: Swap display/text font families below if replacing self-hosted Inter Tight / Inter.
+ */
+:root {
+  /* Colour primitives */
+  --c-paper: #faf9f6;
+  --c-mist: #ecebe8;
+  --c-frame: #e2e1dd;
+  --c-pill: #e6e5e1;
+  --c-white: #ffffff;
+  --c-black: #0b0b0b;
+  --c-grey-600: #6a6965;
+  --c-grey-500: #8e8d89;
+  --c-grey-300: #c9c8c4;
+  --c-orange-500: #f2481d;
+  --c-orange-700: #c23510;
+  --c-orange-200: #ffb59e;
+  --c-maroon-900: #2a0904;
+  --c-maroon-700: #5e1608;
+
+  /* Semantic surfaces & ink */
+  --bg: var(--c-paper);
+  --bg-alt: var(--c-mist);
+  --fg: var(--c-black);
+  --fg-muted: var(--c-grey-600);      /* AA on paper and mist */
+  --accent: var(--c-orange-500);      /* fills, icons, large text, selection handles */
+  --accent-text: var(--c-orange-700); /* orange text under 24px (AA) */
+  --line: var(--c-grey-300);
+  --focus: var(--c-orange-500);
+  --header-blur-bg: rgba(250, 249, 246, 0.92);
+  --modal-scrim: rgba(11, 11, 11, 0.88);
+  --grad-banner: radial-gradient(120% 140% at 55% 50%, var(--c-maroon-700), var(--c-maroon-900));
+
+  /* Typography */
+  /* TODO: Add your commercial display/text font family name before "Inter Tight" / "Inter" */
+  --font-display: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-display: 600;
+  --lh-display: 0.92;
+  --lh-tight: 1.15;
+  --lh-quote: 1.2;
+  --lh-sub: 1.35;
+  --lh-body: 1.5;
+  --ls-display: -0.055em;
+  --ls-quote: -0.01em;
+  --ls-pill: 0.06em;
+
+  /* Type scale */
+  --fs-hero: clamp(3rem, 1.4rem + 7.1vw, 8.5rem);        /* 48 -> 136px */
+  --fs-display: clamp(2.75rem, 1.37rem + 6.13vw, 7.5rem); /* 44 -> 120px */
+  --fs-h2: clamp(2.5rem, 1.34rem + 5.16vw, 6.5rem);       /* 40 -> 104px */
+  --fs-cta: clamp(2.25rem, 1.45rem + 3.55vw, 5rem);       /* 36 -> 80px */
+  --fs-h3: clamp(1.5rem, 1.21rem + 1.29vw, 2.5rem);       /* 24 -> 40px */
+  --fs-stat: clamp(2.25rem, 1.74rem + 2.26vw, 4rem);      /* 36 -> 64px */
+  --fs-lead: clamp(1.25rem, 1.1rem + 0.65vw, 1.75rem);    /* 20 -> 28px */
+  --fs-quote: clamp(1rem, 0.93rem + 0.32vw, 1.25rem);     /* 16 -> 20px */
+  --fs-quote-mark: 3.5rem;                                /* 56px */
+  --fs-body: clamp(0.9375rem, 0.9rem + 0.16vw, 1.0625rem);/* 15 -> 17px */
+  --fs-email: 0.9375rem;                                  /* 15px */
+  --fs-small: 0.8125rem;                                  /* 13px */
+  --fs-micro: 0.75rem;                                    /* 12px */
+  --fs-meta-sm: 0.6875rem;                                /* 11px */
+  --fs-pill: clamp(0.5625rem, 0.53rem + 0.16vw, 0.6875rem);/* 9 -> 11px */
+  --fs-frame-label: 0.5625rem;                            /* 9px */
+  --fs-marquee-label: 0.5rem;                             /* 8px */
+  --fs-count: clamp(0.75rem, 0.64rem + 0.48vw, 1.125rem);
+  --fs-wordmark: 21vw;
+
+  /* Layout */
+  --container: 100rem;
+  --page-x: clamp(0.75rem, 0.68rem + 0.32vw, 1rem);
+  --gutter: clamp(0.75rem, 0.53rem + 0.97vw, 1.5rem);
+  --section-y: clamp(5rem, 3.55rem + 6.45vw, 10rem);
+  --header-h: 3.25rem;
+
+  /* Spacing (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+
+  /* Component-specific tokens */
+  --logo-mark-size: 1.375rem;   /* 22px */
+  --dot-size: 0.5rem;           /* 8px */
+  --arrow-btn-size: 1.75rem;    /* 28px */
+  --avatar-size: 1.5rem;        /* 24px */
+  --city-badge-size: 1.75rem;   /* 28px */
+  --progress-track-w: 8.75rem;  /* 140px */
+  --ruler-h: 4.5rem;            /* 72px */
+  --frame-h: 7rem;              /* 112px */
+  --marquee-h: 4.5rem;          /* 72px */
+
+  /* Shape */
+  --r-card: 4px;
+  --r-inline: 0.12em;
+  --r-thumb: 6px;
+  --r-pill: 999px;
+  --inline-h: 0.86em;
+  --handle: 6px;
+
+  /* Z-index */
+  --z-footer: 0;
+  --z-main: 1;
+  --z-header: 100;
+  --z-menu: 200;
+  --z-modal: 300;
+  --z-loader: 400;
+  --z-wipe: 450;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --dur-3: 500ms;
+  --dur-4: 800ms;
+  --dur-5: 1200ms;
+  --dur-menu: 700ms;
+  --dur-wipe: 600ms;
+  --stagger-line: 80ms;
+  --stagger-item: 60ms;
+  --marquee: 40s;
+  --marquee-mobile: 50s;
+  --flip: 700ms;
+}

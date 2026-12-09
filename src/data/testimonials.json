@@ -1,0 +1,62 @@
+[
+  {
+    "quote": "Waleed turned a fourteen-step maze into a three-minute flow people actually enjoy.",
+    "name": "Tariq Mansoor",
+    "role": "Head of Product",
+    "company": "Kairo",
+    "avatar": "/media/about/avatar-01.webp",
+    "logo": "/brand/clients/kairo.svg",
+    "thumb": "/media/projects/kairo-pay/reel-thumb.webp",
+    "projectSlug": "kairo-pay"
+  },
+  {
+    "quote": "Our engineers finally trust the Figma files. Every state, token, and edge case is crystal clear.",
+    "name": "Elena Rostova",
+    "role": "VP of Engineering",
+    "company": "Veltro",
+    "avatar": "/media/about/avatar-02.webp",
+    "logo": "/brand/clients/veltro.svg",
+    "thumb": "/media/projects/veltro-workspace/reel-thumb.webp",
+    "projectSlug": "veltro-workspace"
+  },
+  {
+    "quote": "Retention jumped within weeks of launch. The mobile cadence feels effortless and calm.",
+    "name": "Hannah Kim",
+    "role": "Co-Founder",
+    "company": "Nori",
+    "avatar": "/media/about/avatar-03.webp",
+    "logo": "/brand/clients/nori.svg",
+    "thumb": "/media/projects/nori-wellness/reel-01.webp",
+    "projectSlug": "nori-wellness"
+  },
+  {
+    "quote": "He built a visual identity that works just as sharply on stoneware boxes as on social.",
+    "name": "Sana Alvi",
+    "role": "Creative Director",
+    "company": "Sora Studio",
+    "avatar": "/media/about/avatar-04.webp",
+    "logo": "/brand/clients/sora.svg",
+    "thumb": "/media/projects/sora-identity/reel-thumb.webp",
+    "projectSlug": "sora-identity"
+  },
+  {
+    "quote": "Thirty-six modular templates gave our team weeks of launch momentum from day one.",
+    "name": "Marcus Vance",
+    "role": "Growth Lead",
+    "company": "Melo",
+    "avatar": "/media/about/avatar-05.webp",
+    "logo": "/brand/clients/melo.svg",
+    "thumb": "/media/projects/melo-campaign/reel-01.webp",
+    "projectSlug": "melo-campaign"
+  },
+  {
+    "quote": "Accessible, calm, and zero hand-holding required. Our booking drop-off was cut in half.",
+    "name": "Dr. Nadia Okafor",
+    "role": "Director of Digital Care",
+    "company": "Onyx Health",
+    "avatar": "/media/about/avatar-06.webp",
+    "logo": "/brand/clients/onyx.svg",
+    "thumb": "/media/projects/onyx-health/reel-thumb.webp",
+    "projectSlug": "onyx-health"
+  }
+]

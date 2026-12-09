@@ -1,0 +1,66 @@
+[
+  {
+    "id": "01",
+    "name": "UI/UX Design",
+    "before": "UI/UX",
+    "after": "design",
+    "media": {
+      "type": "video",
+      "src": ["/media/services/uiux.mp4"],
+      "poster": "/media/services/uiux-poster.webp",
+      "alt": "Interactive UI flow and prototype navigation recording"
+    },
+    "description": "Research-backed user flows, clean information architecture, and high-craft interfaces built to convert and delight.",
+    "deliverables": ["Research", "Wireframes", "Prototypes", "Usability testing"]
+  },
+  {
+    "id": "02",
+    "name": "Product Design",
+    "before": "Product",
+    "after": "design",
+    "media": {
+      "type": "video",
+      "src": ["/media/services/product.mp4"],
+      "poster": "/media/services/product-poster.webp",
+      "alt": "Scalable component tokens and web application mockup loop"
+    },
+    "description": "End-to-end digital product architecture from zero-to-one MVPs to scalable multi-platform design systems.",
+    "deliverables": ["Design systems", "MVP design", "Interaction design", "Dev handoff"]
+  },
+  {
+    "id": "03",
+    "name": "Branding",
+    "before": "Branding",
+    "after": "",
+    "media": {
+      "type": "flip",
+      "src": [
+        "/media/services/brand-01.webp",
+        "/media/services/brand-02.webp",
+        "/media/services/brand-03.webp",
+        "/media/services/brand-04.webp"
+      ],
+      "alt": "Brand identity marks, typography grids, and packaging specimens"
+    },
+    "description": "Distinctive visual systems, geometric wordmarks, and cohesive brand rules engineered to stand out across every touchpoint.",
+    "deliverables": ["Logo", "Visual identity", "Guidelines", "Packaging"]
+  },
+  {
+    "id": "04",
+    "name": "Social Graphics",
+    "before": "Social",
+    "after": "graphics",
+    "media": {
+      "type": "flip",
+      "src": [
+        "/media/services/social-01.webp",
+        "/media/services/social-02.webp",
+        "/media/services/social-03.webp",
+        "/media/services/social-04.webp"
+      ],
+      "alt": "Campaign launch carousels, social templates, and motion graphics"
+    },
+    "description": "Scroll-stopping launch visuals, modular social kits, and crisp editorial carousels designed for high-growth teams.",
+    "deliverables": ["Post templates", "Campaign graphics", "Carousels", "Motion posts"]
+  }
+]

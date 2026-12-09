@@ -1,0 +1,56 @@
+---
+import services from '../data/services.json';
+import Pill from './Pill.astro';
+import Count from './Count.astro';
+import InlineMedia from './InlineMedia.astro';
+---
+
+<section class="services-section" aria-labelledby="services-heading">
+  <div class="services-section__header">
+    <h2 id="services-heading" class="sr-only">Services and capabilities</h2>
+    <Pill label="WHAT • I DO" variant="eyebrow" />
+  </div>
+
+  <div class="services-list" data-services-list>
+    {services.map((svc, idx) => {
+      const active = idx === 0;
+      const panelId = `service-panel-${svc.id}`;
+      return (
+        <div
+          class:list={['service-row', { 'is-active': active }]}
+          data-service-row={idx}
+        >
+          <button
+            type="button"
+            class="service-row__trigger"
+            aria-expanded={active ? 'true' : 'false'}
+            aria-controls={panelId}
+            data-service-trigger={idx}
+          >
+            <span class="service-row__word">{svc.before}</span>
+            <InlineMedia
+              type={svc.media.type as 'video' | 'flip'}
+              src={svc.media.src}
+              poster={svc.media.poster}
+              alt={svc.media.alt}
+              variant="service"
+            />
+            {svc.after && <span class="service-row__word">{svc.after}</span>}
+            <Count value={svc.id} pad={2} />
+          </button>
+
+          <div id={panelId} class="service-row__details" data-service-details>
+            <div class="service-row__details-inner">
+              <p class="service-row__desc">{svc.description}</p>
+              <div class="service-row__pills">
+                {svc.deliverables.map((del) => (
+                  <Pill label={del} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>

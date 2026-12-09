@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pill from '../../components/Pill.astro';
+import ButtonRoll from '../../components/ButtonRoll.astro';
+import projects from '../../data/projects.json';
+import testimonials from '../../data/testimonials.json';
+import site from '../../data/site.json';
+
+export function getStaticPaths() {
+  const ordered = [...projects].sort((a, b) => a.order - b.order);
+  return ordered.map((project, idx) => {
+    const nextProject = ordered[(idx + 1) % ordered.length];
+    const testimonial = testimonials.find((t) => t.projectSlug === project.slug) || null;
+    return {
+      params: { slug: project.slug },
+      props: { project, nextProject, testimonial },
+    };
+  });
+}
+
+const { project, nextProject, testimonial } = Astro.props;
+
+const creativeWorkSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.title,
+  description: project.summary,
+  datePublished: String(project.year),
+  creator: {
+    '@type': 'Person',
+    name: site.name,
+  },
+  image: new URL(project.cover.poster || project.cover.src, Astro.site || 'https://muhammadwaleed.design').toString(),
+};
+---
+
+<BaseLayout
+  title={`${project.title} — ${site.name}`}
+  description={project.summary}
+  ogImage={`/og/work-${project.slug}.webp`}
+  structuredData={creativeWorkSchema}
+>
+  <article data-case-study>
+    <header class="page-intro">
+      <a href="/work" class="page-intro__back">
+        <span aria-hidden="true">←</span> Work
+      </a>
+      <h1 class="page-intro__title">{project.title}</h1>
+    </header>
+
+    <dl class="case-meta">
+      <div>
+        <dt class="case-meta__label">Client</dt>
+        <dd class="case-meta__val">{project.client}</dd>
+      </div>
+      <div>
+        <dt class="case-meta__label">Year</dt>
+        <dd class="case-meta__val tabular">{project.year}</dd>
+      </div>
+      <div>
+        <dt class="case-meta__label">Role</dt>
+        <dd class="case-meta__val">{project.role}</dd>
+      </div>
+      <div>
+        <dt class="case-meta__label">Services</dt>
+        <dd class="case-meta__pills">
+          {project.services.map((svc: string) => (
+            <Pill label={svc} />
+          ))}
+        </dd>
+      </div>
+    </dl>
+
+    <div class="case-subbar">
+      <div class="case-tools">
+        <span class="frame-label">TOOLS</span>
+        <span>{project.tools.join(' · ')}</span>
+      </div>
+
+      {project.liveUrl && (
+        <ButtonRoll
+          label="Visit live site"
+          href={project.liveUrl}
+          target="_blank"
+          icon="↗"
+          variant="grey"
+        />
+      )}
+    </div>
+
+    <div class="case-cover">
+      <div class="case-cover__frame">
+        {project.cover.type === 'video' ? (
+          <video
+            class="case-cover__media"
+            poster={project.cover.poster || undefined}
+            muted
+            playsinline
+            loop
+            preload="none"
+            data-case-cover-media
+            data-viewport-video
+          >
+            <source src={project.cover.src} type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            src={project.cover.poster || project.cover.src}
+            alt={`${project.title} cover frame`}
+            width="1440"
+            height="810"
+            loading="eager"
+            decoding="async"
+            class="case-cover__media"
+            data-case-cover-media
+          />
+        )}
+      </div>
+    </div>
+
+    <section class="case-story" aria-label="Case study narrative">
+      <div class="case-story__row">
+        <div>
+          <Pill label="OVERVIEW" variant="eyebrow" />
+        </div>
+        <p class="case-story__text">{project.summary}</p>
+      </div>
+
+      <div class="case-story__row">
+        <div>
+          <Pill label="CHALLENGE" variant="eyebrow" />
+        </div>
+        <p class="case-story__text">{project.challenge}</p>
+      </div>
+
+      <div class="case-story__row">
+        <div>
+          <Pill label="SOLUTION" variant="eyebrow" />
+        </div>
+        <p class="case-story__text">{project.solution}</p>
+      </div>
+    </section>
+
+    <section class="case-gallery" aria-label="Project screens and artboards">
+      {project.gallery.map((item: any) => (
+        <figure
+          class:list={[
+            'case-gallery__item',
+            item.layout === 'full' ? 'case-gallery__item--full' : 'case-gallery__item--half',
+          ]}
+        >
+          <figcaption class="frame-label">Frame — {item.frame}</figcaption>
+          <div class="case-gallery__media-wrap" data-gallery-reveal>
+            <img
+              src={item.src}
+              alt={item.alt}
+              width={item.layout === 'full' ? 1400 : 720}
+              height={item.layout === 'full' ? 875 : 540}
+              loading="lazy"
+              decoding="async"
+              class="case-gallery__img"
+            />
+          </div>
+        </figure>
+      ))}
+    </section>
+
+    <section class="case-results" aria-label="Outcomes">
+      <div>
+        <Pill label="RESULTS" variant="eyebrow" />
+      </div>
+      <div class="case-results__grid">
+        {project.stats.map((st: any) => (
+          <div class="work-info__stat">
+            <span
+              class="work-info__stat-val"
+              data-count-up
+              data-value={st.value}
+              data-prefix={st.prefix || ''}
+              data-suffix={st.suffix || ''}
+              data-decimals={st.decimals || 0}
+            >
+              {st.prefix || ''}{st.decimals ? st.value.toFixed(st.decimals) : st.value}{st.suffix || ''}
+            </span>
+            <span class="work-info__stat-label">{st.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {testimonial && (
+      <section class="case-testimonial" aria-label="Client testimonial">
+        <div>
+          <Pill label="CLIENT • NOTE" variant="eyebrow" />
+        </div>
+        <div class="case-testimonial__card">
+          <div class="testimonial-card__top">
+            <blockquote class="testimonial-card__quote">{testimonial.quote}</blockquote>
+            <span class="testimonial-card__mark" aria-hidden="true">”</span>
+          </div>
+          <div class="testimonial-card__author">
+            <img
+              src={testimonial.avatar}
+              alt={testimonial.name}
+              width="24"
+              height="24"
+              loading="lazy"
+              decoding="async"
+              class="testimonial-card__avatar"
+            />
+            <div>
+              <div class="testimonial-card__name">{testimonial.name}</div>
+              <div class="testimonial-card__role">{testimonial.role}, {testimonial.company}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="case-next" aria-label="Next case study">
+      <Pill label="NEXT • PROJECT" variant="eyebrow" />
+      <div>
+        <a href={`/work/${nextProject.slug}`} class="case-next__link">
+          <span>{nextProject.title}</span>
+          <span class="case-next__inline" aria-hidden="true">
+            <img
+              src={nextProject.cover.poster || nextProject.cover.src}
+              alt=""
+              width="210"
+              height="120"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

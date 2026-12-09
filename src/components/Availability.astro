@@ -1,0 +1,20 @@
+---
+interface Props {
+  open: boolean;
+  label: string;
+  class?: string;
+}
+
+const { open, label, class: className = '' } = Astro.props;
+---
+
+<span class={['availability', className].filter(Boolean).join(' ')}>
+  <span
+    class={[
+      'availability__dot',
+      open ? 'availability__dot--open' : 'availability__dot--closed',
+    ].join(' ')}
+    aria-hidden="true"
+  />
+  <span>{label}</span>
+</span>

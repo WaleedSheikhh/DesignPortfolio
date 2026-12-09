@@ -1,0 +1,48 @@
+---
+import site from '../data/site.json';
+import Pill from './Pill.astro';
+import InlineMedia from './InlineMedia.astro';
+---
+
+<section class="hero" aria-label="Introduction">
+  <h1 class="hero__title" data-hero-title>
+    <span class="sr-only">
+      I design UI/UX, Product, and Branding products people love to use.
+    </span>
+
+    <span class="hero__line-mask" aria-hidden="true">
+      <span class="hero__line" data-hero-line>
+        <span>I design</span>
+        <span class="hero__pills" data-hero-pills>
+          <Pill label="UI/UX" variant="hero" />
+          <Pill label="Product" variant="hero" />
+          <Pill label="Branding" variant="hero" />
+        </span>
+      </span>
+    </span>
+
+    <span class="hero__line-mask" aria-hidden="true">
+      <span class="hero__line" data-hero-line>
+        <span>products</span>
+        <InlineMedia
+          type="flip"
+          src={site.heroFrames}
+          variant="hero"
+          class="hero__inline"
+        />
+        <span>people</span>
+      </span>
+    </span>
+
+    <span class="hero__line-mask" aria-hidden="true">
+      <span class="hero__line" data-hero-line>
+        <span>love to use</span>
+      </span>
+    </span>
+  </h1>
+
+  <p class="hero__sub" data-hero-sub>
+    Independent designer helping startups and brands look sharp and work beautifully.<br />
+    <span class="hero__stat-accent">{site.stats.projectsShipped}+ projects shipped</span> for {site.stats.clients} clients since {site.stats.sinceYear}.
+  </p>
+</section>

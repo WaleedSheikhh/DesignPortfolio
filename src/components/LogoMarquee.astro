@@ -1,0 +1,43 @@
+---
+import clients from '../data/clients.json';
+---
+
+<section class="logo-marquee" aria-label="Selected client teams">
+  <div class="logo-marquee__track">
+    {[0, 1].map((dup) => (
+      <div class="logo-marquee__group" aria-hidden={dup === 1 ? 'true' : undefined}>
+        <div class="logo-marquee__label-block">
+          <span class="logo-marquee__icons" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <rect x="1" y="1" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <circle cx="5" cy="5" r="3.6" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M5 1.2L8.8 8.5H1.2L5 1.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="logo-marquee__text">
+            TRUSTED BY<br />GREAT TEAMS
+          </span>
+        </div>
+
+        {clients.map((c) => (
+          <div class="logo-marquee__item">
+            <img
+              src={c.logo}
+              alt={dup === 0 ? c.name : ''}
+              width="120"
+              height={c.height}
+              loading="eager"
+              decoding="async"
+              class="logo-marquee__logo"
+              style={`height: ${c.height}px`}
+            />
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

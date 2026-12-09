@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Pill from '../components/Pill.astro';
+import ButtonRoll from '../components/ButtonRoll.astro';
+---
+
+<BaseLayout
+  title="404 — Frame Not Found"
+  description="The requested page could not be found on this canvas."
+>
+  <section class="hero" aria-label="Page not found">
+    <Pill label="ERROR • 404" variant="eyebrow" />
+    <h1 class="hero__title" style="margin-top: var(--s-5);">
+      <span class="hero__line-mask">
+        <span class="hero__line" data-hero-line>Frame not</span>
+      </span>
+      <span class="hero__line-mask">
+        <span class="hero__line" data-hero-line>found on this</span>
+      </span>
+      <span class="hero__line-mask">
+        <span class="hero__line" data-hero-line>canvas</span>
+      </span>
+    </h1>
+    <p class="hero__sub">
+      The artboard you requested has moved or doesn't exist.
+    </p>
+    <div style="margin-top: var(--s-6);">
+      <ButtonRoll label="Back to home" href="/" variant="dark" icon="↗" />
+    </div>
+  </section>
+</BaseLayout>

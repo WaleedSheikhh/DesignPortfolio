@@ -1,0 +1,30 @@
+[
+  {
+    "role": "Visual & Brand Designer",
+    "company": "Northline Digital",
+    "start": 2021,
+    "end": 2022,
+    "frame": "Role / 01"
+  },
+  {
+    "role": "UI/UX Designer",
+    "company": "Kiteform Studio",
+    "start": 2022,
+    "end": 2023.5,
+    "frame": "Role / 02"
+  },
+  {
+    "role": "Senior Product Designer",
+    "company": "Veltro Systems",
+    "start": 2023.5,
+    "end": 2025,
+    "frame": "Role / 03"
+  },
+  {
+    "role": "Independent Product & Brand Designer",
+    "company": "Muhammad Waleed Studio",
+    "start": 2025,
+    "end": 2026,
+    "frame": "Role / 04"
+  }
+]

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Pill from '../components/Pill.astro';
+import Count from '../components/Count.astro';
+import CurvedReel from '../components/CurvedReel.astro';
+import FilterPills from '../components/FilterPills.astro';
+import PostGrid from '../components/PostGrid.astro';
+import posts from '../data/posts.json';
+
+const clientOptions = Array.from(new Set(posts.map((p) => p.client)));
+const platformOptions = ['Instagram', 'LinkedIn', 'TikTok', 'X'];
+const reelPosts = posts.slice(0, 9).map((p) => ({
+  src: p.type === 'video' ? (p.poster || p.src) : p.src,
+  alt: p.alt,
+  aspect: p.aspect,
+}));
+---
+
+<BaseLayout
+  title="Social Content — Muhammad Waleed"
+  description="Campaign graphics, launch visuals, carousels, and motion posts designed for startups and creative teams."
+  ogImage="/og/social-content.webp"
+>
+  <section class="page-intro page-intro--center">
+    <Pill label="SOCIAL • CONTENT" variant="eyebrow" />
+    <h1 class="page-intro__title">
+      Social content<Count value={posts.length} />
+    </h1>
+    <p class="page-intro__sub">
+      Modular post systems, launch campaigns, editorial carousels, and short-form motion pieces.
+    </p>
+  </section>
+
+  <div class="social-reel-wrap">
+    <CurvedReel items={reelPosts} aspect="4/5" hero={true} scrub={true} />
+  </div>
+
+  <div class="social-filters" data-social-page>
+    <div class="social-filters__row">
+      <span class="social-filters__label">Client</span>
+      <FilterPills
+        options={clientOptions}
+        group="client"
+        mode="multi"
+        paramName="client"
+        ariaLabel="Filter posts by client"
+      />
+    </div>
+
+    <div class="social-filters__row">
+      <span class="social-filters__label">Platform</span>
+      <FilterPills
+        options={platformOptions}
+        group="platform"
+        mode="multi"
+        paramName="platform"
+        ariaLabel="Filter posts by platform"
+      />
+    </div>
+  </div>
+
+  <PostGrid />
+</BaseLayout>

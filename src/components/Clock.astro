@@ -1,0 +1,52 @@
+---
+interface Props {
+  timezone: string;
+  class?: string;
+}
+
+const { timezone, class: className = '' } = Astro.props;
+
+function formatClock(tz: string): string {
+  const now = new Date();
+  const timeStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  })
+    .format(now)
+    .replace(/\u202F/g, ' ');
+
+  const dateStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz,
+    weekday: 'long',
+    month: 'short',
+    day: 'numeric',
+  }).format(now);
+
+  const tzPart =
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: tz,
+      timeZoneName: 'shortOffset',
+    })
+      .formatToParts(now)
+      .find((p) => p.type === 'timeZoneName')?.value || 'GMT+00';
+
+  const offset =
+    tzPart === 'GMT' || tzPart === 'UTC'
+      ? 'GMT+00'
+      : tzPart.replace(/GMT([+-])(\d)(?!\d)/, 'GMT$10$2');
+
+  return `${timeStr} ${dateStr} (${offset})`;
+}
+
+const initialText = formatClock(timezone);
+---
+
+<time
+  class={['live-clock', className].filter(Boolean).join(' ')}
+  data-clock
+  data-clock-tz={timezone}
+>
+  {initialText}
+</time>

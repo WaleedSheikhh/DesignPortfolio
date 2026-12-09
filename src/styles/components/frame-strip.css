@@ -1,0 +1,172 @@
+/* Home 8.6b — Design-Tool Canvas FrameStrip */
+.frame-strip {
+  margin-top: 7.5rem; /* 120px */
+  padding-bottom: var(--s-9);
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem; /* 28px between rows */
+}
+
+.frame-strip__row {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  will-change: transform;
+}
+
+.frame-strip__row--2 {
+  margin-left: -9rem;
+}
+
+.frame-strip__group {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4); /* 16px */
+  padding-right: var(--s-4);
+}
+
+.frame-strip__group--clone {
+  display: none;
+}
+
+.frame-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.frame-item__label {
+  margin-bottom: var(--s-1);
+  white-space: nowrap;
+}
+
+.frame-item__artboard {
+  position: relative;
+  height: var(--frame-h); /* 112px */
+  padding: 8px;
+  background: var(--c-frame);
+  border-radius: var(--r-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1px transparent;
+  transition: box-shadow var(--dur-2) var(--ease-soft);
+}
+
+.frame-item__thumb {
+  height: 100%;
+  width: auto;
+  border-radius: 2px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Selection handles */
+.frame-item__handle {
+  position: absolute;
+  width: var(--handle);
+  height: var(--handle);
+  background: var(--c-white);
+  border: 1px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-soft), transform 250ms var(--ease-soft);
+}
+
+.frame-item__handle--tl { top: -3px; left: -3px; }
+.frame-item__handle--tr { top: -3px; right: -3px; }
+.frame-item__handle--bl { bottom: -3px; left: -3px; }
+.frame-item__handle--br { bottom: -3px; right: -3px; }
+
+.frame-item__size-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -1.35rem;
+  transform: translateX(-50%) scale(0.6);
+  background: var(--accent);
+  color: var(--c-white);
+  font-size: var(--fs-frame-label); /* 9px */
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-soft), transform 250ms var(--ease-soft);
+  z-index: 3;
+}
+
+.frame-item:hover .frame-item__artboard,
+.frame-item:focus-visible .frame-item__artboard {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.frame-item:hover .frame-item__handle,
+.frame-item:focus-visible .frame-item__handle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.frame-item:hover .frame-item__size-tag,
+.frame-item:focus-visible .frame-item__size-tag {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+@keyframes frame-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes frame-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 520px) {
+  .frame-strip {
+    margin-top: var(--s-8);
+    padding-bottom: var(--s-8);
+  }
+
+  .frame-strip__row--2 {
+    margin-left: 0;
+  }
+
+  .frame-strip__group--clone {
+    display: flex;
+  }
+
+  .frame-strip__row--1 {
+    animation: frame-marquee-left var(--marquee-mobile) linear infinite;
+  }
+
+  .frame-strip__row--2 {
+    animation: frame-marquee-right var(--marquee-mobile) linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-strip__row--1,
+  .frame-strip__row--2 {
+    animation: none;
+  }
+
+  .frame-strip__group--clone {
+    display: none;
+  }
+
+  .frame-item__handle,
+  .frame-item__size-tag {
+    transition: none;
+  }
+}

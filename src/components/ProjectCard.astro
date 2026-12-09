@@ -1,0 +1,120 @@
+---
+import CurvedReel from './CurvedReel.astro';
+import Pill from './Pill.astro';
+
+interface Stat {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  label: string;
+}
+
+interface Project {
+  slug: string;
+  title: string;
+  client: string;
+  logo: string;
+  services: string[];
+  summary: string;
+  stats: Stat[];
+  cover: {
+    type: string;
+    src: string;
+    poster?: string;
+    frame?: string;
+    reel?: {
+      aspect: '9/16' | '4/5' | '1/1';
+      items: string[];
+    };
+  };
+}
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const frameLabel = project.cover.frame || `${project.client} / Cover`;
+const reelItems = project.cover.reel?.items?.map((src, i) => ({
+  src,
+  alt: `${project.title} screen ${i + 1}`,
+})) || [];
+---
+
+<article
+  class="project-card"
+  style={`--i: ${index};`}
+  data-work-card={index}
+>
+  <span class="frame-label project-card__frame-label">{frameLabel}</span>
+
+  <a
+    href={`/work/${project.slug}`}
+    class="project-card__media-link"
+    aria-label={`View case study: ${project.title}`}
+  >
+    {project.cover.type === 'video' ? (
+      <video
+        class="project-card__media"
+        poster={project.cover.poster || undefined}
+        muted
+        playsinline
+        loop
+        preload="none"
+        data-viewport-video
+      >
+        <source src={project.cover.src} type="video/mp4" />
+      </video>
+    ) : project.cover.type === 'reel' ? (
+      <CurvedReel
+        items={reelItems}
+        aspect={project.cover.reel?.aspect || '9/16'}
+        scrub={true}
+      />
+    ) : (
+      <img
+        src={project.cover.src}
+        alt={`${project.title} cover`}
+        width="1280"
+        height="720"
+        loading={index === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+        class="project-card__media"
+      />
+    )}
+  </a>
+
+  <div class="project-card__mobile-info">
+    <img
+      src={project.logo}
+      alt={project.client}
+      width="120"
+      height="28"
+      loading="lazy"
+      decoding="async"
+      class="work-info__logo"
+    />
+    <h3 class="work-info__title">{project.title}</h3>
+    <div class="work-info__services">
+      {project.services.map((svc) => (
+        <Pill label={svc} />
+      ))}
+    </div>
+    <p class="work-info__summary">{project.summary}</p>
+    <div class="work-info__stats">
+      {project.stats.map((st) => (
+        <div class="work-info__stat">
+          <span class="work-info__stat-val">
+            {st.prefix || ''}{st.decimals ? st.value.toFixed(st.decimals) : st.value}{st.suffix || ''}
+          </span>
+          <span class="work-info__stat-label">{st.label}</span>
+        </div>
+      ))}
+    </div>
+    <a href={`/work/${project.slug}`} class="work-info__link">
+      /work/{project.slug} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>

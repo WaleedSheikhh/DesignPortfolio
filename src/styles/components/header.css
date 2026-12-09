@@ -1,0 +1,107 @@
+/* Fixed global header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  height: var(--header-h);
+  padding-inline: var(--page-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  transition: background-color var(--dur-2) var(--ease-out), backdrop-filter var(--dur-2) var(--ease-out);
+  will-change: transform;
+}
+
+.site-header.is-scrolled {
+  background: var(--header-blur-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.site-header__mark {
+  width: var(--logo-mark-size);
+  height: var(--logo-mark-size);
+  flex-shrink: 0;
+}
+
+.site-header__name {
+  font-family: var(--font-display);
+  font-size: 1rem; /* 16px */
+  font-weight: var(--fw-display);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem; /* 20px */
+}
+
+.site-header__link {
+  position: relative;
+  font-size: var(--fs-small); /* 13px */
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  padding-block: 0.2em;
+}
+
+.site-header__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.site-header__link:hover::after,
+.site-header__link:focus-visible::after,
+.site-header__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.site-header__menu-btn {
+  display: none;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  padding: 0.4em 0.8em;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--c-white);
+  z-index: 2;
+}
+
+@media (max-width: 767px) {
+  .site-header__nav,
+  .site-header__actions {
+    display: none;
+  }
+
+  .site-header__menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

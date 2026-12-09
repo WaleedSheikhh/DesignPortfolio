@@ -1,0 +1,12 @@
+---
+interface Props {
+  value: number | string;
+  pad?: number;
+  class?: string;
+}
+
+const { value, pad = 2, class: className = '' } = Astro.props;
+const num = typeof value === 'number' ? String(value).padStart(pad, '0') : value;
+---
+
+<span class={['count-sup', className].filter(Boolean).join(' ')}>({num})</span>

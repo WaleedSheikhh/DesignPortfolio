@@ -1,0 +1,20 @@
+---
+const majors = Array.from({ length: 14 }, (_, i) => i * 100);
+const minors = Array.from({ length: 10 }, (_, i) => i);
+---
+
+<div class="canvas-ruler" data-canvas-ruler aria-hidden="true">
+  <div class="canvas-ruler__track" data-ruler-track>
+    {majors.map((px) => (
+      <div class="canvas-ruler__major">
+        <span class="canvas-ruler__label">{px}</span>
+        <div class="canvas-ruler__minors">
+          {minors.map(() => (
+            <span class="canvas-ruler__minor" />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="canvas-ruler__guide" data-ruler-guide />
+</div>

@@ -1,0 +1,113 @@
+{
+  "name": "Muhammad Waleed",
+  "initials": "MW",
+  "title": "Muhammad Waleed — Independent Product, UI/UX & Brand Designer",
+  "description": "Independent designer crafting sharp UI/UX systems, digital products, brand identities, and social graphics for startups and growing teams.",
+  "email": "sheikhhh.waleed@gmail.com",
+  "city": "Lahore, Pakistan",
+  "timezone": "Asia/Karachi",
+  "availability": {
+    "open": true,
+    "label": "Available for Jan 2027 projects"
+  },
+  "version": "Portfolio v1.0",
+  "year": 2026,
+  "canvasMeta": "1440 × 900",
+  "replyTime": "Usually replies within 24 hours.",
+  "stats": {
+    "projectsShipped": 42,
+    "clients": 19,
+    "sinceYear": 2021,
+    "experienceYears": 5
+  },
+  "socials": {
+    "dribbble": "https://dribbble.com",
+    "behance": "https://www.behance.net",
+    "instagram": "https://www.instagram.com",
+    "linkedin": "https://www.linkedin.com/in/muhammad-waleed-sh/"
+  },
+  "formEndpoint": "https://formspree.io/f/TODO_REPLACE_FORM_ID",
+  "portrait": "/media/about/portrait.webp",
+  "cityThumb": "/media/about/city-badge.webp",
+  "bannerImage": "/media/projects/kairo-pay/cover.webp",
+  "heroFrames": [
+    "/media/hero/frame-01.webp",
+    "/media/hero/frame-02.webp",
+    "/media/hero/frame-03.webp",
+    "/media/hero/frame-04.webp",
+    "/media/hero/frame-05.webp",
+    "/media/hero/frame-06.webp",
+    "/media/hero/frame-07.webp",
+    "/media/hero/frame-08.webp",
+    "/media/hero/frame-09.webp",
+    "/media/hero/frame-10.webp",
+    "/media/hero/frame-11.webp",
+    "/media/hero/frame-12.webp",
+    "/media/hero/frame-13.webp",
+    "/media/hero/frame-14.webp",
+    "/media/hero/frame-15.webp"
+  ],
+  "contactFrames": [
+    "/media/hero/frame-02.webp",
+    "/media/hero/frame-05.webp",
+    "/media/hero/frame-08.webp",
+    "/media/hero/frame-11.webp",
+    "/media/hero/frame-14.webp"
+  ],
+  "toolkit": [
+    "Figma",
+    "Framer",
+    "Illustrator",
+    "Photoshop",
+    "After Effects",
+    "Webflow",
+    "Rive",
+    "Notion",
+    "Linear",
+    "Lottie"
+  ],
+  "aboutPhotos": [
+    {
+      "src": "/media/about/studio-01.webp",
+      "alt": "Minimalist desk setup with calibrated display and wireframe notebook",
+      "frame": "Workspace / Desk 01",
+      "speed": -8
+    },
+    {
+      "src": "/media/about/studio-02.webp",
+      "alt": "Print identity color swatches and typography proof sheets",
+      "frame": "Print / Swatches 02",
+      "speed": -18
+    },
+    {
+      "src": "/media/about/studio-03.webp",
+      "alt": "Mobile prototype testing across iOS devices on studio table",
+      "frame": "Testing / Hardware 03",
+      "speed": -6
+    },
+    {
+      "src": "/media/about/studio-04.webp",
+      "alt": "Component grid documentation and layout sketches",
+      "frame": "Systems / Grid 04",
+      "speed": -15
+    },
+    {
+      "src": "/media/about/studio-05.webp",
+      "alt": "Packaging mockups and embossed stationery proofs",
+      "frame": "Brand / Proofs 05",
+      "speed": -11
+    },
+    {
+      "src": "/media/about/studio-06.webp",
+      "alt": "Afternoon studio window and design reference library",
+      "frame": "Studio / Daylight 06",
+      "speed": -20
+    },
+    {
+      "src": "/media/about/studio-07.webp",
+      "alt": "Dark-mode financial product screen review in progress",
+      "frame": "Review / Screen 07",
+      "speed": -9
+    }
+  ]
+}

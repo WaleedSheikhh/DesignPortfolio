@@ -1,0 +1,77 @@
+---
+import projects from '../data/projects.json';
+import Pill from './Pill.astro';
+import Count from './Count.astro';
+import ProjectCard from './ProjectCard.astro';
+
+const featured = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => a.order - b.order);
+---
+
+<section class="selected-work" aria-labelledby="selected-work-heading" data-selected-work>
+  <div class="selected-work__header">
+    <Pill label="SELECTED • WORK" variant="eyebrow" />
+    <h2 id="selected-work-heading" class="selected-work__title" data-reveal-heading>
+      Selected work<Count value={featured.length} />
+    </h2>
+    <p class="selected-work__sub">
+      Product flows, design systems, and brand launches crafted for clarity and measurable growth.
+    </p>
+  </div>
+
+  <div class="selected-work__body">
+    <div class="work-info" aria-live="polite">
+      {featured.map((project, idx) => (
+        <div
+          class:list={['work-info__panel', { 'is-active': idx === 0 }]}
+          data-work-panel={idx}
+          aria-hidden={idx === 0 ? 'false' : 'true'}
+        >
+          <img
+            src={project.logo}
+            alt={project.client}
+            width="120"
+            height="28"
+            loading="lazy"
+            decoding="async"
+            class="work-info__logo"
+          />
+          <h3 class="work-info__title">{project.title}</h3>
+          <div class="work-info__services">
+            {project.services.map((svc) => (
+              <Pill label={svc} />
+            ))}
+          </div>
+          <p class="work-info__summary">{project.summary}</p>
+          <div class="work-info__stats">
+            {project.stats.map((st) => (
+              <div class="work-info__stat">
+                <span
+                  class="work-info__stat-val"
+                  data-count-up
+                  data-value={st.value}
+                  data-prefix={st.prefix || ''}
+                  data-suffix={st.suffix || ''}
+                  data-decimals={st.decimals || 0}
+                >
+                  {st.prefix || ''}{st.decimals ? st.value.toFixed(st.decimals) : st.value}{st.suffix || ''}
+                </span>
+                <span class="work-info__stat-label">{st.label}</span>
+              </div>
+            ))}
+          </div>
+          <a href={`/work/${project.slug}`} class="work-info__link">
+            /work/{project.slug} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="work-cards">
+      {featured.map((project, idx) => (
+        <ProjectCard project={project as any} index={idx} />
+      ))}
+    </div>
+  </div>
+</section>

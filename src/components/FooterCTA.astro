@@ -1,0 +1,131 @@
+---
+import site from '../data/site.json';
+import ButtonRoll from './ButtonRoll.astro';
+import Clock from './Clock.astro';
+import Availability from './Availability.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  showCta?: boolean;
+}
+
+const { showCta = true } = Astro.props;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work' },
+  { label: 'Social Content', href: '/social-content' },
+  { label: 'About Me', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const socials = [
+  { label: 'Dribbble', href: site.socials.dribbble },
+  { label: 'Behance', href: site.socials.behance },
+  { label: 'Instagram', href: site.socials.instagram },
+  { label: 'LinkedIn', href: site.socials.linkedin },
+];
+---
+
+<footer class="site-footer" data-site-footer>
+  <div class="site-footer__top">
+    {showCta ? (
+      <div class="site-footer__cta">
+        <h2 class="site-footer__heading" data-footer-cta-heading>
+          Let's design<br />
+          <span class="site-footer__line-tail">
+            <span>something people love</span>
+            <img
+              src={site.portrait}
+              alt={site.name}
+              width="48"
+              height="48"
+              loading="lazy"
+              decoding="async"
+              class="site-footer__portrait"
+            />
+            <ButtonRoll label="Let's talk" href="/contact" variant="grey" />
+          </span>
+        </h2>
+
+        <div class="site-footer__email-block">
+          <span class="site-footer__email-label">Prefer email instead?</span>
+          <a href={`mailto:${site.email}`} class="site-footer__email-link">
+            {site.email}
+          </a>
+        </div>
+      </div>
+    ) : (
+      <div class="site-footer__cta">
+        <div class="site-footer__email-block" style="margin-top: 0;">
+          <span class="site-footer__email-label">Direct email</span>
+          <a href={`mailto:${site.email}`} class="site-footer__email-link">
+            {site.email}
+          </a>
+        </div>
+      </div>
+    )}
+
+    <div class="site-footer__columns">
+      <div>
+        <h3 class="site-footer__col-title">Navigation</h3>
+        <ul class="site-footer__list">
+          {navLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="site-footer__col-title">Socials</h3>
+        <ul class="site-footer__list">
+          {socials.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="site-footer__based">
+        <h3 class="site-footer__col-title">Based in</h3>
+        <div class="site-footer__city-row">
+          <img
+            src={site.cityThumb}
+            alt={site.city}
+            width="28"
+            height="28"
+            loading="lazy"
+            decoding="async"
+            class="site-footer__city-img"
+          />
+          <span class="site-footer__city-name">{site.city}</span>
+        </div>
+        <Clock timezone={site.timezone} />
+        <Availability open={site.availability.open} label={site.availability.label} />
+      </div>
+    </div>
+  </div>
+
+  <Wordmark />
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__left">
+      <span>{site.version}</span>
+      <span aria-hidden="true">/</span>
+      <button type="button" class="site-footer__top-btn" data-back-to-top>
+        Back to top ↑
+      </button>
+    </div>
+    <div class="site-footer__copy">
+      © {site.year} {site.name}
+    </div>
+    <div class="site-footer__credit">
+      Designed &amp; built by {site.name}
+    </div>
+  </div>
+</footer>

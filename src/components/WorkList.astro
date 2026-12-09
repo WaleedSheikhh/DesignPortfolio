@@ -1,0 +1,74 @@
+---
+import projects from '../data/projects.json';
+import Pill from './Pill.astro';
+
+const sorted = [...projects].sort((a, b) => a.order - b.order);
+---
+
+<section class="work-collection" aria-label="All projects">
+  <div class="work-list" data-work-list>
+    {sorted.map((project, idx) => (
+      <div
+        class="work-list__row"
+        data-work-item
+        data-services={JSON.stringify(project.services)}
+        data-preview-src={project.cover.poster || project.cover.src}
+        data-preview-alt={`${project.title} preview`}
+      >
+        <a href={`/work/${project.slug}`} class="work-list__link">
+          <span class="work-list__index">({String(idx + 1).padStart(2, '0')})</span>
+          <span class="work-list__title">{project.title}</span>
+          <span class="work-list__client">{project.client}</span>
+          <span class="work-list__services">
+            {project.services.map((svc) => (
+              <Pill label={svc} />
+            ))}
+          </span>
+          <span class="work-list__year">{project.year}</span>
+        </a>
+      </div>
+    ))}
+  </div>
+
+  <div class="work-grid" data-work-grid hidden>
+    {sorted.map((project) => (
+      <article
+        class="work-grid__card"
+        data-work-item
+        data-services={JSON.stringify(project.services)}
+      >
+        <a href={`/work/${project.slug}`}>
+          <span class="frame-label">{project.cover.frame || `${project.client} / Cover`}</span>
+          <div class="work-grid__thumb-wrap">
+            <img
+              src={project.cover.poster || project.cover.src}
+              alt={`${project.title} cover`}
+              width="800"
+              height="500"
+              loading="lazy"
+              decoding="async"
+              class="work-grid__thumb"
+            />
+          </div>
+        </a>
+        <div class="work-grid__meta">
+          <div>
+            <h2 class="work-grid__title">
+              <a href={`/work/${project.slug}`}>{project.title}</a>
+            </h2>
+            <p class="work-grid__client">{project.client} · {project.year}</p>
+          </div>
+          <div class="work-grid__pills">
+            {project.services.map((svc) => (
+              <Pill label={svc} />
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="work-preview" aria-hidden="true" data-work-preview>
+    <img src="" alt="" width="320" height="200" class="work-preview__img" data-work-preview-img />
+  </div>
+</section>

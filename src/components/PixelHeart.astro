@@ -1,0 +1,40 @@
+---
+interface Props {
+  class?: string;
+  decorative?: boolean;
+}
+
+const { class: className = '', decorative = true } = Astro.props;
+
+// 7x6 crisp pixel heart grid coordinates (x, y, highlight?)
+const pixels: Array<{ x: number; y: number; hi?: boolean }> = [
+  { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 4, y: 0 }, { x: 5, y: 0 },
+  { x: 0, y: 1 }, { x: 1, y: 1, hi: true }, { x: 2, y: 1 }, { x: 3, y: 1 }, { x: 4, y: 1 }, { x: 5, y: 1 }, { x: 6, y: 1 },
+  { x: 0, y: 2 }, { x: 1, y: 2, hi: true }, { x: 2, y: 2 }, { x: 3, y: 2 }, { x: 4, y: 2 }, { x: 5, y: 2 }, { x: 6, y: 2 },
+  { x: 1, y: 3 }, { x: 2, y: 3 }, { x: 3, y: 3 }, { x: 4, y: 3 }, { x: 5, y: 3 },
+  { x: 2, y: 4 }, { x: 3, y: 4 }, { x: 4, y: 4 },
+  { x: 3, y: 5 },
+];
+---
+
+<svg
+  class={['pixel-heart', className].filter(Boolean).join(' ')}
+  viewBox="0 0 7 6"
+  width="28"
+  height="24"
+  fill="none"
+  shape-rendering="crispEdges"
+  aria-hidden={decorative ? 'true' : undefined}
+  data-pixel-heart
+>
+  {pixels.map((p) => (
+    <rect
+      x={p.x}
+      y={p.y}
+      width="1"
+      height="1"
+      fill={p.hi ? 'var(--c-orange-200)' : 'var(--accent)'}
+      data-heart-pixel
+    />
+  ))}
+</svg>

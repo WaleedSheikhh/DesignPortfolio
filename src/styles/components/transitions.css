@@ -1,0 +1,32 @@
+/* View Transitions panel wipe overlay */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-wipe);
+  background: var(--bg);
+  pointer-events: none;
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+.page-wipe.is-leaving {
+  transform: translateY(0%);
+  transition: transform var(--dur-wipe) var(--ease-in-out);
+}
+
+.page-wipe.is-entering {
+  transform: translateY(-100%);
+  transition: transform var(--dur-wipe) var(--ease-in-out);
+}
+
+/* Disable Astro's default cross-fade so our custom paper panel wipe drives transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe {
+    display: none;
+  }
+}

@@ -1,0 +1,63 @@
+---
+import frames from '../data/frames.json';
+
+const row1 = frames.slice(0, 8);
+const row2 = frames.slice(8, 16);
+const rows = [
+  { items: row1, num: 1 },
+  { items: row2, num: 2 },
+];
+---
+
+<section class="frame-strip" aria-label="Selected design artboards" data-frame-strip>
+  {rows.map((row) => (
+    <div
+      class={`frame-strip__row frame-strip__row--${row.num}`}
+      data-frame-row={row.num}
+    >
+      {[0, 1].map((dup) => (
+        <div
+          class:list={['frame-strip__group', { 'frame-strip__group--clone': dup === 1 }]}
+          aria-hidden={dup === 1 ? 'true' : undefined}
+        >
+          {row.items.map((frame) => (
+            <button
+              type="button"
+              class="frame-item"
+              tabindex={dup === 1 ? -1 : undefined}
+              data-lightbox-trigger={dup === 0 ? 'true' : undefined}
+              data-lightbox-group="frames"
+              data-lightbox-type="image"
+              data-lightbox-src={frame.thumb}
+              data-lightbox-caption={`${frame.client} · ${frame.name} (${frame.w} × ${frame.h})`}
+              data-lightbox-alt={frame.alt}
+            >
+              <span class="frame-label frame-item__label">
+                {frame.client} / {frame.name}
+              </span>
+              <span class="frame-item__artboard">
+                <img
+                  src={frame.thumb}
+                  alt={dup === 0 ? frame.alt : ''}
+                  width={Math.round((96 * frame.w) / frame.h)}
+                  height="96"
+                  loading="lazy"
+                  decoding="async"
+                  class="frame-item__thumb"
+                  style={`aspect-ratio: ${frame.w} / ${frame.h};`}
+                />
+                <span class="frame-item__handle frame-item__handle--tl" aria-hidden="true" />
+                <span class="frame-item__handle frame-item__handle--tr" aria-hidden="true" />
+                <span class="frame-item__handle frame-item__handle--bl" aria-hidden="true" />
+                <span class="frame-item__handle frame-item__handle--br" aria-hidden="true" />
+                <span class="frame-item__size-tag" aria-hidden="true">
+                  {frame.w} × {frame.h}
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</section>

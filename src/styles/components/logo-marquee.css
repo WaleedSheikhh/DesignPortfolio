@@ -1,0 +1,106 @@
+/* Home 8.2 — Logo Marquee */
+.logo-marquee {
+  background: var(--bg);
+  height: var(--marquee-h); /* 72px */
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 100%);
+}
+
+.logo-marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: logo-marquee-scroll var(--marquee) linear infinite;
+  will-change: transform;
+}
+
+.logo-marquee:hover .logo-marquee__track {
+  animation-play-state: paused;
+}
+
+.logo-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 4rem; /* 64px */
+  padding-right: 4rem;
+}
+
+.logo-marquee__label-block {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+
+.logo-marquee__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+}
+
+.logo-marquee__text {
+  font-size: var(--fs-marquee-label); /* 8px */
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--fg-muted);
+}
+
+.logo-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.8;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.logo-marquee__item:hover {
+  opacity: 1;
+}
+
+.logo-marquee__logo {
+  width: auto;
+  display: block;
+}
+
+@keyframes logo-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-marquee__group {
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .logo-marquee__logo {
+    max-height: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+  }
+
+  .logo-marquee__track {
+    animation: none;
+  }
+
+  .logo-marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}

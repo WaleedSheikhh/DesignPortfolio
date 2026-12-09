@@ -1,0 +1,62 @@
+---
+interface Props {
+  type?: 'flip' | 'video';
+  src: string[];
+  poster?: string;
+  alt?: string;
+  variant?: 'hero' | 'service' | 'contact';
+  class?: string;
+}
+
+const {
+  type = 'flip',
+  src = [],
+  poster = '',
+  alt = '',
+  variant = 'hero',
+  class: className = '',
+} = Astro.props;
+
+const isFlip = type === 'flip';
+const classes = [
+  'inline-media',
+  variant === 'service' && 'inline-media--service',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<span
+  class={classes}
+  data-inline-media
+  data-media-type={type}
+  aria-hidden="true"
+>
+  {isFlip ? (
+    <span class="inline-media__flip" data-flipbook>
+      {src.map((item, idx) => (
+        <img
+          src={item}
+          alt={idx === 0 ? alt : ''}
+          width={variant === 'service' ? 240 : 210}
+          height={120}
+          loading="eager"
+          decoding="async"
+          class:list={['inline-media__item', { 'is-active': idx === 0 }]}
+          data-flip-frame
+        />
+      ))}
+    </span>
+  ) : (
+    <video
+      class="inline-media__video"
+      poster={poster || undefined}
+      muted
+      playsinline
+      loop
+      preload="none"
+      data-viewport-video
+    >
+      <source src={src[0]} type="video/mp4" />
+    </video>
+  )}
+</span>
