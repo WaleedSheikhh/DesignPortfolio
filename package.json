@@ -6,12 +6,21 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "seed:sanity": "node --env-file=.env scripts/seed-sanity.js"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "latest",
+    "@sanity/astro": "^4.1.2",
+    "@sanity/client": "^8.18.0",
     "astro": "latest",
     "gsap": "latest",
-    "lenis": "latest"
+    "lenis": "latest",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
   }
 }

@@ -1,7 +1,9 @@
 ---
-import testimonials from '../data/testimonials.json';
+import { getContent } from '../data/content';
 import Pill from './Pill.astro';
 import PixelHeart from './PixelHeart.astro';
+
+const testimonials = await getContent('testimonials');
 ---
 
 <section class="testimonials" aria-labelledby="testimonials-heading" data-testimonials>

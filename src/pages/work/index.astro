@@ -4,23 +4,26 @@ import Pill from '../../components/Pill.astro';
 import Count from '../../components/Count.astro';
 import FilterPills from '../../components/FilterPills.astro';
 import WorkList from '../../components/WorkList.astro';
-import projects from '../../data/projects.json';
+import { getContent } from '../../data/content';
 
+const projects = await getContent('projects');
+const site = await getContent('site');
+const copy = site.copy || {};
 const serviceOptions = ['UI/UX Design', 'Product Design', 'Branding', 'Social Graphics'];
 ---
 
 <BaseLayout
-  title="Work — Muhammad Waleed"
-  description="Selected product design, UI/UX, brand identity, and social graphics case studies."
+  title={`${copy.workHeadline || 'Work'} — ${site.name}`}
+  description={copy.workDescription || 'Selected product design, UI/UX, brand identity, and social graphics case studies.'}
   ogImage="/og/work.webp"
 >
   <section class="page-intro">
     <Pill label="ALL • WORK" variant="eyebrow" />
     <h1 class="page-intro__title">
-      Work<span data-work-count><Count value={projects.length} /></span>
+      {copy.workHeadline || 'Work'}<span data-work-count><Count value={projects.length} /></span>
     </h1>
     <p class="page-intro__sub">
-      Product flows, component systems, brand identities, and launch assets shipped for startups and product teams.
+      {copy.workDescription || 'Product flows, component systems, brand identities, and launch assets shipped for startups and product teams.'}
     </p>
   </section>
 

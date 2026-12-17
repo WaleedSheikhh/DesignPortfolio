@@ -15,9 +15,24 @@ npm run preview  # Preview the production build locally
 
 ---
 
+## Portfolio Admin (`/admin`)
+
+The site uses Sanity Studio to manage site settings, headings and page copy, contact details and budget choices, projects and case-study media, social posts, services, clients, testimonials, experience, and portfolio frames. Editors sign in with their Sanity account; public visitors do not get editing access.
+
+1. Create a Sanity project at [sanity.io/manage](https://www.sanity.io/manage) and copy its project ID.
+2. Copy `.env.example` to `.env` and set `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET`. The project ID and dataset are public configuration; never put a write token in a `PUBLIC_` variable.
+3. Add `http://localhost:4321` and your deployed site URL to the project's **API → CORS origins** in Sanity. Enable credentials only for these domains.
+4. Run `npm run dev` and open `http://localhost:4321/admin`. The first run may show an empty CMS.
+5. To copy the current JSON content into Sanity, create a Sanity API token with write access, put it in `SANITY_API_WRITE_TOKEN` in `.env`, then run `npm run seed:sanity`. Seeding creates missing documents only; it will not overwrite existing Sanity content. Existing local media paths are preserved, and uploaded images/videos can replace them in the Studio.
+6. Deploy the site. Because Astro builds this portfolio as a static site, publishing content in Sanity requires a new site build before public pages change. Create a build/deploy hook in your hosting provider, then add a Sanity webhook for published document create/update/delete events pointing to that hook. Do not expose the hook URL or write token in the frontend.
+
+If `PUBLIC_SANITY_PROJECT_ID` is unset, local development and builds continue using the existing `src/data/*.json` files, and the admin route is not included. Once configured, published Sanity content is fetched during the build; private drafts and write credentials are never sent to the public site.
+
+---
+
 ## Editing Content (`src/data/*.json`)
 
-All copy, media paths, metrics, and navigation data live in `src/data/`:
+These JSON files are the local fallback content and the source used by the one-time Sanity seed command. After connecting Sanity, edit published content at `/admin` instead:
 
 - **`src/data/site.json`**: Name, initials, email, city, timezone (`Area/City`), availability badge (`open` boolean + `label`), stats, social URLs, `formEndpoint`, hero/contact flipbook frames, toolkit pills, and about studio collage photos.
 - **`src/data/projects.json`**: All portfolio case studies (`slug`, `title`, `client`, `logo`, `year`, `role`, `services`, `tools`, `summary`, `challenge`, `solution`, `stats`, `cover`, `gallery`, `liveUrl`, `featured`, `order`).
@@ -34,14 +49,9 @@ All copy, media paths, metrics, and navigation data live in `src/data/`:
 
 ## Adding a New Project or Social Post
 
-### Add a Case Study
-1. Drop your cover media (`cover.webp` or `cover.mp4` + `cover.webp` poster), optional 9-item reel frames (`reel-01.webp` .. `reel-09.webp`), and gallery frames (`gallery-01.webp`, etc.) into `public/media/projects/<slug>/`.
-2. Add an OG card (`1200×630`) at `public/og/work-<slug>.webp`.
-3. Append a new entry to `src/data/projects.json` matching the existing schema. Set `"featured": true` and `order` `1..6` if it should appear on the Home page.
+After Sanity is configured, create a **Project** or **Social content** document in `/admin`, upload the cover/gallery/post media, complete its alt text and project overview, then publish. Add a Sanity build webhook as described above so the static site rebuilds. Projects marked **Feature on home page** appear in the selected-work section; `order` controls their ordering.
 
-### Add a Social Post
-1. Drop the `.webp` image or `.mp4` + poster `.webp` into `public/media/social/`.
-2. Append `{ "id": "post-33", "client": "...", "platform": "Instagram|LinkedIn|TikTok|X", "aspect": "4/5|9/16|1/1", "type": "image|video", "src": "/media/social/...", "alt": "..." }` to `src/data/posts.json`.
+Without a Sanity project, add entries to `src/data/projects.json` or `src/data/posts.json` and use the normal site build. New case studies use the slug as their `/work/<slug>` URL.
 
 ---
 

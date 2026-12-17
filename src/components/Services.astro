@@ -1,29 +1,31 @@
 ---
-import services from '../data/services.json';
+import { getContent } from '../data/content';
 import Pill from './Pill.astro';
 import Count from './Count.astro';
 import InlineMedia from './InlineMedia.astro';
+
+const services = await getContent('services');
+const site = await getContent('site');
 ---
 
 <section class="services-section" aria-labelledby="services-heading">
   <div class="services-section__header">
-    <h2 id="services-heading" class="sr-only">Services and capabilities</h2>
+    <h2 id="services-heading" class="sr-only">{site.copy.servicesTitle}</h2>
     <Pill label="WHAT • I DO" variant="eyebrow" />
   </div>
 
   <div class="services-list" data-services-list>
     {services.map((svc, idx) => {
-      const active = idx === 0;
       const panelId = `service-panel-${svc.id}`;
       return (
         <div
-          class:list={['service-row', { 'is-active': active }]}
+          class="service-row"
           data-service-row={idx}
         >
           <button
             type="button"
             class="service-row__trigger"
-            aria-expanded={active ? 'true' : 'false'}
+            aria-expanded="false"
             aria-controls={panelId}
             data-service-trigger={idx}
           >

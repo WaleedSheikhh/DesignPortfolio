@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime.9C0vUP4u.js";import{r as t}from"./client.rpVe40Bf.js";import{Xt as n}from"./_singletons.B_3TBHeM.js";var r=e(t(),1);function i(){return r.use(n)||{activeDocument:null,setActiveDocument:()=>null,data:[],isLoading:!1}}export{i as t};

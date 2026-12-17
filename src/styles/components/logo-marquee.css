@@ -2,8 +2,7 @@
 .logo-marquee {
   background: var(--bg);
   height: var(--marquee-h); /* 72px */
-  display: flex;
-  align-items: center;
+  display: block;
   overflow: hidden;
   position: relative;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 100%);
@@ -13,7 +12,9 @@
 .logo-marquee__track {
   display: flex;
   align-items: center;
+  height: 100%;
   width: max-content;
+  flex-shrink: 0;
   animation: logo-marquee-scroll var(--marquee) linear infinite;
   will-change: transform;
 }
@@ -25,8 +26,10 @@
 .logo-marquee__group {
   display: flex;
   align-items: center;
-  gap: 4rem; /* 64px */
-  padding-right: 4rem;
+  flex-shrink: 0;
+  width: max-content;
+  gap: 4.5rem; /* 72px */
+  padding-right: 4.5rem;
 }
 
 .logo-marquee__label-block {
@@ -66,6 +69,7 @@
 
 .logo-marquee__logo {
   width: auto;
+  max-width: none;
   display: block;
 }
 

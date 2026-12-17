@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InlineMedia from '../components/InlineMedia.astro';
 import Clock from '../components/Clock.astro';
-import Availability from '../components/Availability.astro';
 import ContactForm from '../components/ContactForm.astro';
-import site from '../data/site.json';
+import { getContent } from '../data/content';
 
+const site = await getContent('site');
+const copy = site.copy || {};
 const socials = [
   { label: 'Dribbble', href: site.socials.dribbble },
   { label: 'Behance', href: site.socials.behance },
@@ -16,17 +16,14 @@ const socials = [
 
 <BaseLayout
   title={`Contact — ${site.name}`}
-  description="Start a product design, UI/UX, brand identity, or social graphics project with Muhammad Waleed."
+  description={copy.contactDescription || `Start a product design, UI/UX, brand identity, or social graphics project with ${site.name}.`}
   ogImage="/og/contact.webp"
   showFooterCta={false}
 >
   <section class="page-intro" aria-label="Contact header">
     <h1 class="page-intro__title">
-      <span class="sr-only">Let's make something great</span>
-      <span aria-hidden="true">
-        Let's make<br />
-        something <InlineMedia type="flip" src={site.contactFrames} variant="hero" /> great
-      </span>
+      <span class="sr-only">{copy.contactHeadline || "Let's make something great"}</span>
+      <span aria-hidden="true">{copy.contactHeadline || "Let's make something great"}</span>
     </h1>
   </section>
 
@@ -41,7 +38,18 @@ const socials = [
             class="contact-copy-btn"
             data-copy-email={site.email}
           >
-            Copy email
+            <svg
+              class="contact-copy-btn__icon"
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+              <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <span data-copy-label>Copy email</span>
           </button>
         </div>
       </div>
@@ -59,8 +67,6 @@ const socials = [
         <span class="frame-label">STUDIO</span>
         <span>{site.city}</span>
         <Clock timezone={site.timezone} />
-        <Availability open={site.availability.open} label={site.availability.label} />
-        <p class="text-muted">{site.replyTime}</p>
       </div>
     </div>
 

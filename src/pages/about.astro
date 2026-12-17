@@ -1,31 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InlineMedia from '../components/InlineMedia.astro';
 import Pill from '../components/Pill.astro';
 import Clock from '../components/Clock.astro';
-import Availability from '../components/Availability.astro';
 import Timeline from '../components/Timeline.astro';
-import site from '../data/site.json';
-import services from '../data/services.json';
-import clients from '../data/clients.json';
+import { getContent } from '../data/content';
+
+const site = await getContent('site');
+const services = await getContent('services');
+const copy = site.copy || {};
 ---
 
 <BaseLayout
   title={`About Me — ${site.name}`}
-  description="About Muhammad Waleed — independent product, UI/UX, and brand designer helping teams turn complex ideas into calm, sharp digital products."
+  description={copy.aboutDescription || `About ${site.name} — independent product, UI/UX, and brand designer turning complex workflows into intuitive digital products.`}
   ogImage="/og/about.webp"
 >
   <section class="about-hero" aria-label="Introduction">
     <h1 class="about-hero__title">
       <span class="sr-only">
-        Hi, I'm Muhammad Waleed — a designer who turns ideas into products.
+        {copy.aboutHeadline || `Hi, I'm ${site.name} — a designer who turns ideas into products.`}
       </span>
-      <span class="about-hero__line" aria-hidden="true">
-        <span>Hi, I'm Waleed —</span>
-        <InlineMedia type="flip" src={[site.portrait]} alt={site.name} variant="hero" />
-      </span>
-      <span class="about-hero__line" aria-hidden="true">a designer who turns</span>
-      <span class="about-hero__line" aria-hidden="true">ideas into products</span>
+      <span class="about-hero__line" aria-hidden="true">{copy.aboutLine1 || "Hi, I'm Waleed —"}</span>
+      <span class="about-hero__line" aria-hidden="true">{copy.aboutLine2 || 'a designer who turns'}</span>
+      <span class="about-hero__line" aria-hidden="true">{copy.aboutLine3 || 'ideas into products'}</span>
     </h1>
   </section>
 
@@ -38,35 +35,21 @@ import clients from '../data/clients.json';
       </div>
 
       <div class="about-bio__meta-item">
-        <span class="about-bio__meta-label">Availability</span>
-        <Availability open={site.availability.open} label={site.availability.label} />
-      </div>
-
-      <div class="about-bio__meta-item">
         <span class="about-bio__meta-label">Experience</span>
-        <span class="about-bio__meta-val">{site.stats.experienceYears} yrs</span>
-      </div>
-
-      <div class="about-bio__meta-item">
-        <span class="about-bio__meta-label">Canvas</span>
-        <span class="about-bio__meta-val">{site.canvasMeta}</span>
+        <span class="about-bio__meta-val">{site.stats.experienceYears}+ yrs</span>
       </div>
     </div>
 
     <div class="about-bio__copy">
-      <p>
-        I partner with founders, product leaders, and brand teams from early positioning through shipped interfaces — combining crisp visual craft with systems engineers love implementing.
-      </p>
-      <p>
-        Whether shaping a zero-to-one fintech app, unifying a multi-product component library, or designing an unmistakable launch campaign, every artboard starts with structure, rhythm, and real user clarity.
-      </p>
+      <p>{copy.aboutParagraph1 || "I'm a product designer focused on turning complex workflows into intuitive, high-craft digital products — from early information architecture and rapid prototyping to scalable design systems built for clean engineering handoff."}</p>
+      <p>{copy.aboutParagraph2 || 'Whether shaping a zero-to-one AI product, untangling core user flows, or defining reusable UI foundations across web and mobile, every screen is grounded in usability, visual hierarchy, and measurable product outcomes.'}</p>
     </div>
   </section>
 
   <section class="about-stats" aria-label="Studio numbers">
     <div class="work-info__stat">
-      <span class="work-info__stat-val" data-count-up data-value={site.stats.experienceYears} data-suffix=" yrs">
-        {site.stats.experienceYears} yrs
+      <span class="work-info__stat-val" data-count-up data-value={site.stats.experienceYears} data-suffix="+ yrs">
+        {site.stats.experienceYears}+ yrs
       </span>
       <span class="work-info__stat-label">Years of experience</span>
     </div>
@@ -77,10 +60,10 @@ import clients from '../data/clients.json';
       <span class="work-info__stat-label">Projects shipped</span>
     </div>
     <div class="work-info__stat">
-      <span class="work-info__stat-val" data-count-up data-value={site.stats.clients}>
-        {site.stats.clients}
+      <span class="work-info__stat-val" data-count-up data-value={site.stats.aiProducts} data-suffix="+">
+        {site.stats.aiProducts}+
       </span>
-      <span class="work-info__stat-label">Happy clients</span>
+      <span class="work-info__stat-label">AI products</span>
     </div>
   </section>
 
@@ -116,43 +99,4 @@ import clients from '../data/clients.json';
   </section>
 
   <Timeline />
-
-  <section class="about-clients" aria-labelledby="about-clients-heading">
-    <Pill label="SELECTED • CLIENTS" variant="eyebrow" />
-    <h2 id="about-clients-heading" class="sr-only">Client roster</h2>
-    <div class="clients-grid">
-      {clients.map((c) => (
-        <div class="clients-grid__cell">
-          <img
-            src={c.logo}
-            alt={c.name}
-            width="110"
-            height={c.height}
-            loading="lazy"
-            decoding="async"
-            class="clients-grid__logo"
-          />
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="about-photos" aria-label="Workspace and process collage" data-about-photos>
-    {site.aboutPhotos.map((photo) => (
-      <figure class="about-photo" data-parallax-speed={photo.speed}>
-        <figcaption class="frame-label">{photo.frame}</figcaption>
-        <div class="about-photo__frame">
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-            class="about-photo__img"
-          />
-        </div>
-      </figure>
-    ))}
-  </section>
 </BaseLayout>

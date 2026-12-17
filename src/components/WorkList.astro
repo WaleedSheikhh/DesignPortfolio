@@ -1,7 +1,8 @@
 ---
-import projects from '../data/projects.json';
+import { getContent } from '../data/content';
 import Pill from './Pill.astro';
 
+const projects = await getContent('projects');
 const sorted = [...projects].sort((a, b) => a.order - b.order);
 ---
 

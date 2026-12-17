@@ -16,8 +16,6 @@ import { initCurvedReel } from './motion/curvedReel.js';
 import { initBanner } from './motion/banner.js';
 import { initCanvasRuler } from './motion/canvasRuler.js';
 import { initServices } from './motion/services.js';
-import { initFrameStrip } from './motion/frameStrip.js';
-import { initTestimonials } from './motion/testimonials.js';
 import { initFooter } from './motion/footer.js';
 import { initLightbox } from './motion/lightbox.js';
 import { initClock } from './motion/clock.js';
@@ -90,8 +88,6 @@ function boot() {
   initBanner(ctx);
   initCanvasRuler(ctx);
   initServices(ctx);
-  initFrameStrip(ctx);
-  initTestimonials(ctx);
   initFooter(ctx);
   initLightbox(ctx);
   initClock(ctx);

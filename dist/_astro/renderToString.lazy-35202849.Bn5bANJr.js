@@ -1,0 +1,1 @@
+import{t as e}from"./server.browser.BGEPbTHw.js";var t=e().renderToString;export{t as default};

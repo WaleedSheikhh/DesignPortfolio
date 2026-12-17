@@ -1,45 +1,109 @@
-/* First-visit session preloader */
+/* Page-load playful sticker-arc preloader */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: var(--z-loader);
   background: var(--bg);
-  display: grid;
-  place-items: center;
   clip-path: inset(0 0 0% 0);
   pointer-events: all;
+  overflow: hidden;
 }
 
 html.has-seen-preloader .preloader {
   display: none;
 }
 
-.preloader__inner {
-  overflow: hidden;
-  display: inline-flex;
+.preloader__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: var(--page-x);
+}
+
+.preloader__arc {
+  position: relative;
+  width: min(44rem, 92vw);
+  height: clamp(9rem, 22vw, 14rem);
+  display: flex;
   align-items: center;
-  gap: var(--s-3);
+  justify-content: center;
 }
 
-.preloader__mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-3);
-  transform: translateY(110%);
+.preloader__sticker {
+  position: relative;
+  width: clamp(3.5rem, 8.2vw, 6.25rem);
+  height: clamp(3.5rem, 8.2vw, 6.25rem);
+  flex-shrink: 0;
+  margin-left: clamp(-2rem, -2.5vw, -1.1rem);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 14px rgba(11, 11, 11, 0.08));
 }
 
-.preloader__square {
-  width: 2.25rem;
-  height: 2.25rem;
+.preloader__sticker:first-child {
+  margin-left: 0;
 }
 
-.preloader__initials {
+.preloader__sticker svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Gentle U-curve / smile arc positioning matching overlapping sticker cluster */
+.preloader__sticker--1  { transform: translateY(-1.8rem) rotate(-14deg); z-index: 1; }
+.preloader__sticker--2  { transform: translateY(-0.8rem) rotate(-9deg);  z-index: 2; }
+.preloader__sticker--3  { transform: translateY(-0.1rem) rotate(-12deg); z-index: 3; }
+.preloader__sticker--4  { transform: translateY(0.55rem) rotate(-8deg);  z-index: 4; }
+.preloader__sticker--5  { transform: translateY(0.95rem) rotate(-4deg);  z-index: 5; }
+.preloader__sticker--6  { transform: translateY(1.25rem) rotate(2deg);   z-index: 6; }
+.preloader__sticker--7  { transform: translateY(1.15rem) rotate(6deg);   z-index: 7; }
+.preloader__sticker--8  { transform: translateY(0.7rem) rotate(-6deg);   z-index: 8; }
+.preloader__sticker--9  { transform: translateY(0.25rem) rotate(8deg);   z-index: 9; }
+.preloader__sticker--10 { transform: translateY(-0.45rem) rotate(14deg); z-index: 10; }
+.preloader__sticker--11 {
+  width: clamp(4.2rem, 9.6vw, 7.25rem);
+  transform: translateY(-1.25rem) rotate(10deg);
+  z-index: 11;
+}
+
+.preloader__counter {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(0.75rem, 2.5vw, 2rem);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
   font-weight: var(--fw-display);
-  letter-spacing: var(--ls-display);
-  line-height: 1;
-  color: var(--fg);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--c-grey-300);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .preloader__sticker {
+    width: 3.1rem;
+    height: 3.1rem;
+    margin-left: -1.15rem;
+  }
+
+  .preloader__sticker--11 {
+    width: 3.75rem;
+  }
+
+  .preloader__sticker--1  { transform: translateY(-1rem) rotate(-14deg); }
+  .preloader__sticker--2  { transform: translateY(-0.45rem) rotate(-9deg); }
+  .preloader__sticker--3  { transform: translateY(-0.05rem) rotate(-12deg); }
+  .preloader__sticker--4  { transform: translateY(0.35rem) rotate(-8deg); }
+  .preloader__sticker--5  { transform: translateY(0.6rem) rotate(-4deg); }
+  .preloader__sticker--6  { transform: translateY(0.75rem) rotate(2deg); }
+  .preloader__sticker--7  { transform: translateY(0.7rem) rotate(6deg); }
+  .preloader__sticker--8  { transform: translateY(0.45rem) rotate(-6deg); }
+  .preloader__sticker--9  { transform: translateY(0.15rem) rotate(8deg); }
+  .preloader__sticker--10 { transform: translateY(-0.3rem) rotate(14deg); }
+  .preloader__sticker--11 { transform: translateY(-0.75rem) rotate(10deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -16,7 +16,7 @@
   width: 0;
   height: var(--inline-h);
   margin-inline: 0;
-  transition: width var(--dur-4) var(--ease-in-out), margin-inline var(--dur-4) var(--ease-in-out);
+  transition: width 420ms var(--ease-out), margin-inline 420ms var(--ease-out);
 }
 
 .service-row.is-active .inline-media--service {

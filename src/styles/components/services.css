@@ -2,6 +2,7 @@
 .services-section {
   background: var(--bg);
   padding-top: var(--s-9); /* 96px */
+  padding-bottom: var(--s-9); /* 96px */
   padding-inline: var(--page-x);
   text-align: center;
 }
@@ -53,7 +54,7 @@
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows var(--dur-4) var(--ease-in-out), opacity var(--dur-3) var(--ease-out);
+  transition: grid-template-rows 420ms var(--ease-out), opacity var(--dur-2) var(--ease-out);
   width: 100%;
 }
 

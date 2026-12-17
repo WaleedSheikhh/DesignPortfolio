@@ -1,0 +1,1 @@
+import{t as e}from"./i18n-e359d0a0.DIMM3U0G.js";var t=function(){if(typeof __SANITY_STAGING__<`u`&&__SANITY_STAGING__===!0||globalThis.__SANITY_STAGING__===!0)return!0;let t=e();return!!(t&&t.includes(`sanity-cdn.work`))}();export{t};

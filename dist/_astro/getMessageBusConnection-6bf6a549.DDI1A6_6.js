@@ -1,0 +1,1 @@
+import{Vt as e}from"./useStudioWorkspacesByProjectIdDataset-ax7Fclgj.yYAeP2Lp.js";var t;function n(){return t??=e()}export{n as t};

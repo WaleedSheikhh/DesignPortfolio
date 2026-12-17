@@ -1,5 +1,7 @@
 ---
-import experience from '../data/experience.json';
+import { getContent } from '../data/content';
+
+const experience = await getContent('experience');
 import Pill from './Pill.astro';
 
 const minYear = 2021;

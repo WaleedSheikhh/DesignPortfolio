@@ -1,23 +1,35 @@
 ---
 interface Props {
   timezone: string;
+  variant?: 'inline' | 'widget';
   class?: string;
 }
 
-const { timezone, class: className = '' } = Astro.props;
+const { timezone, variant = 'inline', class: className = '' } = Astro.props;
 
-function formatClock(tz: string): string {
+function getClockParts(tz: string) {
   const now = new Date();
-  const timeStr = new Intl.DateTimeFormat('en-US', {
+  const timeParts = new Intl.DateTimeFormat('en-US', {
     timeZone: tz,
     hour: '2-digit',
     minute: '2-digit',
+    second: '2-digit',
     hour12: true,
-  })
-    .format(now)
-    .replace(/\u202F/g, ' ');
+  }).formatToParts(now);
 
-  const dateStr = new Intl.DateTimeFormat('en-US', {
+  const get = (type: string) => timeParts.find((p) => p.type === type)?.value || '';
+  const hhmmss = `${get('hour')}:${get('minute')}:${get('second')}`;
+  const hhmm = `${get('hour')}:${get('minute')}`;
+  const dayPeriod = get('dayPeriod');
+
+  const dateShort = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(now);
+
+  const dateLong = new Intl.DateTimeFormat('en-US', {
     timeZone: tz,
     weekday: 'long',
     month: 'short',
@@ -37,16 +49,43 @@ function formatClock(tz: string): string {
       ? 'GMT+00'
       : tzPart.replace(/GMT([+-])(\d)(?!\d)/, 'GMT$10$2');
 
-  return `${timeStr} ${dateStr} (${offset})`;
+  return {
+    hhmmss,
+    dayPeriod,
+    dateShort,
+    offset,
+    inlineText: `${hhmm} ${dayPeriod} ${dateLong} (${offset})`,
+  };
 }
 
-const initialText = formatClock(timezone);
+const initial = getClockParts(timezone);
 ---
 
-<time
-  class={['live-clock', className].filter(Boolean).join(' ')}
-  data-clock
-  data-clock-tz={timezone}
->
-  {initialText}
-</time>
+{variant === 'widget' ? (
+  <div
+    class={['clock-widget', className].filter(Boolean).join(' ')}
+    data-clock-widget
+    data-clock-tz={timezone}
+  >
+    <div class="clock-widget__top">
+      <span class="clock-widget__label">
+        <span class="clock-widget__dot" aria-hidden="true" />
+        Local time
+      </span>
+      <span class="clock-widget__tz" data-clock-tz-label>{initial.offset}</span>
+    </div>
+    <time class="clock-widget__time" data-clock-time>
+      <span data-clock-hms>{initial.hhmmss}</span>
+      <span class="clock-widget__period" data-clock-period>{initial.dayPeriod}</span>
+    </time>
+    <div class="clock-widget__date" data-clock-date>{initial.dateShort}</div>
+  </div>
+) : (
+  <time
+    class={['live-clock', className].filter(Boolean).join(' ')}
+    data-clock
+    data-clock-tz={timezone}
+  >
+    {initial.inlineText}
+  </time>
+)}

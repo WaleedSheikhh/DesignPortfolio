@@ -1,11 +1,12 @@
 ---
-import site from '../data/site.json';
+import { getContent } from '../data/content';
 import ButtonRoll from './ButtonRoll.astro';
 import PixelHeart from './PixelHeart.astro';
 
-const needs = ['UI/UX Design', 'Product Design', 'Branding', 'Social Graphics', 'Not sure yet'];
-const budgets = ['<$2k', '$2–5k', '$5–10k', '$10k+'];
-const timelines = ['ASAP', '1–3 months', 'Flexible'];
+const site = await getContent('site');
+const needs = site.formOptions.needs;
+const budgets = site.formOptions.budgets;
+const timelines = site.formOptions.timelines;
 ---
 
 <div class="contact-form-wrap" data-contact-form-wrap>
@@ -127,7 +128,7 @@ const timelines = ['ASAP', '1–3 months', 'Flexible'];
       <PixelHeart />
     </h2>
     <p class="text-muted">
-      Your inquiry has been received. {site.replyTime}
+      Your inquiry has been received.
     </p>
   </div>
 </div>

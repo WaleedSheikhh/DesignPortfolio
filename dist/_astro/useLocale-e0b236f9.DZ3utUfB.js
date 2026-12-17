@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime.9C0vUP4u.js";import{r as t}from"./client.rpVe40Bf.js";import{st as n}from"./_singletons.B_3TBHeM.js";var r=e(t(),1);function i(){return a().currentLocale}function a(){let e=r.use(n);if(!e)throw Error(`Sanity LocaleContext value missing. Is this hook being used outside LocaleContext.Provider?`);return e}export{a as n,i as t};

@@ -1,5 +1,7 @@
 ---
-import clients from '../data/clients.json';
+import { getContent } from '../data/content';
+
+const clients = await getContent('clients');
 ---
 
 <section class="logo-marquee" aria-label="Selected client teams">
@@ -28,7 +30,7 @@ import clients from '../data/clients.json';
             <img
               src={c.logo}
               alt={dup === 0 ? c.name : ''}
-              width="120"
+              width={c.width}
               height={c.height}
               loading="eager"
               decoding="async"

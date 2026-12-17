@@ -1,6 +1,6 @@
 /* Inner page 9.5 — Contact */
 .contact-layout {
-  padding: 0 var(--page-x) var(--s-9);
+  padding: 0 var(--page-x) var(--s-10);
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: var(--s-7) var(--gutter);
@@ -31,6 +31,9 @@
 
 .contact-copy-btn {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   padding: 0.45em 0.9em;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
@@ -38,6 +41,10 @@
   font-weight: var(--fw-medium);
   background: var(--c-white);
   transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+
+.contact-copy-btn__icon {
+  flex-shrink: 0;
 }
 
 .contact-copy-btn:hover {
@@ -120,9 +127,11 @@
 
 .contact-form__submit {
   align-self: flex-start;
+  margin-bottom: var(--s-6);
 }
 
 .contact-success {
+  margin-top: var(--s-4);
   padding: var(--s-6);
   background: var(--bg-alt);
   border-radius: var(--r-card);

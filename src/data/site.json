@@ -3,7 +3,7 @@
   "initials": "MW",
   "title": "Muhammad Waleed — Independent Product, UI/UX & Brand Designer",
   "description": "Independent designer crafting sharp UI/UX systems, digital products, brand identities, and social graphics for startups and growing teams.",
-  "email": "sheikhhh.waleed@gmail.com",
+  "email": "waleedamir.sh@gmail.com",
   "city": "Lahore, Pakistan",
   "timezone": "Asia/Karachi",
   "availability": {
@@ -17,8 +17,9 @@
   "stats": {
     "projectsShipped": 42,
     "clients": 19,
+    "aiProducts": 4,
     "sinceYear": 2021,
-    "experienceYears": 5
+    "experienceYears": 2
   },
   "socials": {
     "dribbble": "https://dribbble.com",
@@ -29,7 +30,7 @@
   "formEndpoint": "https://formspree.io/f/TODO_REPLACE_FORM_ID",
   "portrait": "/media/about/portrait.webp",
   "cityThumb": "/media/about/city-badge.webp",
-  "bannerImage": "/media/projects/kairo-pay/cover.webp",
+  "bannerImage": "/media/banner-bg.jpg",
   "heroFrames": [
     "/media/hero/frame-01.webp",
     "/media/hero/frame-02.webp",

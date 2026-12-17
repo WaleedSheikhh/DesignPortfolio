@@ -5,20 +5,26 @@ export function initContactPage({ reduced, onCleanup }) {
   if (!root) return;
 
   const copyBtn = root.querySelector('[data-copy-email]');
+  const copyLabel = copyBtn?.querySelector('[data-copy-label]');
   let copyTimer = null;
+
+  const setCopyText = (text) => {
+    if (copyLabel) copyLabel.textContent = text;
+    else if (copyBtn) copyBtn.textContent = text;
+  };
 
   const onCopy = async () => {
     if (!copyBtn) return;
     const email = copyBtn.dataset.copyEmail || '';
     try {
       await navigator.clipboard.writeText(email);
-      copyBtn.textContent = 'Copied ✓';
+      setCopyText('Copied ✓');
     } catch {
-      copyBtn.textContent = email;
+      setCopyText(email);
     }
     clearTimeout(copyTimer);
     copyTimer = window.setTimeout(() => {
-      copyBtn.textContent = 'Copy email';
+      setCopyText('Copy email');
     }, 1600);
   };
 

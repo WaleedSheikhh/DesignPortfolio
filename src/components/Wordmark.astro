@@ -1,24 +1,18 @@
 ---
-import site from '../data/site.json';
+import { getContent } from '../data/content';
+
+const site = await getContent('site');
 ---
 
 <div class="wordmark-mask" data-wordmark-wrap>
   <div class="wordmark" data-wordmark aria-label={site.name}>
-    <img
-      src="/brand/logomark.svg"
-      alt=""
-      width="120"
-      height="120"
-      loading="lazy"
-      decoding="async"
-      class="wordmark__square"
-    />
     <svg
       class="wordmark__svg"
-      viewBox="0 0 1120 148"
+      viewBox="0 0 1245 156"
       fill="none"
       role="img"
       aria-label={site.name}
+      data-wordmark-svg
     >
       <text
         x="0"
@@ -28,6 +22,7 @@ import site from '../data/site.json';
         font-weight="600"
         font-size="146"
         letter-spacing="-7.5"
+        data-wordmark-text
       >
         {site.name}
       </text>

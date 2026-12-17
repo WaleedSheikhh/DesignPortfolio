@@ -224,7 +224,7 @@
 .clients-grid {
   margin-top: var(--s-5);
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
@@ -239,14 +239,14 @@
 }
 
 .clients-grid__logo {
-  height: 22px;
+  height: 26px;
   width: auto;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 /* Photos parallax collage */
 .about-photos {
-  padding: 0 var(--page-x) var(--s-9);
+  padding: var(--s-8) var(--page-x) var(--s-9);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--gutter);
@@ -307,7 +307,7 @@
   }
 
   .clients-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-photos {

@@ -1,7 +1,8 @@
 ---
-import site from '../data/site.json';
+import { getContent } from '../data/content';
 import ButtonRoll from './ButtonRoll.astro';
 
+const site = await getContent('site');
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const navItems = [
   { label: 'Work', href: '/work', active: pathname === '/work' || pathname.startsWith('/work/') },
@@ -13,14 +14,6 @@ const navItems = [
 
 <header class="site-header" data-site-header>
   <a href="/" class="site-header__brand" aria-label={`${site.name} — Home`}>
-    <img
-      src="/brand/logomark.svg"
-      alt=""
-      width="22"
-      height="22"
-      class="site-header__mark"
-      decoding="async"
-    />
     <span class="site-header__name">{site.name}</span>
   </a>
 

@@ -1,6 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import site from '../data/site.json';
+import { getContent } from '../data/content';
 import Preloader from '../components/Preloader.astro';
 import Header from '../components/Header.astro';
 import MenuOverlay from '../components/MenuOverlay.astro';
@@ -32,6 +32,8 @@ import '../styles/components/work-pages.css';
 import '../styles/components/social-content.css';
 import '../styles/components/about.css';
 import '../styles/components/contact.css';
+
+const site = await getContent('site');
 
 interface Props {
   title?: string;
@@ -92,8 +94,6 @@ const personSchema = {
       crossorigin
     />
 
-    <link rel="icon" type="image/svg+xml" href="/brand/logomark.svg" />
-
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -113,10 +113,7 @@ const personSchema = {
 
     <script is:inline>
       try {
-        if (
-          sessionStorage.getItem('mw_preloader_seen') === '1' ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('has-seen-preloader');
         }
       } catch {}

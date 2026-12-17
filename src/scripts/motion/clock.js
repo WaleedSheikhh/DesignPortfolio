@@ -1,15 +1,26 @@
-function formatClockText(tz) {
+function getClockParts(tz) {
   const now = new Date();
-  const timeStr = new Intl.DateTimeFormat('en-US', {
+  const timeParts = new Intl.DateTimeFormat('en-US', {
     timeZone: tz,
     hour: '2-digit',
     minute: '2-digit',
+    second: '2-digit',
     hour12: true,
-  })
-    .format(now)
-    .replace(/\u202F/g, ' ');
+  }).formatToParts(now);
 
-  const dateStr = new Intl.DateTimeFormat('en-US', {
+  const get = (type) => timeParts.find((p) => p.type === type)?.value || '';
+  const hhmmss = `${get('hour')}:${get('minute')}:${get('second')}`;
+  const hhmm = `${get('hour')}:${get('minute')}`;
+  const dayPeriod = get('dayPeriod');
+
+  const dateShort = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(now);
+
+  const dateLong = new Intl.DateTimeFormat('en-US', {
     timeZone: tz,
     weekday: 'long',
     month: 'short',
@@ -29,21 +40,42 @@ function formatClockText(tz) {
       ? 'GMT+00'
       : tzPart.replace(/GMT([+-])(\d)(?!\d)/, 'GMT$10$2');
 
-  return `${timeStr} ${dateStr} (${offset})`;
+  return {
+    hhmmss,
+    dayPeriod,
+    dateShort,
+    offset,
+    inlineText: `${hhmm} ${dayPeriod} ${dateLong} (${offset})`,
+  };
 }
 
 export function initClock({ onCleanup }) {
-  const clocks = [...document.querySelectorAll('[data-clock]')];
-  if (!clocks.length) return;
+  const inlineClocks = [...document.querySelectorAll('[data-clock]')];
+  const widgetClocks = [...document.querySelectorAll('[data-clock-widget]')];
+  if (!inlineClocks.length && !widgetClocks.length) return;
 
   const update = () => {
-    clocks.forEach((el) => {
+    inlineClocks.forEach((el) => {
       const tz = el.dataset.clockTz || 'Asia/Karachi';
-      el.textContent = formatClockText(tz);
+      el.textContent = getClockParts(tz).inlineText;
+    });
+
+    widgetClocks.forEach((el) => {
+      const tz = el.dataset.clockTz || 'Asia/Karachi';
+      const parts = getClockParts(tz);
+      const hms = el.querySelector('[data-clock-hms]');
+      const period = el.querySelector('[data-clock-period]');
+      const date = el.querySelector('[data-clock-date]');
+      const tzLabel = el.querySelector('[data-clock-tz-label]');
+      if (hms) hms.textContent = parts.hhmmss;
+      if (period) period.textContent = parts.dayPeriod;
+      if (date) date.textContent = parts.dateShort;
+      if (tzLabel) tzLabel.textContent = parts.offset;
     });
   };
 
   update();
-  const timer = window.setInterval(update, 15000);
+  const intervalMs = widgetClocks.length ? 1000 : 15000;
+  const timer = window.setInterval(update, intervalMs);
   onCleanup(() => clearInterval(timer));
 }

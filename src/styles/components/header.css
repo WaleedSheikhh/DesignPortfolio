@@ -24,15 +24,8 @@
 .site-header__brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
   flex-shrink: 0;
   z-index: 2;
-}
-
-.site-header__mark {
-  width: var(--logo-mark-size);
-  height: var(--logo-mark-size);
-  flex-shrink: 0;
 }
 
 .site-header__name {

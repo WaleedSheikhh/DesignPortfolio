@@ -6,13 +6,15 @@ import SelectedWork from '../components/SelectedWork.astro';
 import Banner from '../components/Banner.astro';
 import CanvasRuler from '../components/CanvasRuler.astro';
 import Services from '../components/Services.astro';
-import FrameStrip from '../components/FrameStrip.astro';
-import Testimonials from '../components/Testimonials.astro';
+
+import { getContent } from '../data/content';
+
+const site = await getContent('site');
 ---
 
 <BaseLayout
-  title="Muhammad Waleed — UI/UX, Product & Brand Designer"
-  description="Independent designer crafting UI/UX systems, digital products, brand identities, and social graphics for startups and growing teams."
+  title={site.title}
+  description={site.description}
   ogImage="/og/home.webp"
 >
   <Hero />
@@ -21,6 +23,4 @@ import Testimonials from '../components/Testimonials.astro';
   <Banner />
   <CanvasRuler />
   <Services />
-  <FrameStrip />
-  <Testimonials />
 </BaseLayout>

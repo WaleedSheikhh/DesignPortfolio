@@ -1,5 +1,7 @@
 ---
-import frames from '../data/frames.json';
+import { getContent } from '../data/content';
+
+const frames = await getContent('frames');
 
 const row1 = frames.slice(0, 8);
 const row2 = frames.slice(8, 16);

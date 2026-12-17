@@ -1,5 +1,4 @@
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export function initServices({ reduced, onCleanup }) {
   const list = document.querySelector('[data-services-list]');
@@ -8,10 +7,11 @@ export function initServices({ reduced, onCleanup }) {
   const rows = [...list.querySelectorAll('[data-service-row]')];
   if (!rows.length) return;
 
-  let activeIdx = 0;
+  let activeIdx = -1;
+  let lastInputTouch = false;
 
   const setActive = (nextIdx, animatePills = true) => {
-    if (nextIdx === activeIdx && rows[nextIdx]?.classList.contains('is-active')) return;
+    if (nextIdx === activeIdx) return;
     activeIdx = nextIdx;
 
     rows.forEach((row, idx) => {
@@ -26,51 +26,75 @@ export function initServices({ reduced, onCleanup }) {
         else vid.pause();
       }
 
-      if (isActive && animatePills && !reduced) {
-        const pills = row.querySelectorAll('.service-row__pills .pill');
-        if (pills.length) {
+      const pills = row.querySelectorAll('.service-row__pills .pill');
+      if (pills.length) {
+        gsap.killTweensOf(pills);
+        if (isActive && animatePills && !reduced) {
           gsap.fromTo(
             pills,
             { opacity: 0, y: 8 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.4,
-              stagger: 0.04,
+              duration: 0.35,
+              stagger: 0.035,
               ease: 'expo.out',
               clearProps: 'transform,opacity',
             }
           );
+        } else {
+          gsap.set(pills, { clearProps: 'transform,opacity' });
         }
       }
     });
   };
 
-  setActive(0, false);
+  setActive(-1, false);
 
-  const clickHandlers = rows.map((row, idx) => {
+  const listeners = [];
+  const addListener = (el, event, handler) => {
+    if (!el) return;
+    el.addEventListener(event, handler);
+    listeners.push(() => el.removeEventListener(event, handler));
+  };
+
+  const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  rows.forEach((row, idx) => {
     const btn = row.querySelector('[data-service-trigger]');
-    const handler = () => setActive(idx, true);
-    btn?.addEventListener('click', handler);
-    return { btn, handler };
+
+    addListener(btn, 'pointerdown', (e) => {
+      lastInputTouch = e.pointerType === 'touch';
+    });
+
+    addListener(btn, 'pointerenter', (e) => {
+      if (e.pointerType === 'touch' || lastInputTouch) return;
+      setActive(idx, true);
+    });
+
+    addListener(row, 'pointerleave', (e) => {
+      if (e.pointerType === 'touch' || lastInputTouch) return;
+      if (activeIdx === idx) setActive(-1, false);
+    });
+
+    addListener(row, 'focusin', (e) => {
+      if (lastInputTouch || !e.target?.matches(':focus-visible')) return;
+      setActive(idx, true);
+    });
+
+    addListener(row, 'focusout', (e) => {
+      if (!row.contains(e.relatedTarget) && activeIdx === idx && !lastInputTouch) {
+        setActive(-1, false);
+      }
+    });
+
+    addListener(btn, 'click', () => {
+      if (!lastInputTouch && canHover()) return;
+      setActive(activeIdx === idx ? -1 : idx, true);
+    });
   });
 
-  const triggers = [];
-  if (!reduced) {
-    rows.forEach((row, idx) => {
-      const st = ScrollTrigger.create({
-        trigger: row,
-        start: 'top 55%',
-        end: 'bottom 45%',
-        onEnter: () => setActive(idx, true),
-        onEnterBack: () => setActive(idx, true),
-      });
-      triggers.push(st);
-    });
-  }
-
   onCleanup(() => {
-    clickHandlers.forEach(({ btn, handler }) => btn?.removeEventListener('click', handler));
-    triggers.forEach((t) => t.kill());
+    listeners.forEach((off) => off());
   });
 }

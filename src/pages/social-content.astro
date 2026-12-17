@@ -1,63 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Pill from '../components/Pill.astro';
-import Count from '../components/Count.astro';
-import CurvedReel from '../components/CurvedReel.astro';
-import FilterPills from '../components/FilterPills.astro';
-import PostGrid from '../components/PostGrid.astro';
-import posts from '../data/posts.json';
+import { getContent } from '../data/content';
 
-const clientOptions = Array.from(new Set(posts.map((p) => p.client)));
-const platformOptions = ['Instagram', 'LinkedIn', 'TikTok', 'X'];
-const reelPosts = posts.slice(0, 9).map((p) => ({
-  src: p.type === 'video' ? (p.poster || p.src) : p.src,
-  alt: p.alt,
-  aspect: p.aspect,
-}));
+const posts = await getContent('posts');
+const site = await getContent('site');
+const copy = site.copy || {};
+const sliderPosts = posts.slice(0, 14);
 ---
 
 <BaseLayout
-  title="Social Content — Muhammad Waleed"
-  description="Campaign graphics, launch visuals, carousels, and motion posts designed for startups and creative teams."
+  title={`${copy.socialHeadline || 'Social Content'} — ${site.name}`}
+  description={copy.socialDescription || 'Campaign graphics, launch visuals, carousels, and motion posts designed for startups and creative teams.'}
   ogImage="/og/social-content.webp"
 >
   <section class="page-intro page-intro--center">
     <Pill label="SOCIAL • CONTENT" variant="eyebrow" />
-    <h1 class="page-intro__title">
-      Social content<Count value={posts.length} />
-    </h1>
+    <h1 class="page-intro__title">{copy.socialHeadline || 'Social content'}</h1>
     <p class="page-intro__sub">
-      Modular post systems, launch campaigns, editorial carousels, and short-form motion pieces.
+      {copy.socialDescription || 'Modular post systems, launch campaigns, editorial carousels, and short-form motion pieces.'}
     </p>
   </section>
 
-  <div class="social-reel-wrap">
-    <CurvedReel items={reelPosts} aspect="4/5" hero={true} scrub={true} />
-  </div>
-
-  <div class="social-filters" data-social-page>
-    <div class="social-filters__row">
-      <span class="social-filters__label">Client</span>
-      <FilterPills
-        options={clientOptions}
-        group="client"
-        mode="multi"
-        paramName="client"
-        ariaLabel="Filter posts by client"
-      />
+  <section class="social-reel-wrap" aria-label="Featured social content slider" data-social-slider-wrap>
+    <div class="social-slider" data-social-slider>
+      <div class="social-slider__track" data-social-slider-track>
+        {sliderPosts.map((post) => {
+          const isVideo = post.type === 'video';
+          const lightboxSrc = isVideo ? post.src : post.src;
+          return (
+            <button
+              type="button"
+              class="social-slide"
+              data-aspect={post.aspect}
+              data-lightbox-trigger="true"
+              data-lightbox-group="social"
+              data-lightbox-type={post.type}
+              data-lightbox-src={lightboxSrc}
+              data-lightbox-poster={post.poster || ''}
+              data-lightbox-caption={`${post.client} · ${post.platform}`}
+              data-lightbox-alt={post.alt}
+            >
+              {isVideo ? (
+                <video
+                  class="social-slide__media"
+                  poster={post.poster || undefined}
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  data-hover-video
+                >
+                  <source src={post.src} type="video/mp4" />
+                </video>
+              ) : (
+                <img
+                  src={post.src}
+                  alt={post.alt}
+                  width="360"
+                  height={post.aspect === '9/16' ? 640 : post.aspect === '1/1' ? 360 : 450}
+                  loading="eager"
+                  decoding="async"
+                  class="social-slide__media"
+                />
+              )}
+              <span class="social-slide__badge">
+                {post.client} · {post.platform}
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
-
-    <div class="social-filters__row">
-      <span class="social-filters__label">Platform</span>
-      <FilterPills
-        options={platformOptions}
-        group="platform"
-        mode="multi"
-        paramName="platform"
-        ariaLabel="Filter posts by platform"
-      />
-    </div>
-  </div>
-
-  <PostGrid />
+  </section>
 </BaseLayout>

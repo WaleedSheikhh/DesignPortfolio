@@ -2,11 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Pill from '../../components/Pill.astro';
 import ButtonRoll from '../../components/ButtonRoll.astro';
-import projects from '../../data/projects.json';
-import testimonials from '../../data/testimonials.json';
-import site from '../../data/site.json';
+import { getContent } from '../../data/content';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const projects = await getContent('projects');
+  const testimonials = await getContent('testimonials');
   const ordered = [...projects].sort((a, b) => a.order - b.order);
   return ordered.map((project, idx) => {
     const nextProject = ordered[(idx + 1) % ordered.length];
@@ -18,6 +18,7 @@ export function getStaticPaths() {
   });
 }
 
+const site = await getContent('site');
 const { project, nextProject, testimonial } = Astro.props;
 
 const creativeWorkSchema = {
@@ -37,7 +38,7 @@ const creativeWorkSchema = {
 <BaseLayout
   title={`${project.title} — ${site.name}`}
   description={project.summary}
-  ogImage={`/og/work-${project.slug}.webp`}
+  ogImage={project.cover.poster || project.cover.src}
   structuredData={creativeWorkSchema}
 >
   <article data-case-study>

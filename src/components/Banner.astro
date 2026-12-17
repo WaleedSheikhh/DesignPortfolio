@@ -1,13 +1,15 @@
 ---
-import site from '../data/site.json';
+import { getContent } from '../data/content';
 import ButtonRoll from './ButtonRoll.astro';
+
+const site = await getContent('site');
 ---
 
 <section class="banner-section" aria-label="Explore portfolio">
   <div class="banner" data-banner>
     <img
       src={site.bannerImage}
-      alt="Featured design interface highlight"
+      alt="Featured design studio backdrop"
       width="1440"
       height="432"
       loading="lazy"
@@ -16,6 +18,7 @@ import ButtonRoll from './ButtonRoll.astro';
       data-banner-media
     />
     <div class="banner__overlay" aria-hidden="true" />
+    <div class="banner__texture" aria-hidden="true" />
     <div class="banner__actions" data-banner-actions>
       <ButtonRoll label="View all work" href="/work" variant="white" />
       <ButtonRoll label="View social content" href="/social-content" variant="white" />

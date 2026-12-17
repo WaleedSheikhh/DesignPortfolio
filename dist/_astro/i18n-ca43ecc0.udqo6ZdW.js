@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/resources-ae70effe.T1bYI_8d.js","_astro/helpers-036ca1ed.LPrTV6JG.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.DujfdzVc.js";var t=`canvas`,n={locale:`en-US`,namespace:t,resources:()=>e(()=>import(`./resources-ae70effe.T1bYI_8d.js`),__vite__mapDeps([0,1]))};export{n,t};

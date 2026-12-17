@@ -1,4 +1,4 @@
-/* Home 8.4 — Full-bleed Maroon Banner CTA */
+/* Home 8.4 — Full-bleed Textured Maroon Banner CTA */
 .banner-section {
   background: var(--bg);
   padding: var(--s-6) var(--page-x) var(--s-5);
@@ -10,7 +10,7 @@
   aspect-ratio: 10 / 3;
   border-radius: var(--r-card);
   overflow: hidden;
-  background: var(--grad-banner);
+  background: #1a0402;
   display: grid;
   place-items: center;
 }
@@ -21,17 +21,30 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.36;
-  mix-blend-mode: luminosity;
+  opacity: 0.85;
+  filter: saturate(1.15) contrast(1.08);
   will-change: transform;
 }
 
 .banner__overlay {
   position: absolute;
   inset: 0;
-  background: var(--grad-banner);
-  opacity: 0.55;
+  background:
+    radial-gradient(65% 85% at 50% 50%, rgba(18, 3, 2, 0.25) 0%, rgba(28, 4, 2, 0.65) 100%),
+    linear-gradient(135deg, rgba(160, 28, 8, 0.28) 0%, rgba(18, 3, 2, 0.45) 100%);
   pointer-events: none;
+}
+
+/* Tactile halftone dot-matrix & subtle film-grain texture */
+.banner__texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(8, 2, 2, 0.72) 1.15px, transparent 1.15px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 4px);
+  background-size: 4px 4px, 100% 4px;
+  mix-blend-mode: multiply;
 }
 
 .banner__actions {
@@ -40,7 +53,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 @media (max-width: 520px) {

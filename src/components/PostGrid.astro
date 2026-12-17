@@ -1,7 +1,8 @@
 ---
-import posts from '../data/posts.json';
+import { getContent } from '../data/content';
 import ButtonRoll from './ButtonRoll.astro';
 
+const posts = await getContent('posts');
 const pageSize = 24;
 ---
 

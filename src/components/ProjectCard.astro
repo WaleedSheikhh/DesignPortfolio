@@ -1,6 +1,5 @@
 ---
 import CurvedReel from './CurvedReel.astro';
-import Pill from './Pill.astro';
 
 interface Stat {
   value: number;
@@ -36,7 +35,6 @@ interface Props {
 }
 
 const { project, index } = Astro.props;
-const frameLabel = project.cover.frame || `${project.client} / Cover`;
 const reelItems = project.cover.reel?.items?.map((src, i) => ({
   src,
   alt: `${project.title} screen ${i + 1}`,
@@ -48,12 +46,11 @@ const reelItems = project.cover.reel?.items?.map((src, i) => ({
   style={`--i: ${index};`}
   data-work-card={index}
 >
-  <span class="frame-label project-card__frame-label">{frameLabel}</span>
-
   <a
     href={`/work/${project.slug}`}
     class="project-card__media-link"
-    aria-label={`View case study: ${project.title}`}
+    aria-label={`View project: ${project.title}`}
+    data-work-hover-target
   >
     {project.cover.type === 'video' ? (
       <video
@@ -86,25 +83,11 @@ const reelItems = project.cover.reel?.items?.map((src, i) => ({
     )}
   </a>
 
-  <div class="project-card__mobile-info">
-    <img
-      src={project.logo}
-      alt={project.client}
-      width="120"
-      height="28"
-      loading="lazy"
-      decoding="async"
-      class="work-info__logo"
-    />
+  <a href={`/work/${project.slug}`} class="project-card__mobile-info">
     <h3 class="work-info__title">{project.title}</h3>
-    <div class="work-info__services">
-      {project.services.map((svc) => (
-        <Pill label={svc} />
-      ))}
-    </div>
     <p class="work-info__summary">{project.summary}</p>
     <div class="work-info__stats">
-      {project.stats.map((st) => (
+      {project.stats.slice(0, 2).map((st) => (
         <div class="work-info__stat">
           <span class="work-info__stat-val">
             {st.prefix || ''}{st.decimals ? st.value.toFixed(st.decimals) : st.value}{st.suffix || ''}
@@ -113,8 +96,5 @@ const reelItems = project.cover.reel?.items?.map((src, i) => ({
         </div>
       ))}
     </div>
-    <a href={`/work/${project.slug}`} class="work-info__link">
-      /work/{project.slug} <span aria-hidden="true">↗</span>
-    </a>
-  </div>
+  </a>
 </article>

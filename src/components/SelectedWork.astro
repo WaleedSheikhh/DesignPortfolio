@@ -1,9 +1,12 @@
 ---
-import projects from '../data/projects.json';
+import { getContent } from '../data/content';
 import Pill from './Pill.astro';
 import Count from './Count.astro';
 import ProjectCard from './ProjectCard.astro';
 
+const projects = await getContent('projects');
+const site = await getContent('site');
+const copy = site.copy;
 const featured = projects
   .filter((p) => p.featured)
   .sort((a, b) => a.order - b.order);
@@ -13,10 +16,10 @@ const featured = projects
   <div class="selected-work__header">
     <Pill label="SELECTED • WORK" variant="eyebrow" />
     <h2 id="selected-work-heading" class="selected-work__title" data-reveal-heading>
-      Selected work<Count value={featured.length} />
+      {copy.selectedWorkTitle}<Count value={featured.length} />
     </h2>
     <p class="selected-work__sub">
-      Product flows, design systems, and brand launches crafted for clarity and measurable growth.
+      {copy.selectedWorkDescription}
     </p>
   </div>
 
@@ -28,24 +31,10 @@ const featured = projects
           data-work-panel={idx}
           aria-hidden={idx === 0 ? 'false' : 'true'}
         >
-          <img
-            src={project.logo}
-            alt={project.client}
-            width="120"
-            height="28"
-            loading="lazy"
-            decoding="async"
-            class="work-info__logo"
-          />
           <h3 class="work-info__title">{project.title}</h3>
-          <div class="work-info__services">
-            {project.services.map((svc) => (
-              <Pill label={svc} />
-            ))}
-          </div>
           <p class="work-info__summary">{project.summary}</p>
           <div class="work-info__stats">
-            {project.stats.map((st) => (
+            {project.stats.slice(0, 2).map((st) => (
               <div class="work-info__stat">
                 <span
                   class="work-info__stat-val"
@@ -61,9 +50,6 @@ const featured = projects
               </div>
             ))}
           </div>
-          <a href={`/work/${project.slug}`} class="work-info__link">
-            /work/{project.slug} <span aria-hidden="true">↗</span>
-          </a>
         </div>
       ))}
     </div>
@@ -73,5 +59,19 @@ const featured = projects
         <ProjectCard project={project as any} index={idx} />
       ))}
     </div>
+  </div>
+
+  <div class="work-cursor-pill" data-work-cursor aria-hidden="true">
+    <svg class="work-cursor-pill__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="1" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="4" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="10" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="3" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="9" width="2" height="2" fill="currentColor" />
+      <rect x="9" y="4.5" width="2" height="2" fill="currentColor" />
+      <rect x="9" y="7.5" width="2" height="2" fill="currentColor" />
+    </svg>
+    <span>View project</span>
   </div>
 </section>

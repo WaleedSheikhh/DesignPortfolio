@@ -1,10 +1,11 @@
 ---
-import site from '../data/site.json';
+import { getContent } from '../data/content';
 import ButtonRoll from './ButtonRoll.astro';
 import Count from './Count.astro';
 import Clock from './Clock.astro';
 import Availability from './Availability.astro';
 
+const site = await getContent('site');
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const navItems = [
   { label: 'Work', count: '01', href: '/work', active: pathname === '/work' || pathname.startsWith('/work/') },
