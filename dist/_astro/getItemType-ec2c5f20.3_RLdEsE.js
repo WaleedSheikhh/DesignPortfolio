@@ -1,1 +1,0 @@
-import{At as e}from"./datastores-6c52443f.Dh39o6OP.js";function t(t,n){let r=e(n);return r===`object`&&t.of.length===1?t.of[0]:t.of.find(e=>e.name===r)}function n(t,n){let r=e(n);return t?.of.find(e=>e.name===r||e.jsonType===r)}export{n,t};

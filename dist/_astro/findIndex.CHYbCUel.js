@@ -1,1 +1,0 @@
-import{_n as e,mn as t}from"./datastores-6c52443f.Dh39o6OP.js";import{f as n}from"./listenerCount-ab7594f7.lkv-9acS.js";var r=Math.max;function i(i,a,o){var s=i==null?0:i.length;if(!s)return-1;var c=o==null?0:n(o);return c<0&&(c=r(s+c,0)),t(i,e(a,3),c)}export{i as t};

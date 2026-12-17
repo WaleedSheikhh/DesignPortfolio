@@ -26,7 +26,23 @@ The site uses Sanity Studio to manage site settings, headings and page copy, con
 5. To copy the current JSON content into Sanity, create a Sanity API token with write access, put it in `SANITY_API_WRITE_TOKEN` in `.env`, then run `npm run seed:sanity`. Seeding creates missing documents only; it will not overwrite existing Sanity content. Existing local media paths are preserved, and uploaded images/videos can replace them in the Studio.
 6. Deploy the site. Because Astro builds this portfolio as a static site, publishing content in Sanity requires a new site build before public pages change. Create a build/deploy hook in your hosting provider, then add a Sanity webhook for published document create/update/delete events pointing to that hook. Do not expose the hook URL or write token in the frontend.
 
+### Vercel root directory
+
+This repository contains a separate Sanity Studio project in `designportfolio/`. For the portfolio domain, configure the Vercel project's **Root Directory** to the repository root (not `designportfolio/`), use the Astro framework preset, build command `npm run build`, and output directory `dist`. If Vercel builds from `designportfolio/`, the domain will show the standalone Sanity Studio instead of the portfolio. Add `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET` to the Vercel project's environment variables if you also want the embedded admin at `/admin`; the portfolio pages work without them using the JSON fallback.
+
 If `PUBLIC_SANITY_PROJECT_ID` is unset, local development and builds continue using the existing `src/data/*.json` files, and the admin route is not included. Once configured, published Sanity content is fetched during the build; private drafts and write credentials are never sent to the public site.
+
+### Register the embedded Studio with Sanity (optional)
+
+The Studio is embedded in the portfolio at `/admin`; deploying the portfolio to Vercel also serves the Studio there. You do not need a separate `sanity deploy` command for `/admin` to load.
+
+If you want Sanity Dashboard features to link to this self-hosted Studio, register its exact URL:
+
+```bash
+npx sanity@latest deploy --external --url https://designportfolio-mocha.vercel.app/admin
+```
+
+Replace the example domain with your deployed domain. The CLI account must be a member of the Sanity project configured by `PUBLIC_SANITY_PROJECT_ID`, with permission to read project details (`sanity.project.read`). If you see “User is missing required grant `sanity.project.read`,” check that the CLI is logged into the right Sanity account (`npx sanity@latest login`) and ask a project Administrator to invite that same account with the Developer or Administrator role. Sanity membership is tied to the sign-in method, so use the same login method that received the invitation. Do not try to fix this by exposing an API token in the site.
 
 ---
 

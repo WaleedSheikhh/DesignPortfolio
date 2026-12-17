@@ -1,1 +1,0 @@
-import{a as e}from"./dist.DQNWoj32.js";import{gt as t}from"./datastores-6c52443f.Dh39o6OP.js";function n(){let{renderingContext:n,getRenderingContext:r}=t();return e(n,r)}export{n as t};
