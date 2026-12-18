@@ -1,0 +1,1 @@
+import{t as e}from"./compiler-runtime.rzEHoZqA.js";import{t}from"./CommonDateDirection-d9293e62.oOrVJFDN.js";import{t as n}from"./jsx-runtime.DLXsw1_I.js";var r=e(),i=n();function a(e){let n=r.c(2),a;return n[0]===e?a=n[1]:(a=i.jsx(t,{...e,direction:`after`,isDateTime:!1}),n[0]=e,n[1]=a),a}export{a as default};

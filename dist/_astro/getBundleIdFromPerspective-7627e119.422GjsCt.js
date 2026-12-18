@@ -1,0 +1,1 @@
+import{t as e}from"./useAllVariants-4acc92c2.Dbmtt-za.js";import{A as t}from"./datastores-6c52443f.ClcfZyur.js";import{c as n,u as r}from"./util-36a9aeb9.D4-nr9xH.js";function i(i){return r(i)?`published`:n(i)?`drafts`:e(i)?t(i._id):typeof i==`string`?i:`drafts`}export{i as t};

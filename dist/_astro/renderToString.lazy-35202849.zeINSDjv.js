@@ -1,0 +1,1 @@
+import{t as e}from"./server.browser.BbVHFjpe.js";var t=e().renderToString;export{t as default};

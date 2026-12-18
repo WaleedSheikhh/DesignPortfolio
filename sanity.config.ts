@@ -1,10 +1,9 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
-import { loadEnv } from 'vite';
 import { schemaTypes } from './sanity/schemaTypes';
 
-const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '');
-const projectId = process.env.PUBLIC_SANITY_PROJECT_ID || env.PUBLIC_SANITY_PROJECT_ID;
+const env = import.meta.env || (typeof process !== 'undefined' ? process.env : {});
+const projectId = env.PUBLIC_SANITY_PROJECT_ID;
 
 if (!projectId) {
   throw new Error('Set PUBLIC_SANITY_PROJECT_ID before running the Sanity Studio.');
@@ -14,7 +13,7 @@ export default defineConfig({
   name: 'portfolio',
   title: 'Portfolio content',
   projectId,
-  dataset: process.env.PUBLIC_SANITY_DATASET || env.PUBLIC_SANITY_DATASET || 'production',
+  dataset: env.PUBLIC_SANITY_DATASET || 'production',
   plugins: [
     structureTool({
       structure: (S) =>
