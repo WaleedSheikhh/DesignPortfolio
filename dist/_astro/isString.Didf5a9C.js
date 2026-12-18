@@ -1,0 +1,1 @@
+import{E as e,T as t,w as n}from"./format.DzPIVict.js";var r=`[object String]`;function i(i){return typeof i==`string`||!n(i)&&t(i)&&e(i)==r}export{i as t};

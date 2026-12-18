@@ -9,8 +9,7 @@ const projectId = process.env.PUBLIC_SANITY_PROJECT_ID || env.PUBLIC_SANITY_PROJ
 const dataset = process.env.PUBLIC_SANITY_DATASET || env.PUBLIC_SANITY_DATASET || 'production';
 
 export default defineConfig({
-  // TODO: Replace with your live portfolio domain before deploying
-  site: 'https://muhammadwaleed.design',
+  site: 'https://waleedamir.vercel.app',
   output: 'static',
   integrations: [
     sitemap(),

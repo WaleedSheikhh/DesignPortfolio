@@ -51,15 +51,15 @@ const {
   structuredData = null,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://muhammadwaleed.design').toString();
-const ogUrl = new URL(ogImage, Astro.site || 'https://muhammadwaleed.design').toString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://waleedamir.vercel.app').toString();
+const ogUrl = new URL(ogImage, Astro.site || 'https://waleedamir.vercel.app').toString();
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
   jobTitle: 'Independent Product, UI/UX & Brand Designer',
-  url: (Astro.site || 'https://muhammadwaleed.design').toString(),
+  url: (Astro.site || 'https://waleedamir.vercel.app').toString(),
   email: `mailto:${site.email}`,
   address: {
     '@type': 'PostalAddress',

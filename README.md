@@ -21,7 +21,7 @@ The site uses Sanity Studio to manage site settings, headings and page copy, con
 
 1. Create a Sanity project at [sanity.io/manage](https://www.sanity.io/manage) and copy its project ID.
 2. Copy `.env.example` to `.env` and set `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET`. The project ID and dataset are public configuration; never put a write token in a `PUBLIC_` variable.
-3. Add `http://localhost:4321` and your deployed site URL to the project's **API → CORS origins** in Sanity. Enable credentials only for these domains.
+3. Add `http://localhost:4321` and `https://waleedamir.vercel.app` to the project's **API → CORS origins** in Sanity. Enable credentials only for these domains.
 4. Run `npm run dev` and open `http://localhost:4321/admin`. The first run may show an empty CMS.
 5. To copy the current JSON content into Sanity, create a Sanity API token with write access, put it in `SANITY_API_WRITE_TOKEN` in `.env`, then run `npm run seed:sanity`. Seeding creates missing documents only; it will not overwrite existing Sanity content. Existing local media paths are preserved, and uploaded images/videos can replace them in the Studio.
 6. Deploy the site. Because Astro builds this portfolio as a static site, publishing content in Sanity requires a new site build before public pages change. Create a build/deploy hook in your hosting provider, then add a Sanity webhook for published document create/update/delete events pointing to that hook. Do not expose the hook URL or write token in the frontend.
@@ -39,7 +39,7 @@ The Studio is embedded in the portfolio at `/admin`; deploying the portfolio to 
 If you want Sanity Dashboard features to link to this self-hosted Studio, register its exact URL:
 
 ```bash
-npx sanity@latest deploy --external --url https://designportfolio-mocha.vercel.app/admin
+npx sanity@latest deploy --external --url https://waleedamir.vercel.app/admin
 ```
 
 Replace the example domain with your deployed domain. The CLI account must be a member of the Sanity project configured by `PUBLIC_SANITY_PROJECT_ID`, with permission to read project details (`sanity.project.read`). If you see “User is missing required grant `sanity.project.read`,” check that the CLI is logged into the right Sanity account (`npx sanity@latest login`) and ask a project Administrator to invite that same account with the Developer or Administrator role. Sanity membership is tied to the sign-in method, so use the same login method that received the invitation. Do not try to fix this by exposing an API token in the site.
@@ -85,7 +85,7 @@ Without a Sanity project, add entries to `src/data/projects.json` or `src/data/p
 4. **Contact Form Endpoint (`src/data/site.json`)**:
    - Replace `"formEndpoint": "https://formspree.io/f/TODO_REPLACE_FORM_ID"` in `src/data/site.json` with your real Formspree form URL (or Netlify Forms / Web3Forms endpoint).
 5. **Production Domain (`astro.config.mjs`)**:
-   - Update `site` in `astro.config.mjs` from `https://muhammadwaleed.design` to your live URL so `sitemap-index.xml`, canonical links, and Open Graph URLs resolve accurately.
+   - `site` in `astro.config.mjs` is set to `https://waleedamir.vercel.app`; update it if your production domain changes so `sitemap-index.xml`, canonical links, and Open Graph URLs resolve accurately.
 
 ---
 

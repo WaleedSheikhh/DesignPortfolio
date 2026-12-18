@@ -1,0 +1,14 @@
+import{t as e}from"./compiler-runtime.Bl9baGKk.js";import{d as t}from"./dist.Dj39VNXn.js";import{t as n}from"./Close.D1s2PtGS.js";import{t as r}from"./Launch.DnmH-cso.js";import{I as i,N as a}from"./useLayer-CvTAPtDL.DSgewB6I.js";import{o,t as s}from"./dist.BJ7VlNI5.js";import{t as c}from"./Button-c3b29078.a7U8--Jq.js";import{t as l}from"./Dialog-80feda85.A2gcS28o.js";import{t as u}from"./UpsellDescriptionSerializer-4ac6658b.CSjr13ur.js";import{t as d}from"./jsx-runtime.CWbXM8wF.js";var f=e(),p=d(),m=i(c).withConfig({displayName:`StyledButton`,componentId:`sc-rev4e1-0`})(({theme:e})=>{let{space:n}=a(e);return`
+      position: absolute;
+      top: ${n[3]}px;
+      right: ${n[3]}px;
+      z-index: 20;
+      background: transparent;
+      border-radius: 9999px;
+      box-shadow: none;
+      color: ${t.hex};
+      --card-fg-color: ${t.hex};
+      :hover {
+        --card-fg-color: ${t.hex};
+      }
+    `}),h=i.img.withConfig({displayName:`Image`,componentId:`sc-rev4e1-1`})`object-fit:cover;width:100%;height:100%;height:200px;`;function g(e){let t=f.c(29),{data:i,open:a,onClose:c,onPrimaryClick:d,onSecondaryClick:g,interpolation:_}=e,v;if(!i||!(a===void 0||a))return null;t[0]!==i.secondaryButton||t[1]!==g?(v=i.secondaryButton?.text?{text:i.secondaryButton.text,mode:`bleed`,tone:`default`,iconRight:r,...i.secondaryButton.url&&{target:`_blank`,rel:`noopener noreferrer`,as:`a`,href:i.secondaryButton.url},onClick:g}:void 0,t[0]=i.secondaryButton,t[1]=g,t[2]=v):v=t[2];let y=i.ctaButton?.text,b,x,S,C,w;t[3]===i.ctaButton.url?b=t[4]:(b=i.ctaButton.url&&{target:`_blank`,rel:`noopener noreferrer`,as:`a`,href:i.ctaButton.url},t[3]=i.ctaButton.url,t[4]=b),t[5]!==d||t[6]!==y||t[7]!==b?(x={text:y,mode:`default`,tone:`default`,...b,onClick:d},t[5]=d,t[6]=y,t[7]=b,t[8]=x):x=t[8],t[9]!==v||t[10]!==x?(S={cancelButton:v,confirmButton:x},t[9]=v,t[10]=x,t[11]=S):S=t[11],t[12]===c?C=t[13]:(C=p.jsx(m,{icon:n,mode:`bleed`,tone:`default`,onClick:c,tabIndex:-1,tooltipProps:null}),t[12]=c,t[13]=C),t[14]===i.image?w=t[15]:(w=i.image&&p.jsx(h,{src:i.image.asset.url,alt:i.image.asset.altText??``}),t[14]=i.image,t[15]=w);let T=i.image?2:0,E=i.image?0:4,D,O,k;return t[16]!==i.descriptionText||t[17]!==_?(D=p.jsx(o,{gap:4,paddingBottom:2,flexDirection:`column`,children:p.jsx(u,{blocks:i.descriptionText,interpolation:_})}),t[16]=i.descriptionText,t[17]=_,t[18]=D):D=t[18],t[19]!==D||t[20]!==T||t[21]!==E?(O=p.jsx(s,{padding:3,marginTop:T,paddingTop:E,children:D}),t[19]=D,t[20]=T,t[21]=E,t[22]=O):O=t[22],t[23]!==c||t[24]!==O||t[25]!==S||t[26]!==C||t[27]!==w?(k=p.jsxs(l,{id:`upsell-dialog`,onClose:c,onClickOutside:c,__unstable_hideCloseButton:!0,bodyHeight:`100%`,padding:!1,zOffset:800,footer:S,children:[C,w,O]}),t[23]=c,t[24]=O,t[25]=S,t[26]=C,t[27]=w,t[28]=k):k=t[28],k}export{g as default};
