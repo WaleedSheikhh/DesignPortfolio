@@ -4,37 +4,59 @@ import { getContent } from '../data/content';
 const experience = await getContent('experience');
 import Pill from './Pill.astro';
 
-const minYear = 2021;
-const maxYear = 2026;
+const minYear = 2024;
+const now = new Date();
+const maxYear = now.getFullYear() + (now.getMonth() + 1) / 12;
 const span = maxYear - minYear;
-const years = [2021, 2022, 2023, 2024, 2025, 2026];
+const years = Array.from(
+  { length: Math.ceil(maxYear - minYear) },
+  (_, index) => minYear + index,
+);
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function formatExperienceDate(value: number, isEnd = false) {
+  if (isEnd && value === 2026) return 'Present';
+  const year = Math.floor(value);
+  const monthOffset = Math.round((value - year) * 12);
+  const monthIndex = Math.max(0, Math.min(11, monthOffset - (isEnd ? 1 : 0)));
+  return `${months[monthIndex]} ${year}`;
+}
 ---
 
 <section class="timeline-section" aria-labelledby="timeline-heading">
   <div class="timeline__header">
     <Pill label="EXPERIENCE • TIMELINE" variant="eyebrow" />
-    <span class="frame-label">2021 - 2026</span>
+    <span class="frame-label">2024 - Present</span>
   </div>
   <h2 id="timeline-heading" class="sr-only">Design career timeline</h2>
 
   <div class="timeline__canvas" data-timeline>
     <div class="timeline__playhead" data-timeline-playhead aria-hidden="true" />
     <div class="timeline__years" aria-hidden="true">
-      {years.slice(0, 5).map((y) => (
-        <div class="timeline__tick">{y}</div>
+      {years.map((year) => (
+        <div
+          class="timeline__tick"
+          style={`--left: ${(((year - minYear) / span) * 100).toFixed(2)}%;`}
+        >
+          {year}
+        </div>
       ))}
+      <div class="timeline__tick" style="--left: 100%;">Present</div>
     </div>
 
     <div class="timeline__tracks">
       {experience.map((item) => {
         const left = ((item.start - minYear) / span) * 100;
-        const width = ((item.end - item.start) / span) * 100;
+        const end = item.end === 2026 ? maxYear : item.end;
+        const width = ((end - item.start) / span) * 100;
+        const startLabel = formatExperienceDate(item.start);
+        const endLabel = formatExperienceDate(item.end, true);
         return (
           <div
             class="timeline__role"
             style={`--left: ${left.toFixed(2)}%; --width: ${Math.max(width, 18).toFixed(2)}%;`}
           >
-            <span class="frame-label">{item.frame} · {item.start}–{item.end === 2026 ? 'Present' : Math.floor(item.end)}</span>
+            <span class="frame-label">{item.frame} · {startLabel}–{endLabel}</span>
             <h3 class="timeline__role-title">{item.role}</h3>
             <p class="timeline__role-company">{item.company}</p>
           </div>
@@ -51,7 +73,7 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
           <p class="timeline__role-company">{item.company}</p>
         </div>
         <span class="frame-label">
-          {item.start}–{item.end === 2026 ? 'Present' : Math.floor(item.end)}
+          {formatExperienceDate(item.start)}–{formatExperienceDate(item.end, true)}
         </span>
       </li>
     ))}

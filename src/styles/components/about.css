@@ -145,8 +145,8 @@
 }
 
 .timeline__years {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  height: 1rem;
+  display: block;
   position: relative;
   border-bottom: 1px solid var(--line);
   padding-bottom: var(--s-2);
@@ -154,10 +154,20 @@
 }
 
 .timeline__tick {
-  position: relative;
+  position: absolute;
+  left: var(--left);
+  transform: translateX(-50%);
   font-size: var(--fs-frame-label);
   color: var(--accent-text);
   font-variant-numeric: tabular-nums;
+}
+
+.timeline__tick:first-child {
+  transform: none;
+}
+
+.timeline__tick:last-child {
+  transform: translateX(-100%);
 }
 
 .timeline__tracks {

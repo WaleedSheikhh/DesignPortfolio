@@ -10,7 +10,8 @@ import { initFlipbooks } from './motion/flipbook.js';
 import { initHeadings } from './motion/headings.js';
 import { initHeader } from './motion/header.js';
 import { initMenu } from './motion/menu.js';
-import { initWorkStack, initCountUps } from './motion/workStack.js';
+import { initCountUps } from './motion/workStack.js';
+import { initShowcase } from './motion/showcase.js';
 import { initMediaPlayback } from './motion/mediaPlayback.js';
 import { initCurvedReel } from './motion/curvedReel.js';
 import { initBanner } from './motion/banner.js';
@@ -82,7 +83,7 @@ function boot() {
   initFlipbooks(ctx);
   initHeadings(ctx);
   initMediaPlayback(ctx);
-  initWorkStack(ctx);
+  initShowcase(ctx);
   initCountUps(ctx);
   initCurvedReel(ctx);
   initBanner(ctx);
