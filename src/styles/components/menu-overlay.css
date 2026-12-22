@@ -22,6 +22,40 @@
   transition: clip-path var(--dur-menu) var(--ease-in-out), visibility 0s linear 0s;
 }
 
+.menu-overlay__close {
+  position: absolute;
+  top: calc((var(--header-h) - 2.75rem) / 2 + var(--s-3));
+  right: var(--page-x);
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--c-white);
+  box-shadow: 0 0.25rem 0.75rem rgb(242 72 29 / 24%);
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.menu-overlay__close:hover {
+  transform: rotate(90deg) scale(1.06);
+  background: var(--accent-text);
+  box-shadow: 0 0.35rem 1rem rgb(242 72 29 / 34%);
+}
+
+.menu-overlay__close:active {
+  transform: scale(0.94);
+}
+
+.menu-overlay__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .menu-overlay__nav {
   display: flex;
   flex-direction: column;
@@ -68,12 +102,6 @@
   font-weight: var(--fw-medium);
 }
 
-.menu-overlay__meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-}
-
 .menu-overlay__cta {
   justify-self: start;
 }
@@ -81,10 +109,12 @@
 @media (prefers-reduced-motion: reduce) {
   .menu-overlay,
   .menu-overlay.is-open,
-  .menu-overlay__link {
+  .menu-overlay__link,
+  .menu-overlay__close {
     transition: none;
   }
-  .menu-overlay__link {
+  .menu-overlay__link,
+  .menu-overlay__close {
     transform: none;
   }
 }

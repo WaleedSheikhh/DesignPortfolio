@@ -1,4 +1,4 @@
-/* Home 8.3 — Selected Work stack & sticky info */
+/* Home 8.3 - Selected Work stack & sticky info */
 .selected-work {
   background: var(--bg-alt);
   padding-top: 7.5rem; /* 120px */
@@ -212,16 +212,19 @@
   }
 
   .project-card {
-    position: sticky;
-    top: calc(var(--header-h) + 0.75rem + var(--i, 0) * 0.45rem);
-    z-index: calc(var(--i, 0) + 1);
-    margin-bottom: 10vh;
+    position: relative;
+    top: auto;
+    z-index: auto;
+    margin-bottom: var(--s-6);
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: var(--s-3);
     box-shadow: 0 14px 32px rgba(11, 11, 11, 0.08);
     transform-origin: 50% 0%;
+    transform: none;
+    opacity: 1;
+    will-change: auto;
   }
 
   .project-card:last-child {

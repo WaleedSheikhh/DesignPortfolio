@@ -62,31 +62,30 @@ export function initWorkStack({ reduced, onCleanup }) {
   };
 
   if (!reduced) {
-    // Stacking recession animation across both desktop and mobile
-    cards.forEach((card, idx) => {
-      const nextCard = cards[idx + 1];
-      if (nextCard) {
-        const tw = gsap.fromTo(
-          card,
-          { scale: 1, opacity: 1 },
-          {
-            scale: 0.94,
-            opacity: 0.72,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top bottom',
-              end: 'top 14%',
-              scrub: true,
-            },
-          }
-        );
-        tweens.push(tw);
-      }
-    });
-
     const mm = gsap.matchMedia();
     mm.add('(min-width: 769px)', () => {
+      cards.forEach((card, idx) => {
+        const nextCard = cards[idx + 1];
+        if (nextCard) {
+          const tw = gsap.fromTo(
+            card,
+            { scale: 1, opacity: 1 },
+            {
+              scale: 0.94,
+              opacity: 0.72,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextCard,
+                start: 'top bottom',
+                end: 'top 14%',
+                scrub: true,
+              },
+            }
+          );
+          tweens.push(tw);
+        }
+      });
+
       activatePanel(0);
 
       const desktopTriggers = [];

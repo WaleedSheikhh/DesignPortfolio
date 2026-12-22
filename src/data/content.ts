@@ -14,26 +14,27 @@ const fallback = {
   site: {
     ...siteFallback,
     copy: {
-      heroLine1: 'I design',
-      heroLine2: 'products',
-      heroLine3: 'love to use',
-      heroTagline: 'Independent designer helping startups and brands look sharp and work beautifully.',
+      homeHeroLine1: 'I design',
+      homeHeroLine2: 'user experiences',
+      homeHeroLine3: 'for web & mobile',
+      homeHeroIntro: 'UI/UX designer based in Lahore, Pakistan. I work primarily in Figma and bring interfaces to life through motion design.',
       selectedWorkTitle: 'Selected work',
       selectedWorkDescription: 'Product flows, design systems, and brand launches crafted for clarity and measurable growth.',
       servicesTitle: 'Services and capabilities',
-      aboutHeadline: `Hi, I'm ${siteFallback.name} — a designer who turns ideas into products.`,
-      aboutDescription: `About ${siteFallback.name} — independent product, UI/UX, and brand designer turning complex workflows into intuitive digital products.`,
-      aboutLine1: `Hi, I'm ${lastName} —`,
+      aboutHeadline: `Hi, I'm ${siteFallback.name} - a designer who turns ideas into products.`,
+      aboutDescription: `About ${siteFallback.name} - independent product, UI/UX, and brand designer turning complex workflows into intuitive digital products.`,
+      aboutLine1: `Hi, I'm ${lastName} -`,
       aboutLine2: 'a designer who turns',
       aboutLine3: 'ideas into products',
-      aboutParagraph1: "I'm a product designer focused on turning complex workflows into intuitive, high-craft digital products — from early information architecture and rapid prototyping to scalable design systems built for clean engineering handoff.",
+      aboutParagraph1: "I'm a product designer focused on turning complex workflows into intuitive, high-craft digital products, from early information architecture and rapid prototyping to scalable design systems built for clean engineering handoff.",
       aboutParagraph2: 'Whether shaping a zero-to-one AI product, untangling core user flows, or defining reusable UI foundations across web and mobile, every screen is grounded in usability, visual hierarchy, and measurable product outcomes.',
       workHeadline: 'Work',
       workDescription: 'Product flows, component systems, brand identities, and launch assets shipped for startups and product teams.',
       socialHeadline: 'Social content',
       socialDescription: 'Modular post systems, launch campaigns, editorial carousels, and short-form motion pieces.',
-      contactHeadline: "Let's make something great",
-      contactDescription: 'Start a product design, UI/UX, brand identity, or social graphics project.',
+      contactHeadlineLine1: "Let's make",
+      contactHeadlineLine2: 'something great',
+      contactDescription: `Get in touch with ${siteFallback.name} by email or social media.`,
     },
     formOptions: {
       needs: ['UI/UX Design', 'Product Design', 'Branding', 'Social Graphics', 'Not sure yet'],
@@ -51,6 +52,17 @@ const fallback = {
 };
 
 type ContentKey = keyof typeof fallback;
+
+function removeEmDashes(value: any): any {
+  if (typeof value === 'string') return value.replace(/\u2014/g, '-');
+  if (Array.isArray(value)) return value.map(removeEmDashes);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, removeEmDashes(item)]),
+    );
+  }
+  return value;
+}
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
@@ -118,7 +130,10 @@ function normalize(key: ContentKey, result: any): any {
       ...result,
       availability: { ...fallback.site.availability, ...result.availability },
       stats: { ...fallback.site.stats, ...result.stats },
-      socials: { ...fallback.site.socials, ...result.socials },
+      socials: Object.fromEntries(
+        Object.entries({ ...fallback.site.socials, ...result.socials })
+          .filter(([name]) => name !== 'dribbble'),
+      ),
       copy: { ...fallback.site.copy, ...result.copy },
       formOptions: { ...fallback.site.formOptions, ...result.formOptions },
       portrait: urlOr(result.portrait, result.portraitImageUrl),
@@ -183,10 +198,10 @@ function normalize(key: ContentKey, result: any): any {
 }
 
 export function getContent<K extends ContentKey>(key: K): Promise<(typeof fallback)[K]> {
-  if (!client) return Promise.resolve(fallback[key]);
+  if (!client) return Promise.resolve(removeEmDashes(fallback[key]));
   let content = cache.get(key);
   if (!content) {
-    content = client.fetch(queries[key]).then((result) => normalize(key, result));
+    content = client.fetch(queries[key]).then((result) => removeEmDashes(normalize(key, result)));
     cache.set(key, content);
   }
   return content as Promise<(typeof fallback)[K]>;

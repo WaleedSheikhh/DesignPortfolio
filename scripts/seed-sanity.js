@@ -34,26 +34,27 @@ const [site, projects, posts, services, clients, testimonials, experience, frame
 ]);
 
 const siteCopy = {
-  heroLine1: 'I design',
-  heroLine2: 'products',
-  heroLine3: 'love to use',
-  heroTagline: 'Independent designer helping startups and brands look sharp and work beautifully.',
+  homeHeroLine1: 'I design',
+  homeHeroLine2: 'user experiences',
+  homeHeroLine3: 'for web & mobile',
+  homeHeroIntro: 'UI/UX designer based in Lahore, Pakistan. I work primarily in Figma and bring interfaces to life through motion design.',
   selectedWorkTitle: 'Selected work',
   selectedWorkDescription: 'Product flows, design systems, and brand launches crafted for clarity and measurable growth.',
   servicesTitle: 'Services and capabilities',
-  aboutHeadline: `Hi, I'm ${site.name} — a designer who turns ideas into products.`,
-  aboutDescription: `About ${site.name} — independent product, UI/UX, and brand designer turning complex workflows into intuitive digital products.`,
-  aboutLine1: `Hi, I'm ${site.name.split(' ').slice(-1)[0]} —`,
+  aboutHeadline: `Hi, I'm ${site.name} - a designer who turns ideas into products.`,
+  aboutDescription: `About ${site.name} - independent product, UI/UX, and brand designer turning complex workflows into intuitive digital products.`,
+  aboutLine1: `Hi, I'm ${site.name.split(' ').slice(-1)[0]} -`,
   aboutLine2: 'a designer who turns',
   aboutLine3: 'ideas into products',
-  aboutParagraph1: "I'm a product designer focused on turning complex workflows into intuitive, high-craft digital products — from early information architecture and rapid prototyping to scalable design systems built for clean engineering handoff.",
+  aboutParagraph1: "I'm a product designer focused on turning complex workflows into intuitive, high-craft digital products - from early information architecture and rapid prototyping to scalable design systems built for clean engineering handoff.",
   aboutParagraph2: 'Whether shaping a zero-to-one AI product, untangling core user flows, or defining reusable UI foundations across web and mobile, every screen is grounded in usability, visual hierarchy, and measurable product outcomes.',
   workHeadline: 'Work',
   workDescription: 'Product flows, component systems, brand identities, and launch assets shipped for startups and product teams.',
   socialHeadline: 'Social content',
   socialDescription: 'Modular post systems, launch campaigns, editorial carousels, and short-form motion pieces.',
-  contactHeadline: "Let's make something great",
-  contactDescription: `Start a product design, UI/UX, brand identity, or social graphics project with ${site.name}.`,
+  contactHeadlineLine1: "Let's make",
+  contactHeadlineLine2: 'something great',
+  contactDescription: `Get in touch with ${site.name} by email or social media.`,
 };
 
 const formOptions = {

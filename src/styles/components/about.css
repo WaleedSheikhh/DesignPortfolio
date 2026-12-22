@@ -1,4 +1,4 @@
-/* Inner page 9.4 — About Me */
+/* Inner page 9.4 - About Me */
 .about-hero {
   background: var(--bg);
   padding: calc(var(--header-h) + var(--s-8)) var(--page-x) var(--s-7);
@@ -8,7 +8,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-display);
   font-weight: var(--fw-display);
-  line-height: var(--lh-display);
+  line-height: 1.05;
   letter-spacing: var(--ls-display);
   max-width: 16ch;
 }

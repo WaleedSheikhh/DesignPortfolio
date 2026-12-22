@@ -86,7 +86,7 @@ export function initContactPage({ reduced, onCleanup }) {
 
     const fd = new FormData(form);
     if (String(fd.get('_gotcha') || '').trim() !== '') {
-      // Honeypot triggered — silently acknowledge without submitting
+      // Honeypot triggered - silently acknowledge without submitting
       form.hidden = true;
       if (successBox) successBox.hidden = false;
       return;
@@ -148,7 +148,7 @@ export function initContactPage({ reduced, onCleanup }) {
       }
     } catch {
       if (statusEl) {
-        statusEl.innerHTML = `Could not send right now — please try again or email <a href="mailto:${fallbackEmail}" style="text-decoration: underline;">${fallbackEmail}</a> directly.`;
+        statusEl.innerHTML = `Could not send right now - please try again or email <a href="mailto:${fallbackEmail}" style="text-decoration: underline;">${fallbackEmail}</a> directly.`;
       }
     } finally {
       if (submitBtn) submitBtn.disabled = false;

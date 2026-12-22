@@ -1,10 +1,14 @@
-/* Inner page 9.5 — Contact */
+/* Inner page 9.5 - Contact */
 .contact-layout {
   padding: 0 var(--page-x) var(--s-10);
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: var(--s-7) var(--gutter);
   align-items: start;
+}
+
+.contact-headline__line {
+  display: block;
 }
 
 .contact-info {
@@ -141,6 +145,11 @@
   gap: var(--s-4);
 }
 
+.contact-thanks {
+  min-height: 13rem;
+  justify-content: center;
+}
+
 .contact-success__title {
   font-family: var(--font-display);
   font-size: var(--fs-h3);
@@ -154,9 +163,5 @@
 @media (max-width: 768px) {
   .contact-layout {
     grid-template-columns: 1fr;
-  }
-
-  .contact-form-wrap {
-    order: -1;
   }
 }

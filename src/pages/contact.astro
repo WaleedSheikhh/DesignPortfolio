@@ -1,13 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Clock from '../components/Clock.astro';
-import ContactForm from '../components/ContactForm.astro';
+import PixelHeart from '../components/PixelHeart.astro';
 import { getContent } from '../data/content';
 
 const site = await getContent('site');
 const copy = site.copy || {};
 const socials = [
-  { label: 'Dribbble', href: site.socials.dribbble },
   { label: 'Behance', href: site.socials.behance },
   { label: 'Instagram', href: site.socials.instagram },
   { label: 'LinkedIn', href: site.socials.linkedin },
@@ -15,19 +13,22 @@ const socials = [
 ---
 
 <BaseLayout
-  title={`Contact — ${site.name}`}
-  description={copy.contactDescription || `Start a product design, UI/UX, brand identity, or social graphics project with ${site.name}.`}
+  title={`Contact - ${site.name}`}
+  description={copy.contactDescription || `Get in touch with ${site.name} by email or social media.`}
   ogImage="/og/contact.webp"
   showFooterCta={false}
 >
   <section class="page-intro" aria-label="Contact header">
     <h1 class="page-intro__title">
-      <span class="sr-only">{copy.contactHeadline || "Let's make something great"}</span>
-      <span aria-hidden="true">{copy.contactHeadline || "Let's make something great"}</span>
+      <span class="sr-only">{copy.contactHeadlineLine1 || "Let's make"} {copy.contactHeadlineLine2 || 'something great'}</span>
+      <span aria-hidden="true">
+        <span class="contact-headline__line">{copy.contactHeadlineLine1 || "Let's make"}</span>
+        <span class="contact-headline__line">{copy.contactHeadlineLine2 || 'something great'}</span>
+      </span>
     </h1>
   </section>
 
-  <section class="contact-layout" aria-label="Contact details and project form" data-contact-page>
+  <section class="contact-layout" aria-label="Email and social contact information" data-contact-page>
     <div class="contact-info">
       <div>
         <span class="frame-label">EMAIL</span>
@@ -62,14 +63,16 @@ const socials = [
           ))}
         </div>
       </div>
-
-      <div class="contact-meta-block">
-        <span class="frame-label">STUDIO</span>
-        <span>{site.city}</span>
-        <Clock timezone={site.timezone} />
-      </div>
     </div>
 
-    <ContactForm />
+    <aside class="contact-success contact-thanks" aria-label="A note from Waleed">
+      <h2 class="contact-success__title">
+        <span>Thanks for stopping by.</span>
+        <PixelHeart />
+      </h2>
+      <p class="text-muted">
+        I'm always happy to connect. Reach out by email or find me on socials.
+      </p>
+    </aside>
   </section>
 </BaseLayout>

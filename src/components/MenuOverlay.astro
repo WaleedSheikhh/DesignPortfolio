@@ -2,8 +2,6 @@
 import { getContent } from '../data/content';
 import ButtonRoll from './ButtonRoll.astro';
 import Count from './Count.astro';
-import Clock from './Clock.astro';
-import Availability from './Availability.astro';
 
 const site = await getContent('site');
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -15,7 +13,6 @@ const navItems = [
 ];
 
 const socials = [
-  { label: 'Dribbble', href: site.socials.dribbble },
   { label: 'Behance', href: site.socials.behance },
   { label: 'Instagram', href: site.socials.instagram },
   { label: 'LinkedIn', href: site.socials.linkedin },
@@ -31,6 +28,17 @@ const socials = [
   aria-hidden="true"
   data-menu-overlay
 >
+  <button
+    type="button"
+    class="menu-overlay__close"
+    aria-label="Close menu"
+    data-menu-close
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  </button>
+
   <nav class="menu-overlay__nav" aria-label="Mobile navigation">
     {navItems.map((item, idx) => (
       <div class="menu-overlay__item">
@@ -61,9 +69,5 @@ const socials = [
       ))}
     </div>
 
-    <div class="menu-overlay__meta">
-      <Clock timezone={site.timezone} />
-      <Availability open={site.availability.open} label={site.availability.label} />
-    </div>
   </div>
 </div>

@@ -1,12 +1,12 @@
 export function initMenu({ lenis, onCleanup }) {
   const toggle = document.querySelector('[data-menu-toggle]');
   const overlay = document.querySelector('[data-menu-overlay]');
-  if (!toggle || !overlay) return;
+  const closeButton = overlay?.querySelector('[data-menu-close]');
+  if (!toggle || !overlay || !closeButton) return;
 
   let open = false;
 
   const getFocusables = () => [
-    toggle,
     ...overlay.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
   ];
 
@@ -19,8 +19,7 @@ export function initMenu({ lenis, onCleanup }) {
 
     if (open) {
       lenis?.stop();
-      const firstLink = overlay.querySelector('[data-menu-link]');
-      firstLink?.focus({ preventScroll: true });
+      closeButton.focus({ preventScroll: true });
     } else {
       lenis?.start();
       toggle.focus({ preventScroll: true });
@@ -28,6 +27,7 @@ export function initMenu({ lenis, onCleanup }) {
   };
 
   const onToggleClick = () => setOpen(!open);
+  const onCloseClick = () => setOpen(false);
 
   const onKeyDown = (e) => {
     if (!open) return;
@@ -66,12 +66,14 @@ export function initMenu({ lenis, onCleanup }) {
   };
 
   toggle.addEventListener('click', onToggleClick);
+  closeButton.addEventListener('click', onCloseClick);
   document.addEventListener('keydown', onKeyDown);
   const links = overlay.querySelectorAll('a[href]');
   links.forEach((l) => l.addEventListener('click', onLinkClick));
 
   onCleanup(() => {
     toggle.removeEventListener('click', onToggleClick);
+    closeButton.removeEventListener('click', onCloseClick);
     document.removeEventListener('keydown', onKeyDown);
     links.forEach((l) => l.removeEventListener('click', onLinkClick));
     lenis?.start();
