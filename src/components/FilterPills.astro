@@ -35,7 +35,7 @@ const isAllActive = active.length === 0 || active.includes('all');
   {includeAll && (
     <button
       type="button"
-      class="pill filter-pills__btn"
+      class="filter-option filter-pills__btn"
       data-filter-value="all"
       aria-pressed={isAllActive ? 'true' : 'false'}
     >
@@ -47,7 +47,7 @@ const isAllActive = active.length === 0 || active.includes('all');
     return (
       <button
         type="button"
-        class="pill filter-pills__btn"
+        class="filter-option filter-pills__btn"
         data-filter-value={opt}
         aria-pressed={pressed ? 'true' : 'false'}
       >

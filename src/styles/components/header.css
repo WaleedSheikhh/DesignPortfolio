@@ -80,7 +80,7 @@
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
   padding: 0.4em 0.8em;
-  border-radius: var(--r-pill);
+  border-radius: 4px;
   border: 1px solid var(--line);
   background: var(--c-white);
   z-index: 2;

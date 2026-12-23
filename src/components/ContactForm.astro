@@ -28,7 +28,7 @@ const timelines = site.formOptions.timelines;
       <span class="contact-form__label">I need</span>
       <div class="filter-pills" role="group" aria-label="Services needed" data-pill-select="multi" data-pill-input="need">
         {needs.map((item) => (
-          <button type="button" class="pill filter-pills__btn" data-pill-option={item} aria-pressed="false">
+          <button type="button" class="filter-option filter-pills__btn" data-pill-option={item} aria-pressed="false">
             {item}
           </button>
         ))}
@@ -41,7 +41,7 @@ const timelines = site.formOptions.timelines;
       <span class="contact-form__label">Budget</span>
       <div class="filter-pills" role="group" aria-label="Estimated budget" data-pill-select="single" data-pill-input="budget">
         {budgets.map((item) => (
-          <button type="button" class="pill filter-pills__btn" data-pill-option={item} aria-pressed="false">
+          <button type="button" class="filter-option filter-pills__btn" data-pill-option={item} aria-pressed="false">
             {item}
           </button>
         ))}
@@ -54,7 +54,7 @@ const timelines = site.formOptions.timelines;
       <span class="contact-form__label">Timeline</span>
       <div class="filter-pills" role="group" aria-label="Target timeline" data-pill-select="single" data-pill-input="timeline">
         {timelines.map((item) => (
-          <button type="button" class="pill filter-pills__btn" data-pill-option={item} aria-pressed="false">
+          <button type="button" class="filter-option filter-pills__btn" data-pill-option={item} aria-pressed="false">
             {item}
           </button>
         ))}

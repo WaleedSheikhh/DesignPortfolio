@@ -90,13 +90,10 @@
   left: 50%;
   bottom: -1.35rem;
   transform: translateX(-50%) scale(0.6);
-  background: var(--accent);
-  color: var(--c-white);
+  color: var(--accent-text);
   font-size: var(--fs-frame-label); /* 9px */
   font-weight: var(--fw-medium);
   line-height: 1;
-  padding: 3px 6px;
-  border-radius: var(--r-pill);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   opacity: 0;

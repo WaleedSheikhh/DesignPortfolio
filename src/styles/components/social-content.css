@@ -47,14 +47,12 @@
   position: absolute;
   left: var(--s-2);
   bottom: var(--s-2);
-  background: var(--c-white);
-  color: var(--fg);
-  padding: 0.35em 0.7em;
-  border-radius: var(--r-pill);
+  color: var(--c-white);
   font-size: var(--fs-pill);
   font-weight: var(--fw-medium);
   text-transform: uppercase;
   letter-spacing: var(--ls-pill);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75);
   opacity: 0;
   transform: translateY(4px);
   transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);

@@ -67,7 +67,7 @@
   background: var(--fg);
   color: var(--bg);
   padding: var(--s-2) var(--s-4);
-  border-radius: var(--r-pill);
+  border-radius: 4px;
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
   transition: top var(--dur-1) var(--ease-out);

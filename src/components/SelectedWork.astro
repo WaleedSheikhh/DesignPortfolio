@@ -14,107 +14,75 @@ const featured = projects
       <Pill label="SELECTED WORK" variant="eyebrow" />
       <h2 id="showcase-heading">Showcase</h2>
     </div>
-
-    <div class="showcase__controls" aria-label="Showcase controls">
-      <button
-        type="button"
-        class="showcase__button prev"
-        aria-label="Previous project"
-        data-showcase-prev
-        disabled={featured.length <= 1}
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M19 12H5m0 0 7 7m-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        class="showcase__button next"
-        aria-label="Next project"
-        data-showcase-next
-        disabled={featured.length <= 1}
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M5 12h14m0 0-7-7m7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-    </div>
   </header>
 
-  <div
-    class="showcase__viewport"
-    data-showcase-viewport
-    role="region"
-    aria-label="Featured projects"
-  >
-    <div class="showcase__track" data-showcase-track>
-      {featured.map((project, index) => {
-        const poster = project.cover.poster || project.cover.src;
-        const reelPoster = project.cover.reel?.items?.[0] || poster;
+  <div class="showcase__projects">
+    {featured.map((project, index) => {
+      const poster = project.cover.poster || project.cover.src;
+      const reelPoster = project.cover.reel?.items?.[0] || poster;
 
-        return (
-          <article class="showcase__card" data-showcase-card={index}>
-            <a
-              href={`/work/${project.slug}`}
-              class="showcase__media-link"
-              aria-label={`View project: ${project.title}`}
-              data-showcase-link
-            >
-              {project.cover.type === 'video' ? (
-                <video
-                  class="showcase__media"
-                  poster={project.cover.poster || undefined}
-                  muted
-                  playsinline
-                  loop
-                  preload="none"
-                  data-showcase-video
-                >
-                  <source src={project.cover.src} type="video/mp4" />
-                </video>
-              ) : (
-                <img
-                  class="showcase__media"
-                  src={project.cover.type === 'reel' ? reelPoster : poster}
-                  alt={`${project.title} project showcase`}
-                  width="1280"
-                  height="720"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
-              )}
-            </a>
+      return (
+        <article class="showcase__project" data-showcase-project={index}>
+          <div class="showcase__project-info">
+            <h3 class="showcase__project-title">
+              <a href={`/work/${project.slug}`} data-showcase-link>{project.title}</a>
+            </h3>
+            <p class="showcase__project-summary">{project.summary}</p>
 
-            <div class="showcase__card-details">
-              <div class="showcase__identity">
-                <h3 class="showcase__project-title">
-                  <a href={`/work/${project.slug}`} data-showcase-link>{project.title}</a>
-                </h3>
-                <p class="showcase__studio">{project.client}</p>
-              </div>
-              <div class="showcase__tags" aria-label={`${project.title} services`}>
-                {(project.services || []).slice(0, 3).map((service) => (
-                  <span class="showcase__tag">{service}</span>
+            {(project.stats || []).slice(0, 2).length > 0 && (
+              <div class="showcase__project-stats">
+                {(project.stats || []).slice(0, 2).map((stat) => (
+                  <div class="work-info__stat">
+                    <span class="work-info__stat-val">
+                      {stat.prefix || ''}{stat.decimals ? Number(stat.value).toFixed(stat.decimals) : stat.value}{stat.suffix || ''}
+                    </span>
+                    <span class="work-info__stat-label">{stat.label}</span>
+                  </div>
                 ))}
               </div>
-            </div>
-          </article>
-        );
-      })}
-    </div>
+            )}
+          </div>
+
+          <a
+            href={`/work/${project.slug}`}
+            class="showcase__media-link"
+            aria-label={`View project: ${project.title}`}
+            data-showcase-link
+          >
+            {project.cover.type === 'video' ? (
+              <video
+                class="showcase__media"
+                poster={project.cover.poster || undefined}
+                muted
+                playsinline
+                loop
+                preload="none"
+                data-viewport-video
+              >
+                <source src={project.cover.src} type="video/mp4" />
+              </video>
+            ) : (
+              <img
+                class="showcase__media"
+                src={project.cover.type === 'reel' ? reelPoster : poster}
+                alt={`${project.title} project showcase`}
+                width="1280"
+                height="720"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            )}
+          </a>
+        </article>
+      );
+    })}
   </div>
 
   <a class="showcase__cta" href="/work">
-    Explore all
+    Explore all work
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
       <path d="M4 16 16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   </a>
 
-  <div class="work-cursor-pill showcase__cursor" data-showcase-cursor aria-hidden="true">
-    <span>View project</span>
-    <svg class="work-cursor-pill__arrow" viewBox="0 0 20 20" width="16" height="16">
-      <path d="M4 16 16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </div>
 </section>

@@ -10,7 +10,7 @@ export function initServices({ reduced, onCleanup }) {
   let activeIdx = -1;
   let lastInputTouch = false;
 
-  const setActive = (nextIdx, animatePills = true) => {
+  const setActive = (nextIdx, animateLabels = true) => {
     if (nextIdx === activeIdx) return;
     activeIdx = nextIdx;
 
@@ -26,12 +26,12 @@ export function initServices({ reduced, onCleanup }) {
         else vid.pause();
       }
 
-      const pills = row.querySelectorAll('.service-row__pills .pill');
-      if (pills.length) {
-        gsap.killTweensOf(pills);
-        if (isActive && animatePills && !reduced) {
+      const labels = row.querySelectorAll('.service-row__pills .text-label');
+      if (labels.length) {
+        gsap.killTweensOf(labels);
+        if (isActive && animateLabels && !reduced) {
           gsap.fromTo(
-            pills,
+            labels,
             { opacity: 0, y: 8 },
             {
               opacity: 1,
@@ -43,7 +43,7 @@ export function initServices({ reduced, onCleanup }) {
             }
           );
         } else {
-          gsap.set(pills, { clearProps: 'transform,opacity' });
+          gsap.set(labels, { clearProps: 'transform,opacity' });
         }
       }
     });

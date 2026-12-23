@@ -90,7 +90,7 @@
   gap: var(--s-2);
 }
 
-.service-row__pills .pill {
+.service-row__pills .text-label {
   transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
 }
 

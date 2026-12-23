@@ -7,10 +7,8 @@ interface Props {
 
 const { label, variant = 'default', class: className = '' } = Astro.props;
 const classes = [
-  'pill',
-  variant === 'active' && 'pill--active',
-  variant === 'hero' && 'pill--hero',
-  variant === 'eyebrow' && 'pill--eyebrow',
+  variant === 'hero' ? 'pill pill--hero' : 'text-label',
+  variant === 'eyebrow' && 'text-label--eyebrow',
   className,
 ].filter(Boolean).join(' ');
 ---
