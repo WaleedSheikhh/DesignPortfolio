@@ -9,6 +9,7 @@ export function initSocialPage({ reduced, onCleanup }) {
 
   const slides = [...track.querySelectorAll('.social-slide')];
   const hoverListeners = [];
+  let setupFrame = 0;
 
   if (!reduced) {
     slides.forEach((slide) => {
@@ -27,31 +28,37 @@ export function initSocialPage({ reduced, onCleanup }) {
   const mm = gsap.matchMedia();
 
   if (!reduced) {
-    mm.add('(min-width: 769px)', () => {
-      const getShift = () => Math.max(0, track.scrollWidth - slider.clientWidth);
-      if (getShift() <= 0) return;
+    setupFrame = requestAnimationFrame(() => {
+      setupFrame = 0;
+      mm.add('(min-width: 769px)', () => {
+        const getShift = () => Math.max(0, track.scrollWidth - slider.clientWidth);
+        if (getShift() <= 0) return;
 
-      const tween = gsap.to(track, {
-        x: () => -getShift(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: wrap,
-          start: 'center center',
-          end: () => `+=${Math.max(700, getShift())}`,
-          pin: true,
-          scrub: 0.75,
-          invalidateOnRefresh: true,
-        },
+        const tween = gsap.to(track, {
+          x: () => -getShift(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'center center',
+            end: () => `+=${Math.max(700, getShift())}`,
+            pin: true,
+            scrub: 0.75,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        return () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        };
       });
 
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
+      ScrollTrigger.refresh();
     });
   }
 
   onCleanup(() => {
+    if (setupFrame) cancelAnimationFrame(setupFrame);
     mm.revert();
     hoverListeners.forEach(({ slide, play, pause }) => {
       slide.removeEventListener('pointerenter', play);
