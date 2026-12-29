@@ -14,10 +14,10 @@ const fallback = {
   site: {
     ...siteFallback,
     copy: {
-      homeHeroLine1: 'I design',
-      homeHeroLine2: 'user experiences',
-      homeHeroLine3: 'for web & mobile',
-      homeHeroIntro: 'UI/UX designer based in Lahore, Pakistan. I work primarily in Figma and bring interfaces to life through motion design.',
+      heroLine1: 'Design that',
+      heroLine2: 'makes people stop,',
+      heroLine3: 'tap and stay',
+      heroTagline: 'UI/UX designer based in Lahore, Pakistan. I work primarily in Figma and bring interfaces to life through motion design.',
       selectedWorkTitle: 'Selected work',
       selectedWorkDescription: 'Product flows, design systems, and brand launches crafted for clarity and measurable growth.',
       servicesTitle: 'Services and capabilities',
@@ -134,7 +134,14 @@ function normalize(key: ContentKey, result: any): any {
         Object.entries({ ...fallback.site.socials, ...result.socials })
           .filter(([name]) => name !== 'dribbble'),
       ),
-      copy: { ...fallback.site.copy, ...result.copy },
+      copy: {
+        ...fallback.site.copy,
+        ...result.copy,
+        heroLine1: result.copy?.heroLine1 || result.copy?.homeHeroLine1 || fallback.site.copy.heroLine1,
+        heroLine2: result.copy?.heroLine2 || result.copy?.homeHeroLine2 || fallback.site.copy.heroLine2,
+        heroLine3: result.copy?.heroLine3 ?? result.copy?.homeHeroLine3 ?? fallback.site.copy.heroLine3,
+        heroTagline: result.copy?.heroTagline || result.copy?.homeHeroIntro || fallback.site.copy.heroTagline,
+      },
       formOptions: { ...fallback.site.formOptions, ...result.formOptions },
       portrait: urlOr(result.portrait, result.portraitImageUrl),
       cityThumb: urlOr(result.cityThumb, result.cityThumbImageUrl),

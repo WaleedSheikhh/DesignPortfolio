@@ -2,16 +2,25 @@
 .btn-roll {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
-  padding: 0.55em 1em;
-  border-radius: 4px;
+  gap: 0.5em;
+  padding: 0.625em 1.15em;
+  border-radius: var(--r-sm);
   font-family: var(--font-sans);
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-body);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.btn-roll:active {
+  transform: scale(0.98);
 }
 
 .btn-roll--grey {
@@ -19,14 +28,27 @@
   color: var(--fg);
 }
 
+.btn-roll--grey:hover {
+  background: #DCDAD3;
+}
+
 .btn-roll--white {
   background: var(--c-white);
   color: var(--fg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+.btn-roll--white:hover {
+  background: var(--bg);
 }
 
 .btn-roll--dark {
   background: var(--fg);
   color: var(--bg);
+}
+
+.btn-roll--dark:hover {
+  background: #1E1E1E;
 }
 
 .btn-roll__track {
@@ -104,7 +126,7 @@
   border: 0;
   background: transparent;
   color: var(--fg-muted);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: var(--fs-pill);
   font-weight: var(--fw-medium);
   text-transform: uppercase;
@@ -118,9 +140,11 @@
 }
 
 .pill--hero {
-  height: clamp(1.35rem, 1.9vw, 1.85rem);
+  height: clamp(1.45rem, 2vw, 1.95rem);
   padding: 0 0.85em;
-  font-size: clamp(0.6875rem, 0.9vw, 0.875rem);
+  border-color: rgba(0, 0, 0, 0.22);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.82vw, 0.8125rem);
   line-height: 1;
 }
 

@@ -34,10 +34,10 @@ const [site, projects, posts, services, clients, testimonials, experience, frame
 ]);
 
 const siteCopy = {
-  homeHeroLine1: 'I design',
-  homeHeroLine2: 'user experiences',
-  homeHeroLine3: 'for web & mobile',
-  homeHeroIntro: 'UI/UX designer based in Lahore, Pakistan. I work primarily in Figma and bring interfaces to life through motion design.',
+  heroLine1: 'Design that',
+  heroLine2: 'makes people stop,',
+  heroLine3: 'tap and stay',
+  heroTagline: 'UI/UX designer based in Lahore, Pakistan. I work primarily in Figma and bring interfaces to life through motion design.',
   selectedWorkTitle: 'Selected work',
   selectedWorkDescription: 'Product flows, design systems, and brand launches crafted for clarity and measurable growth.',
   servicesTitle: 'Services and capabilities',

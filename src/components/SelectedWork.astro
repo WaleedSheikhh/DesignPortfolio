@@ -16,22 +16,27 @@ const featured = projects
     </div>
   </header>
 
-  <div class="showcase__projects">
-    {featured.map((project, index) => {
-      const poster = project.cover.poster || project.cover.src;
-      const reelPoster = project.cover.reel?.items?.[0] || poster;
+  <div class="showcase__stage" data-showcase-stage>
+    <aside class="showcase__info" aria-live="polite" data-showcase-info>
+      {featured.map((project, index) => {
+        const stats = (project.stats || []).slice(0, 2);
 
-      return (
-        <article class="showcase__project" data-showcase-project={index}>
-          <div class="showcase__project-info">
+        return (
+          <div
+            class:list={[
+              'showcase__panel',
+              index === 0 ? 'is-active' : 'is-next',
+            ]}
+            data-showcase-panel={index}
+            aria-hidden={index === 0 ? 'false' : 'true'}
+          >
             <h3 class="showcase__project-title">
               <a href={`/work/${project.slug}`} data-showcase-link>{project.title}</a>
             </h3>
-            <p class="showcase__project-summary">{project.summary}</p>
 
-            {(project.stats || []).slice(0, 2).length > 0 && (
+            {stats.length > 0 && (
               <div class="showcase__project-stats">
-                {(project.stats || []).slice(0, 2).map((stat) => (
+                {stats.map((stat) => (
                   <div class="work-info__stat">
                     <span class="work-info__stat-val">
                       {stat.prefix || ''}{stat.decimals ? Number(stat.value).toFixed(stat.decimals) : stat.value}{stat.suffix || ''}
@@ -42,40 +47,72 @@ const featured = projects
               </div>
             )}
           </div>
+        );
+      })}
+    </aside>
 
-          <a
-            href={`/work/${project.slug}`}
-            class="showcase__media-link"
-            aria-label={`View project: ${project.title}`}
-            data-showcase-link
-          >
-            {project.cover.type === 'video' ? (
-              <video
-                class="showcase__media"
-                poster={project.cover.poster || undefined}
-                muted
-                playsinline
-                loop
-                preload="none"
-                data-viewport-video
-              >
-                <source src={project.cover.src} type="video/mp4" />
-              </video>
-            ) : (
-              <img
-                class="showcase__media"
-                src={project.cover.type === 'reel' ? reelPoster : poster}
-                alt={`${project.title} project showcase`}
-                width="1280"
-                height="720"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            )}
-          </a>
-        </article>
-      );
-    })}
+    <div class="showcase__media-stack" data-showcase-stack>
+      {featured.map((project, index) => {
+        const stats = (project.stats || []).slice(0, 2);
+        const poster = project.cover.poster || project.cover.src;
+        const reelPoster = project.cover.reel?.items?.[0] || poster;
+
+        return (
+          <article class="showcase__card" data-showcase-card={index}>
+            <a
+              href={`/work/${project.slug}`}
+              class="showcase__media-link"
+              aria-label={`View project: ${project.title}`}
+              data-showcase-link
+              data-showcase-hover
+            >
+              {project.cover.type === 'video' ? (
+                <video
+                  class="showcase__media"
+                  poster={project.cover.poster || undefined}
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  data-viewport-video
+                >
+                  <source src={project.cover.src} type="video/mp4" />
+                </video>
+              ) : (
+                <img
+                  class="showcase__media"
+                  src={project.cover.type === 'reel' ? reelPoster : poster}
+                  alt={`${project.title} project showcase`}
+                  width="1280"
+                  height="720"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              )}
+            </a>
+
+            <div class="showcase__card-meta">
+              <h3 class="showcase__project-title">
+                <a href={`/work/${project.slug}`} data-showcase-link>{project.title}</a>
+              </h3>
+
+              {stats.length > 0 && (
+                <div class="showcase__project-stats">
+                  {stats.map((stat) => (
+                    <div class="work-info__stat">
+                      <span class="work-info__stat-val">
+                        {stat.prefix || ''}{stat.decimals ? Number(stat.value).toFixed(stat.decimals) : stat.value}{stat.suffix || ''}
+                      </span>
+                      <span class="work-info__stat-label">{stat.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
   </div>
 
   <a class="showcase__cta" href="/work">
@@ -85,4 +122,17 @@ const featured = projects
     </svg>
   </a>
 
+  <div class="showcase__cursor" data-showcase-cursor aria-hidden="true">
+    <svg class="showcase__cursor-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="1" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="4" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="10" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="3" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="9" width="2" height="2" fill="currentColor" />
+      <rect x="9" y="4.5" width="2" height="2" fill="currentColor" />
+      <rect x="9" y="7.5" width="2" height="2" fill="currentColor" />
+    </svg>
+    <span>View project</span>
+  </div>
 </section>

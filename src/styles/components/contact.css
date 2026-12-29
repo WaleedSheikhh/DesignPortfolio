@@ -88,7 +88,8 @@
 }
 
 .contact-form__label {
-  font-size: var(--fs-meta-sm); /* 11px */
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta-sm);
   font-weight: var(--fw-medium);
   text-transform: uppercase;
   letter-spacing: var(--ls-pill);

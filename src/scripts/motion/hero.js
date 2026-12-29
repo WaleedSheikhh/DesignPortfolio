@@ -3,7 +3,6 @@ import gsap from 'gsap';
 export function initHero({ reduced, onCleanup }) {
   const lines = gsap.utils.toArray('[data-hero-line]');
   const pills = gsap.utils.toArray('[data-hero-pills] .pill');
-  const inlineMedia = document.querySelector('[data-hero-title] [data-inline-media]');
   const sub = document.querySelector('[data-hero-sub]');
 
   if (!lines.length) return;
@@ -45,20 +44,6 @@ export function initHero({ reduced, onCleanup }) {
         clearProps: 'transform,opacity',
       },
       0.15
-    );
-  }
-
-  if (inlineMedia) {
-    tl.fromTo(
-      inlineMedia,
-      { clipPath: 'inset(50% round 0.12em)' },
-      {
-        clipPath: 'inset(0% round 0.12em)',
-        duration: 0.8,
-        ease: 'expo.out',
-        clearProps: 'clipPath',
-      },
-      0.18
     );
   }
 

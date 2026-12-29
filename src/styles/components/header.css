@@ -11,14 +11,19 @@
   align-items: center;
   justify-content: space-between;
   background: transparent;
-  transition: background-color var(--dur-2) var(--ease-out), backdrop-filter var(--dur-2) var(--ease-out);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    backdrop-filter var(--dur-2) var(--ease-out);
   will-change: transform;
 }
 
 .site-header.is-scrolled {
   background: var(--header-blur-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .site-header__brand {
@@ -26,11 +31,16 @@
   align-items: center;
   flex-shrink: 0;
   z-index: 2;
+  transition: opacity var(--dur-1) var(--ease-out);
+}
+
+.site-header__brand:hover {
+  opacity: 0.72;
 }
 
 .site-header__name {
   font-family: var(--font-display);
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: var(--fw-display);
   letter-spacing: -0.03em;
   line-height: 1;
@@ -39,15 +49,18 @@
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem; /* 20px */
+  gap: 1.75rem;
 }
 
 .site-header__link {
   position: relative;
-  font-size: var(--fs-small); /* 13px */
+  font-size: var(--fs-small);
   font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-body);
   line-height: 1.2;
-  padding-block: 0.2em;
+  padding-block: 0.25em;
+  color: var(--fg);
+  transition: color var(--dur-2) var(--ease-out);
 }
 
 .site-header__link::after {
@@ -56,8 +69,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background: currentColor;
+  height: 1.5px;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--dur-2) var(--ease-out);
@@ -79,11 +92,16 @@
   display: none;
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
-  padding: 0.4em 0.8em;
-  border-radius: 4px;
+  padding: 0.45em 0.9em;
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--c-white);
   z-index: 2;
+  transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+
+.site-header__menu-btn:hover {
+  border-color: var(--fg);
 }
 
 @media (max-width: 767px) {

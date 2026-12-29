@@ -29,10 +29,10 @@
 
 .canvas-ruler__label {
   position: absolute;
-  left: 4px;
-  bottom: 6px;
-  font-family: var(--font-sans);
-  font-size: var(--fs-frame-label); /* 9px */
+  left: 6px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-frame-label);
   font-weight: var(--fw-medium);
   line-height: 1;
   color: var(--accent-text);
